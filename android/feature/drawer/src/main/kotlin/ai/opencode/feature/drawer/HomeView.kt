@@ -152,6 +152,7 @@ fun HomeView(
     // Hosted on Home, so deletes from the session's own menu confirm too.
     HomeDeleteConfirmation(store)
     HomeKeyboardShortcuts(store, view)
+    HomeRenamePrompt(store)
     // Report a Problem and its toast.
     TraceUploadsHost(store.rememberScope({ it.traces }, HomeFeature.Action::Traces))
 }
