@@ -10,6 +10,7 @@ import ai.opencode.core.sharing.NewSessionStart
 import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.OpenAtLaunch
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.sharing.allExperimentsSkips
 import ai.opencode.core.sharing.restoreFromAll
@@ -101,6 +102,8 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         /** Settings › Controls & Shortcuts: asks Android to add the tile or widget. */
         data class AddTileTapped(val tile: ControlTile) : Action
         data class AddWidgetTapped(val widget: HomeWidget) : Action
+        /** Settings › Sessions › Open at Launch for the server [serverID]. */
+        data class OpenAtLaunchChanged(val serverID: String, val next: OpenAtLaunch) : Action
     }
 
     private val haptics by Dependency(HapticsClient)
@@ -241,6 +244,13 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
             is Action.SessionListShowsOpenChanged -> setShared(SharedKeys.sessionListShowsOpen, action.on)
             is Action.SessionListGroupingChanged ->
                 if (setShared(SharedKeys.sessionListGrouping, action.grouping)) haptics.play(Haptic.selection)
+            is Action.OpenAtLaunchChanged -> {
+                val choices = shared(SharedKeys.openAtLaunchChoices)
+                if (OpenAtLaunch.resolve(action.serverID, choices.value) != action.next) {
+                    choices.update { it + (action.serverID to action.next) }
+                    haptics.play(Haptic.selection)
+                }
+            }
             is Action.SessionListServerShownChanged -> {
                 val hidden = shared(SharedKeys.sessionListHiddenServerIDs).value
                 setShared(SharedKeys.sessionListHiddenServerIDs, if (action.on) hidden - action.serverID else hidden + action.serverID)

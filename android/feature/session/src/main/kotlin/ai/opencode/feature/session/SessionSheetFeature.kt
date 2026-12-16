@@ -92,6 +92,7 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
         data object ReadTapped : Action
         data object MuteTapped : Action
         data object ArchiveTapped : Action
+        data object OpenAtLaunchTapped : Action
         data object DeleteTapped : Action
         data object DeleteConfirmed : Action
         data object FailureDismissed : Action
@@ -107,6 +108,7 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
         data object ToggleRead : Delegate
         data object ToggleMute : Delegate
         data object ArchiveSession : Delegate
+        data object ToggleOpenAtLaunch : Delegate
         data object DeleteSession : Delegate
     }
 
@@ -280,6 +282,7 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
             Action.PinTapped -> Reduced(state, Effect.send(Action.Delegate(Delegate.TogglePin)))
             Action.ReadTapped -> Reduced(state, Effect.send(Action.Delegate(Delegate.ToggleRead)))
             Action.MuteTapped -> Reduced(state, Effect.send(Action.Delegate(Delegate.ToggleMute)))
+            Action.OpenAtLaunchTapped -> Reduced(state, Effect.send(Action.Delegate(Delegate.ToggleOpenAtLaunch)))
 
             Action.ArchiveTapped -> Reduced(state, Effect.send(Action.Delegate(Delegate.ArchiveSession)))
             Action.DeleteTapped -> Reduced(state.copy(confirmsDeletion = true))
