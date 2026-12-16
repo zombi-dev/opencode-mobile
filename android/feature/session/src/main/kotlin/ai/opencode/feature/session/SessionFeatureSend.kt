@@ -424,7 +424,7 @@ internal fun SessionFeature.sendComposer(
         val (settled, cancelRevert) = next.settleRevertForNewPrompt()
         next = settled.noteOwnSend().supersedeRunWork()
         val windowReset = if (next.browsingWindowStartID != null) scheduleWindowReset(next) else Effect.none()
-        next = next.copy(browsingWindowStartID = null, isAwaitingReply = true)
+        next = next.copy(browsingWindowStartID = null, browsingWindowEndID = null, isAwaitingReply = true)
         val server = next.server
         val client = openCodeClient
         AppLog.send.info { "command send: session=${existingSessionID ?: clientSessionID ?: "none"} length=${command.argumentsText.length}" }
@@ -622,7 +622,7 @@ internal fun SessionFeature.submit(
     val wasBrowsing = next.browsingWindowStartID != null
     // Sending returns a browsing reader to the end: the window lets go of the rows they were reading
     // in this same update, not one frame into the list's glide back.
-    if (!isRetry) next = next.copy(browsingWindowStartID = null)
+    if (!isRetry) next = next.copy(browsingWindowStartID = null, browsingWindowEndID = null)
     next = next.copy(isAwaitingReply = true)
     val requestEpoch = next.nextPromptRequestEpoch + 1
     next = next.copy(
