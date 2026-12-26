@@ -248,6 +248,8 @@
     <string name="settings_voice_call_voice">Voice</string>
     <string name="settings_voice_raise_to_talk">Raise to Talk</string>
     <string name="settings_voice_call_sounds">Call Sounds</string>
+    <string name="settings_voice_reply_language">Reply Language</string>
+    <string name="settings_voice_reply_language_automatic">Automatic</string>
     <string name="settings_voice_call_history">Call History</string>
     <string name="settings_voice_edit_key_label">Edit your %1$s API key</string>
     <string name="settings_voice_key_verified">Verified</string>

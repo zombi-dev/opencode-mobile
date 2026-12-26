@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Дуу хоолой</string>
     <string name="settings_voice_raise_to_talk">Чихэндээ ойртуулж ярих</string>
     <string name="settings_voice_call_sounds">Дуудлагын дуу</string>
+    <string name="settings_voice_reply_language">Хариулах хэл</string>
+    <string name="settings_voice_reply_language_automatic">Автомат</string>
     <string name="settings_voice_call_history">Дуудлагын түүх</string>
     <string name="settings_voice_edit_key_label">%1$s API түлхүүрээ засварлах</string>
     <string name="settings_voice_key_verified">Баталгаажсан</string>

@@ -254,6 +254,8 @@
     <string name="settings_voice_call_voice">الصوت</string>
     <string name="settings_voice_raise_to_talk">الرفع للتحدث</string>
     <string name="settings_voice_call_sounds">أصوات المكالمات</string>
+    <string name="settings_voice_reply_language">لغة الرد</string>
+    <string name="settings_voice_reply_language_automatic">تلقائي</string>
     <string name="settings_voice_call_history">سجل المكالمات</string>
     <string name="settings_voice_edit_key_label">تعديل مفتاح API الخاص بك لـ %1$s</string>
     <string name="settings_voice_key_verified">تم التحقق</string>

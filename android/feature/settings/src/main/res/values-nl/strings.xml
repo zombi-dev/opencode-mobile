@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Stem</string>
     <string name="settings_voice_raise_to_talk">Optillen om te praten</string>
     <string name="settings_voice_call_sounds">Oproepgeluiden</string>
+    <string name="settings_voice_reply_language">Reactietaal</string>
+    <string name="settings_voice_reply_language_automatic">Automatisch</string>
     <string name="settings_voice_call_history">Oproepgeschiedenis</string>
     <string name="settings_voice_edit_key_label">Je API-sleutel voor %1$s bewerken</string>
     <string name="settings_voice_key_verified">Geverifieerd</string>

@@ -238,6 +238,8 @@
     <string name="settings_voice_call_voice">صدا</string>
     <string name="settings_voice_raise_to_talk">بالا آوردن برای صحبت</string>
     <string name="settings_voice_call_sounds">صداهای تماس</string>
+    <string name="settings_voice_reply_language">زبان پاسخ</string>
+    <string name="settings_voice_reply_language_automatic">خودکار</string>
     <string name="settings_voice_call_history">تاریخچه تماس‌ها</string>
     <string name="settings_voice_edit_key_label">ویرایش کلید API %1$s شما</string>
     <string name="settings_voice_key_verified">تأییدشده</string>

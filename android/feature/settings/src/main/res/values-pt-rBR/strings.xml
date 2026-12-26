@@ -246,6 +246,8 @@
     <string name="settings_voice_call_voice">Voz</string>
     <string name="settings_voice_raise_to_talk">Elevar para falar</string>
     <string name="settings_voice_call_sounds">Sons de chamada</string>
+    <string name="settings_voice_reply_language">Idioma da resposta</string>
+    <string name="settings_voice_reply_language_automatic">Automático</string>
     <string name="settings_voice_call_history">Histórico de chamadas</string>
     <string name="settings_voice_edit_key_label">Editar sua chave de API de %1$s</string>
     <string name="settings_voice_key_verified">Verificada</string>

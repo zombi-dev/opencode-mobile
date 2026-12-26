@@ -250,6 +250,8 @@
     <string name="settings_voice_call_voice">Hlas</string>
     <string name="settings_voice_raise_to_talk">Hovor priložením k uchu</string>
     <string name="settings_voice_call_sounds">Zvuky hovorov</string>
+    <string name="settings_voice_reply_language">Jazyk odpovede</string>
+    <string name="settings_voice_reply_language_automatic">Automaticky</string>
     <string name="settings_voice_call_history">História hovorov</string>
     <string name="settings_voice_edit_key_label">Upraviť váš API kľúč pre %1$s</string>
     <string name="settings_voice_key_verified">Overený</string>

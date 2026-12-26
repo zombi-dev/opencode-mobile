@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Röst</string>
     <string name="settings_voice_raise_to_talk">Lyft för att prata</string>
     <string name="settings_voice_call_sounds">Samtalsljud</string>
+    <string name="settings_voice_reply_language">Svarspråk</string>
+    <string name="settings_voice_reply_language_automatic">Automatiskt</string>
     <string name="settings_voice_call_history">Samtalshistorik</string>
     <string name="settings_voice_edit_key_label">Redigera din API-nyckel för %1$s</string>
     <string name="settings_voice_key_verified">Verifierad</string>

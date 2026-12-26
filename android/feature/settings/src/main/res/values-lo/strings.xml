@@ -238,6 +238,8 @@
     <string name="settings_voice_call_voice">ສຽງ</string>
     <string name="settings_voice_raise_to_talk">ຍົກຂຶ້ນເພື່ອເວົ້າ</string>
     <string name="settings_voice_call_sounds">ສຽງການໂທ</string>
+    <string name="settings_voice_reply_language">ພາສາຄຳຕອບ</string>
+    <string name="settings_voice_reply_language_automatic">ອັດຕະໂນມັດ</string>
     <string name="settings_voice_call_history">ປະຫວັດການໂທ</string>
     <string name="settings_voice_edit_key_label">ແກ້ໄຂລະຫັດ API ຂອງ %1$s</string>
     <string name="settings_voice_key_verified">ກວດສອບແລ້ວ</string>

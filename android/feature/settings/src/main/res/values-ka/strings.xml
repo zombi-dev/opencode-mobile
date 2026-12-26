@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">ხმა</string>
     <string name="settings_voice_raise_to_talk">ყურთან მიტანით საუბარი</string>
     <string name="settings_voice_call_sounds">ზარის ხმები</string>
+    <string name="settings_voice_reply_language">პასუხის ენა</string>
+    <string name="settings_voice_reply_language_automatic">ავტომატური</string>
     <string name="settings_voice_call_history">ზარების ისტორია</string>
     <string name="settings_voice_edit_key_label">თქვენი %1$s API გასაღების რედაქტირება</string>
     <string name="settings_voice_key_verified">შემოწმებულია</string>

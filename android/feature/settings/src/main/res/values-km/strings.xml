@@ -238,6 +238,8 @@
     <string name="settings_voice_call_voice">សំឡេង</string>
     <string name="settings_voice_raise_to_talk">លើកដើម្បីនិយាយ</string>
     <string name="settings_voice_call_sounds">សំឡេងពេលហៅ</string>
+    <string name="settings_voice_reply_language">ភាសាឆ្លើយតប</string>
+    <string name="settings_voice_reply_language_automatic">ស្វ័យប្រវត្តិ</string>
     <string name="settings_voice_call_history">ប្រវត្តិការហៅ</string>
     <string name="settings_voice_edit_key_label">កែសម្រួលសោ API %1$s របស់អ្នក</string>
     <string name="settings_voice_key_verified">បានផ្ទៀងផ្ទាត់</string>

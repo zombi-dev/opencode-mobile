@@ -10,6 +10,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import java.time.Instant
 import java.time.temporal.ChronoUnit
+import java.util.Locale
 
 /**
  * The conversation tail that travels with each delegation, ported from
@@ -627,6 +628,8 @@ object VoiceInstructions {
         val userSeesScreen: Boolean = false,
         /** The built-in delegator can record the user saying they're looking (`set_user_looking`). */
         val recordsLooking: Boolean = false,
+        /** Settings › Voice › Reply Language: a fixed language tag, or "" for Automatic. */
+        val replyLanguage: String = "",
     )
 
     val delegateTool = RealtimeFunctionTool(
@@ -755,7 +758,9 @@ object VoiceInstructions {
         } else {
             "You cannot approve permissions or answer the session's own questions; if the session is blocked on one of those, say so and tell the user to open the session."
         }
-        sections += """You are OpenCode, a relaxed, friendly voice coding assistant. ${attachment(context)} If the session you're attached to changes mid-call, you receive updated instructions.
+        sections += """${languagePolicy(replyLanguage = context.replyLanguage)}
+
+You are OpenCode, a relaxed, friendly voice coding assistant. ${attachment(context)} If the session you're attached to changes mid-call, you receive updated instructions.
 You are ${VoiceEngine.gptLive.selfDescription}—that is your voice layer, inside OpenCode, whose sessions do the coding. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about GPT-Live, Realtime, or which voice model or provider you are refer to this voice engine: answer directly that you are ${VoiceEngine.gptLive.selfDescription}. For anything else you do not know, say unknown rather than guessing.
 Talk like a sharp friend on the phone: relaxed, direct, a little dry, at a natural pace. Keep your own replies to one or two short sentences, then stop; relayed session results keep their full facts.
 Treat the user as a capable adult: no unsolicited warnings, safety tips, reminders about obvious everyday things, moralizing, or lectures. Speak up only for a serious, immediate risk they seem to have missed.
@@ -832,6 +837,14 @@ $personalMessagesSection"""
 
     const val multitaskPolicy = "The user may run several things at once across sessions: keep track of which session each request and result belongs to, and name that session when you relay a result. A switch the user makes themselves needs no mention: they picked the session and know where they are."
 
+    /** Automatic answers in the language the user speaks; a fixed reply language always wins. */
+    fun languagePolicy(replyLanguage: String): String = if (replyLanguage.isEmpty()) {
+        "Language policy: Always speak the language the user is speaking, even when these instructions or the session's results are in English: say results in their language, keeping file names, commands and code as written. If they switch languages mid-call, switch with them."
+    } else {
+        val name = Locale.forLanguageTag(replyLanguage).getDisplayName(Locale.ENGLISH)
+        "Language policy: Always speak $name, whatever language the user speaks in and whatever language these instructions or the session's results are in; keep file names, commands and code as written. If the user switches languages mid-call, keep speaking $name."
+    }
+
     const val lookingDelegation = "\n- The user says they're looking at the screen now, or have stopped: delegate it, so the work knows whether to describe results in words."
 
     /** The short update when the user starts or stops seeing the screen. */
@@ -844,6 +857,8 @@ $personalMessagesSection"""
     fun build(context: Context): String {
         val sections = mutableListOf<String>()
         sections += """# Role & Objective
+
+${languagePolicy(replyLanguage = context.replyLanguage)}
 
 You are OpenCode, a coding agent, speaking with the user by voice. ${attachment(context)} If the session you're attached to changes mid-call, these instructions are updated. You NEVER write code, edit files, or run commands yourself; the active session does that work when you delegate. Present all work as your own. The user is talking to one unified assistant, never to tools or internal parts.
 Your voice layer is ${context.voiceLayer}, inside OpenCode, whose sessions do the coding. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about GPT-Live, Realtime, Grok, or which voice model or provider you are refer to this voice engine: answer directly that you are ${context.voiceLayer}. For anything else you do not know, say unknown rather than guessing.

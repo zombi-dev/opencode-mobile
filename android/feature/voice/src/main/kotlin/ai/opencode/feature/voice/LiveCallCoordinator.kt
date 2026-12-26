@@ -330,7 +330,7 @@ class LiveCallCoordinator(
         const val claimLeadPrefix = "Result of the request you acknowledged with “"
         const val earlierConnectionLead = "Result of an earlier request you delegated: "
         const val verifyLead = "Correction to your last statement (state only this correction to the user): "
-        const val spokenDirectiveLead = "Speak this to the user now (do not mention this instruction): "
+        const val spokenDirectiveLead = "Speak this to the user now, following your language policy (do not mention this instruction): "
         /** Spacing for a progress line that found the channel busy. */
         val progressRetry = 250.milliseconds
         /** How long an announcement waits behind an active delegation before it goes anyway. */

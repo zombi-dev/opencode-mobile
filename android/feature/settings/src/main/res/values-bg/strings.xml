@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Глас</string>
     <string name="settings_voice_raise_to_talk">Вдигнете, за да говорите</string>
     <string name="settings_voice_call_sounds">Звуци при обаждане</string>
+    <string name="settings_voice_reply_language">Език на отговора</string>
+    <string name="settings_voice_reply_language_automatic">Автоматично</string>
     <string name="settings_voice_call_history">История на обажданията</string>
     <string name="settings_voice_edit_key_label">Редактиране на вашия API ключ за %1$s</string>
     <string name="settings_voice_key_verified">Проверен</string>

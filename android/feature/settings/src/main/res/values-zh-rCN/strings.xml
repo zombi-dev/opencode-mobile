@@ -238,6 +238,8 @@
     <string name="settings_voice_call_voice">音色</string>
     <string name="settings_voice_raise_to_talk">抬起通话</string>
     <string name="settings_voice_call_sounds">通话音效</string>
+    <string name="settings_voice_reply_language">回复语言</string>
+    <string name="settings_voice_reply_language_automatic">自动</string>
     <string name="settings_voice_call_history">通话记录</string>
     <string name="settings_voice_edit_key_label">编辑你的 %1$s API 密钥</string>
     <string name="settings_voice_key_verified">已验证</string>

@@ -238,6 +238,8 @@
     <string name="settings_voice_call_voice">Suara</string>
     <string name="settings_voice_raise_to_talk">Angkat untuk bicara</string>
     <string name="settings_voice_call_sounds">Suara panggilan</string>
+    <string name="settings_voice_reply_language">Bahasa balasan</string>
+    <string name="settings_voice_reply_language_automatic">Otomatis</string>
     <string name="settings_voice_call_history">Riwayat panggilan</string>
     <string name="settings_voice_edit_key_label">Sunting kunci API %1$s Anda</string>
     <string name="settings_voice_key_verified">Terverifikasi</string>

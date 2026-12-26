@@ -28,6 +28,9 @@ object VoiceSharedKeys {
     /** Settings › Voice › Call Sounds. */
     val callSoundPack = SharedKey.appStorage("call-sound-pack", VoiceCallSoundPack.default)
 
+    /** Settings › Voice › Reply Language. Empty (Automatic) answers in the language the user speaks. */
+    val voiceReplyLanguage = SharedKey.appStorage("voice-reply-language", "")
+
     /** Settings › Voice › Voice Provider. Automatic by default. */
     val voiceServerChoice = SharedKey.appStorage<VoiceServerChoice>("voice-server", VoiceServerChoice.Automatic)
 

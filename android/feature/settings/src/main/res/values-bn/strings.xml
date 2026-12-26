@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">কণ্ঠস্বর</string>
     <string name="settings_voice_raise_to_talk">কানে তুলে কথা বলুন</string>
     <string name="settings_voice_call_sounds">কলের শব্দ</string>
+    <string name="settings_voice_reply_language">জবাবের ভাষা</string>
+    <string name="settings_voice_reply_language_automatic">স্বয়ংক্রিয়</string>
     <string name="settings_voice_call_history">কলের ইতিহাস</string>
     <string name="settings_voice_edit_key_label">আপনার %1$s API কী সম্পাদনা করুন</string>
     <string name="settings_voice_key_verified">যাচাই করা হয়েছে</string>

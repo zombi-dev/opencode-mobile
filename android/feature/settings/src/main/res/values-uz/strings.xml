@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Ovoz</string>
     <string name="settings_voice_raise_to_talk">Quloqqa tutib gaplashish</string>
     <string name="settings_voice_call_sounds">Qo‘ng‘iroq ovozlari</string>
+    <string name="settings_voice_reply_language">Javob tili</string>
+    <string name="settings_voice_reply_language_automatic">Avtomatik</string>
     <string name="settings_voice_call_history">Qo‘ng‘iroqlar tarixi</string>
     <string name="settings_voice_edit_key_label">%1$s API kalitingizni tahrirlash</string>
     <string name="settings_voice_key_verified">Tekshirildi</string>

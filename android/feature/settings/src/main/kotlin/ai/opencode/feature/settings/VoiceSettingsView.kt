@@ -1,5 +1,6 @@
 package ai.opencode.feature.settings
 
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.key
 import ai.opencode.core.motion.rememberReduceMotion
@@ -65,6 +66,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -76,6 +78,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import java.text.Collator
+import java.util.Locale
 
 internal typealias VoiceStore = StoreOf<VoiceSettingsFeature.State, VoiceSettingsFeature.Action>
 
@@ -108,6 +112,7 @@ internal fun rememberVoiceSharedRevision(): Any {
         remember { shared(VoiceSharedKeys.voiceDelegatorChoice).flow }.collectAsState().value,
         remember { shared(VoiceSharedKeys.voiceModelsByServer).flow }.collectAsState().value,
         remember { shared(VoiceSharedKeys.callSoundPack).flow }.collectAsState().value,
+        remember { shared(VoiceSharedKeys.voiceReplyLanguage).flow }.collectAsState().value,
         remember { shared(ServerSharedKeys.cachedHomeSnapshots).flow }.collectAsState().value,
     )
     return values
@@ -148,6 +153,19 @@ fun VoiceSettingsView(store: SettingsStore) {
     val callSetupHeader = stringResource(R.string.settings_voice_call_setup_header)
     val callsHeader = stringResource(R.string.settings_voice_calls_header)
     val raiseToTalkHint = stringResource(R.string.settings_voice_raise_to_talk_hint)
+    val automaticLanguage = stringResource(R.string.settings_voice_reply_language_automatic)
+    val locales = LocalConfiguration.current.locales
+    val replyLanguageOptions = remember(locales, automaticLanguage) {
+        val collator = Collator.getInstance(locales.get(0))
+        listOf(SettingsMenuOption("", automaticLanguage)) + dependency(AppLanguageClient).supported()
+            .sortedWith { a, b -> collator.compare(a.nativeName, b.nativeName) }
+            .map { SettingsMenuOption(it.toLanguageTag(), it.nativeName) }
+    }
+    val replyLanguageValue = if (state.voiceReplyLanguage.isEmpty()) {
+        automaticLanguage
+    } else {
+        Locale.forLanguageTag(state.voiceReplyLanguage).nativeName
+    }
 
     SettingsPageScaffold(title = stringResource(R.string.settings_voice_title), store = store) {
         item(key = "scope") {
@@ -257,6 +275,14 @@ fun VoiceSettingsView(store: SettingsStore) {
                     selection = state.callSoundPack,
                     sections = listOf(null to VoiceCallSoundPack.entries.map { SettingsMenuOption(it, it.title) }),
                     onSelect = { voice.send(VoiceSettingsFeature.Action.CallSoundPackSelected(it)) },
+                )
+                SettingsDivider()
+                SettingsMenuRow(
+                    title = stringResource(R.string.settings_voice_reply_language),
+                    value = replyLanguageValue,
+                    selection = state.voiceReplyLanguage,
+                    sections = listOf(null to replyLanguageOptions),
+                    onSelect = { voice.send(VoiceSettingsFeature.Action.ReplyLanguageChanged(it)) },
                 )
                 SettingsDivider()
             }

@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Hang</string>
     <string name="settings_voice_raise_to_talk">Beszéd felemeléskor</string>
     <string name="settings_voice_call_sounds">Híváshangok</string>
+    <string name="settings_voice_reply_language">Válasz nyelve</string>
+    <string name="settings_voice_reply_language_automatic">Automatikus</string>
     <string name="settings_voice_call_history">Híváselőzmények</string>
     <string name="settings_voice_edit_key_label">%1$s API kulcs szerkesztése</string>
     <string name="settings_voice_key_verified">Ellenőrizve</string>

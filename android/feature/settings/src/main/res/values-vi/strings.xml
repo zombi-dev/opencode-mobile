@@ -238,6 +238,8 @@
     <string name="settings_voice_call_voice">Giọng nói</string>
     <string name="settings_voice_raise_to_talk">Đưa lên tai để nói</string>
     <string name="settings_voice_call_sounds">Âm thanh cuộc gọi</string>
+    <string name="settings_voice_reply_language">Ngôn ngữ phản hồi</string>
+    <string name="settings_voice_reply_language_automatic">Tự động</string>
     <string name="settings_voice_call_history">Lịch sử cuộc gọi</string>
     <string name="settings_voice_edit_key_label">Chỉnh sửa khóa API %1$s của bạn</string>
     <string name="settings_voice_key_verified">Đã xác minh</string>

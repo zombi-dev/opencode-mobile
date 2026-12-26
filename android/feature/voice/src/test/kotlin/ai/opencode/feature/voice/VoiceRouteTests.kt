@@ -18,6 +18,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.nio.file.Files
 import java.time.Instant
+import java.util.Locale
 import java.util.UUID
 import kotlin.time.Duration.Companion.seconds
 
@@ -63,6 +64,20 @@ class VoiceRouteTests {
             }
         }
         assertEquals(192, count)
+    }
+
+    /** Settings › Voice › Reply Language leads the call's transcription languages, ahead of the phone's. */
+    @Test fun aReplyLanguageLeadsTheCallsTranscriptionLanguages() {
+        val context = VoiceInstructions.Context(
+            sessionTitle = "HOME", directoryName = "home", recentMessages = emptyList(), previousTail = emptyList(),
+            previousEndedAt = null, managesSessions = true,
+        )
+        val route = VoiceRoute.PhoneKey(VoiceEngine.realtime)
+        val phone = route.sessionConfig(CallVoice.marin, context, isAtEar = false, server = server).transcriptionLanguages
+        assertEquals(RealtimeSessionConfig.transcriptionLanguages(listOf(Locale.getDefault().toLanguageTag())), phone)
+        val fixed = route.sessionConfig(CallVoice.marin, context.copy(replyLanguage = "de"), isAtEar = false, server = server).transcriptionLanguages
+        assertEquals(RealtimeSessionConfig.transcriptionLanguages("de", then = phone), fixed)
+        assertEquals("de", fixed.first())
     }
 
     /** Each test's in-memory shared store starts from these values. */

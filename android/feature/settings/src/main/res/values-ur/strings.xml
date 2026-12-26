@@ -238,6 +238,8 @@
     <string name="settings_voice_call_voice">آواز</string>
     <string name="settings_voice_raise_to_talk">بات کرنے کے لیے اٹھائیں</string>
     <string name="settings_voice_call_sounds">کال کی آوازیں</string>
+    <string name="settings_voice_reply_language">جواب کی زبان</string>
+    <string name="settings_voice_reply_language_automatic">خودکار</string>
     <string name="settings_voice_call_history">کال ہسٹری</string>
     <string name="settings_voice_edit_key_label">اپنی %1$s API کلید میں ترمیم کریں</string>
     <string name="settings_voice_key_verified">تصدیق شدہ</string>

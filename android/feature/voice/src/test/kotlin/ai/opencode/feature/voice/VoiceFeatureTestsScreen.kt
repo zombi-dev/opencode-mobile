@@ -299,6 +299,42 @@ class VoiceFeatureTestsScreen {
         assertFalse("Only the built-in delegator can record it", VoiceInstructions.buildLive(context).contains("delegate it, so the work knows"))
     }
 
+    /** Every engine's prompt tells the model to speak the user's language. */
+    @Test fun everyPromptAnswersInTheLanguageTheUserSpeaks() {
+        val context = VoiceInstructions.Context(
+            sessionTitle = "HOME", directoryName = "home", recentMessages = emptyList(), previousTail = emptyList(),
+            previousEndedAt = null, managesSessions = true, recordsLooking = true,
+        )
+        for (engine in listOf(VoiceEngine.realtime, VoiceEngine.grok)) {
+            assertTrue(VoiceInstructions.build(context, engine = engine).contains(VoiceInstructions.languagePolicy("")))
+        }
+        // Gemini is not a VoiceEngine: its route builds the same prompt with its own voice layer.
+        assertTrue(
+            VoiceInstructions.build(context, route = VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive)).contains(VoiceInstructions.languagePolicy("")),
+        )
+        assertTrue(VoiceInstructions.buildLive(context).contains(VoiceInstructions.languagePolicy("")))
+    }
+
+    /** Settings › Voice › Reply Language: a fixed language replaces the Automatic line in every prompt, named by the code's English name. */
+    @Test fun aFixedReplyLanguageReplacesTheAutomaticLine() {
+        val context = VoiceInstructions.Context(
+            sessionTitle = "HOME", directoryName = "home", recentMessages = emptyList(), previousTail = emptyList(),
+            previousEndedAt = null, managesSessions = true, recordsLooking = true, replyLanguage = "uk",
+        )
+        val automatic = VoiceInstructions.languagePolicy("")
+        for (engine in listOf(VoiceEngine.realtime, VoiceEngine.grok)) {
+            val prompt = VoiceInstructions.build(context, engine = engine)
+            assertTrue(prompt.contains("Always speak Ukrainian"))
+            assertFalse(prompt.contains(automatic))
+        }
+        val gemini = VoiceInstructions.build(context, route = VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive))
+        assertTrue(gemini.contains("Always speak Ukrainian"))
+        assertFalse(gemini.contains(automatic))
+        val live = VoiceInstructions.buildLive(context)
+        assertTrue(live.contains("Always speak Ukrainian"))
+        assertFalse(live.contains(automatic))
+    }
+
     /**
      * A switch the user made stays quiet whether or not they said they're
      * looking; only a move they didn't make is mentioned.

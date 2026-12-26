@@ -238,6 +238,8 @@
     <string name="settings_voice_call_voice">އަޑު</string>
     <string name="settings_voice_raise_to_talk">އުފުލާލައިގެން ވާހަކަދައްކާ</string>
     <string name="settings_voice_call_sounds">ކޯލްގެ އަޑުތައް</string>
+    <string name="settings_voice_reply_language">ޖަވާބުގެ ބަސް</string>
+    <string name="settings_voice_reply_language_automatic">އޮޓޮމެޓިކް</string>
     <string name="settings_voice_call_history">ކޯލް ހިސްޓްރީ</string>
     <string name="settings_voice_edit_key_label">ތިބާގެ %1$s API ކީ އެޑިޓް ކުރާ</string>
     <string name="settings_voice_key_verified">ކަށަވަރުވެފައި</string>

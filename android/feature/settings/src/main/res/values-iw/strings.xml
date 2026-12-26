@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">קול</string>
     <string name="settings_voice_raise_to_talk">הרם כדי לדבר</string>
     <string name="settings_voice_call_sounds">צלילי שיחה</string>
+    <string name="settings_voice_reply_language">שפת התגובה</string>
+    <string name="settings_voice_reply_language_automatic">אוטומטי</string>
     <string name="settings_voice_call_history">היסטוריית שיחות</string>
     <string name="settings_voice_edit_key_label">ערוך את מפתח ה-API שלך ל-%1$s</string>
     <string name="settings_voice_key_verified">מאומת</string>

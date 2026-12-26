@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Stimme</string>
     <string name="settings_voice_raise_to_talk">Zum Sprechen anheben</string>
     <string name="settings_voice_call_sounds">Anruftöne</string>
+    <string name="settings_voice_reply_language">Sprache der Antworten</string>
+    <string name="settings_voice_reply_language_automatic">Automatisch</string>
     <string name="settings_voice_call_history">Anrufverlauf</string>
     <string name="settings_voice_edit_key_label">Deinen API-Schlüssel für %1$s bearbeiten</string>
     <string name="settings_voice_key_verified">Überprüft</string>

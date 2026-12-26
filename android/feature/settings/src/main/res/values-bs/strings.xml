@@ -246,6 +246,8 @@
     <string name="settings_voice_call_voice">Glas</string>
     <string name="settings_voice_raise_to_talk">Podigni za razgovor</string>
     <string name="settings_voice_call_sounds">Zvukovi poziva</string>
+    <string name="settings_voice_reply_language">Jezik odgovora</string>
+    <string name="settings_voice_reply_language_automatic">Automatski</string>
     <string name="settings_voice_call_history">Historija poziva</string>
     <string name="settings_voice_edit_key_label">Uredi svoj API ključ za %1$s</string>
     <string name="settings_voice_key_verified">Provjeren</string>

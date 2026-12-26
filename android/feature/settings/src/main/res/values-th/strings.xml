@@ -238,6 +238,8 @@
     <string name="settings_voice_call_voice">เสียง</string>
     <string name="settings_voice_raise_to_talk">ยกขึ้นเพื่อพูด</string>
     <string name="settings_voice_call_sounds">เสียงการโทร</string>
+    <string name="settings_voice_reply_language">ภาษาของคำตอบ</string>
+    <string name="settings_voice_reply_language_automatic">อัตโนมัติ</string>
     <string name="settings_voice_call_history">ประวัติการโทร</string>
     <string name="settings_voice_edit_key_label">แก้ไขคีย์ API ของ %1$s</string>
     <string name="settings_voice_key_verified">ตรวจสอบแล้ว</string>

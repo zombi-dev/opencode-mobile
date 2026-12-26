@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Ääni</string>
     <string name="settings_voice_raise_to_talk">Nosta ja puhu</string>
     <string name="settings_voice_call_sounds">Puheluäänet</string>
+    <string name="settings_voice_reply_language">Vastauksen kieli</string>
+    <string name="settings_voice_reply_language_automatic">Automaattinen</string>
     <string name="settings_voice_call_history">Puheluhistoria</string>
     <string name="settings_voice_edit_key_label">Muokkaa %1$s-API-avaintasi</string>
     <string name="settings_voice_key_verified">Vahvistettu</string>

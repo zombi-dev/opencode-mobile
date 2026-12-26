@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">ድምፅ</string>
     <string name="settings_voice_raise_to_talk">ለማውራት አንሳ</string>
     <string name="settings_voice_call_sounds">የጥሪ ድምፆች</string>
+    <string name="settings_voice_reply_language">የምላሽ ቋንቋ</string>
+    <string name="settings_voice_reply_language_automatic">ራስ-ሰር</string>
     <string name="settings_voice_call_history">የጥሪ ታሪክ</string>
     <string name="settings_voice_edit_key_label">የእርስዎን %1$s API ቁልፍ አርትዕ</string>
     <string name="settings_voice_key_verified">ተረጋግጧል</string>

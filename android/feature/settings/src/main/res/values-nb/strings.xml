@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Stemme</string>
     <string name="settings_voice_raise_to_talk">Løft for å snakke</string>
     <string name="settings_voice_call_sounds">Samtalelyder</string>
+    <string name="settings_voice_reply_language">Svarspråk</string>
+    <string name="settings_voice_reply_language_automatic">Automatisk</string>
     <string name="settings_voice_call_history">Samtalehistorikk</string>
     <string name="settings_voice_edit_key_label">Rediger API-nøkkelen din for %1$s</string>
     <string name="settings_voice_key_verified">Verifisert</string>

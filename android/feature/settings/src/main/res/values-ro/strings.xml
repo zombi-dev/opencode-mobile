@@ -246,6 +246,8 @@
     <string name="settings_voice_call_voice">Voce</string>
     <string name="settings_voice_raise_to_talk">Ridică pentru a vorbi</string>
     <string name="settings_voice_call_sounds">Sunete de apel</string>
+    <string name="settings_voice_reply_language">Limba răspunsului</string>
+    <string name="settings_voice_reply_language_automatic">Automat</string>
     <string name="settings_voice_call_history">Istoric apeluri</string>
     <string name="settings_voice_edit_key_label">Editează cheia API pentru %1$s</string>
     <string name="settings_voice_key_verified">Verificată</string>

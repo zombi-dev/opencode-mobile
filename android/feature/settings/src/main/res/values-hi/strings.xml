@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">आवाज़</string>
     <string name="settings_voice_raise_to_talk">कान के पास लाकर बात करें</string>
     <string name="settings_voice_call_sounds">कॉल की ध्वनियाँ</string>
+    <string name="settings_voice_reply_language">जवाब की भाषा</string>
+    <string name="settings_voice_reply_language_automatic">स्वचालित</string>
     <string name="settings_voice_call_history">कॉल इतिहास</string>
     <string name="settings_voice_edit_key_label">अपनी %1$s API कुंजी संपादित करें</string>
     <string name="settings_voice_key_verified">सत्यापित</string>

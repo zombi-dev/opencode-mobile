@@ -238,6 +238,8 @@
     <string name="settings_voice_call_voice">အသံ</string>
     <string name="settings_voice_raise_to_talk">ဖုန်းကို မြှောက်ပြီး ပြောပါ</string>
     <string name="settings_voice_call_sounds">ခေါ်ဆိုမှုအသံများ</string>
+    <string name="settings_voice_reply_language">ပြန်စာ ဘာသာစကား</string>
+    <string name="settings_voice_reply_language_automatic">အလိုအလျောက်</string>
     <string name="settings_voice_call_history">ခေါ်ဆိုမှုမှတ်တမ်း</string>
     <string name="settings_voice_edit_key_label">သင့် %1$s API သော့ကို တည်းဖြတ်ပါ။</string>
     <string name="settings_voice_key_verified">အတည်ပြုပြီးပါပြီ</string>

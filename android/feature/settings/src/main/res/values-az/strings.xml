@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Səs</string>
     <string name="settings_voice_raise_to_talk">Danışmaq üçün qaldır</string>
     <string name="settings_voice_call_sounds">Zəng səsləri</string>
+    <string name="settings_voice_reply_language">Cavab dili</string>
+    <string name="settings_voice_reply_language_automatic">Avtomatik</string>
     <string name="settings_voice_call_history">Zəng tarixçəsi</string>
     <string name="settings_voice_edit_key_label">%1$s API açarınızı redaktə edin</string>
     <string name="settings_voice_key_verified">Yoxlanılıb</string>

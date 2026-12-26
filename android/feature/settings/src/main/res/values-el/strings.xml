@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Φωνή</string>
     <string name="settings_voice_raise_to_talk">Σηκώστε για ομιλία</string>
     <string name="settings_voice_call_sounds">Ήχοι κλήσεων</string>
+    <string name="settings_voice_reply_language">Γλώσσα απάντησης</string>
+    <string name="settings_voice_reply_language_automatic">Αυτόματα</string>
     <string name="settings_voice_call_history">Ιστορικό κλήσεων</string>
     <string name="settings_voice_edit_key_label">Επεξεργασία του API κλειδιού σας για %1$s</string>
     <string name="settings_voice_key_verified">Επαληθεύτηκε</string>

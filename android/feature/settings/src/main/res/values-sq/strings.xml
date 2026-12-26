@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Zëri</string>
     <string name="settings_voice_raise_to_talk">Ngrije për të folur</string>
     <string name="settings_voice_call_sounds">Tingujt e thirrjeve</string>
+    <string name="settings_voice_reply_language">Gjuha e përgjigjes</string>
+    <string name="settings_voice_reply_language_automatic">Automatik</string>
     <string name="settings_voice_call_history">Historiku i thirrjeve</string>
     <string name="settings_voice_edit_key_label">Redakto tastin tënd API për %1$s</string>
     <string name="settings_voice_key_verified">I verifikuar</string>

@@ -250,6 +250,8 @@
     <string name="settings_voice_call_voice">Голос</string>
     <string name="settings_voice_raise_to_talk">Піднести, щоб говорити</string>
     <string name="settings_voice_call_sounds">Звуки дзвінків</string>
+    <string name="settings_voice_reply_language">Мова відповіді</string>
+    <string name="settings_voice_reply_language_automatic">Автоматично</string>
     <string name="settings_voice_call_history">Історія дзвінків</string>
     <string name="settings_voice_edit_key_label">Редагувати ваш ключ API %1$s</string>
     <string name="settings_voice_key_verified">Перевірено</string>

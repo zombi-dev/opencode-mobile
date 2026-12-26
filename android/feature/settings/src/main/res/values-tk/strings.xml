@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Ses</string>
     <string name="settings_voice_raise_to_talk">Geplemek üçin galdyr</string>
     <string name="settings_voice_call_sounds">Jaň sesleri</string>
+    <string name="settings_voice_reply_language">Jogap dili</string>
+    <string name="settings_voice_reply_language_automatic">Awtomatik</string>
     <string name="settings_voice_call_history">Jaň taryhy</string>
     <string name="settings_voice_edit_key_label">%1$s API açaryňyzy redaktirläň</string>
     <string name="settings_voice_key_verified">Barlandy</string>

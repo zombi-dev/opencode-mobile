@@ -238,6 +238,8 @@
     <string name="settings_voice_call_voice">声</string>
     <string name="settings_voice_raise_to_talk">耳に近づけて通話</string>
     <string name="settings_voice_call_sounds">通話音</string>
+    <string name="settings_voice_reply_language">返信の言語</string>
+    <string name="settings_voice_reply_language_automatic">自動</string>
     <string name="settings_voice_call_history">通話履歴</string>
     <string name="settings_voice_edit_key_label">%1$sのAPIキーを編集</string>
     <string name="settings_voice_key_verified">確認済み</string>

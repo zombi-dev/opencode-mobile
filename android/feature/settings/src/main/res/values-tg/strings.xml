@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Овоз</string>
     <string name="settings_voice_raise_to_talk">Ба гӯш бареду суҳбат кунед</string>
     <string name="settings_voice_call_sounds">Садоҳои занг</string>
+    <string name="settings_voice_reply_language">Забони ҷавоб</string>
+    <string name="settings_voice_reply_language_automatic">Худкор</string>
     <string name="settings_voice_call_history">Таърихи зангҳо</string>
     <string name="settings_voice_edit_key_label">API калиди %1$s-и худро таҳрир кунед</string>
     <string name="settings_voice_key_verified">Санҷида шуд</string>

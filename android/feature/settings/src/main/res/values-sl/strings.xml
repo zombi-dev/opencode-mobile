@@ -250,6 +250,8 @@
     <string name="settings_voice_call_voice">Glas</string>
     <string name="settings_voice_raise_to_talk">Dvigni za pogovor</string>
     <string name="settings_voice_call_sounds">Zvoki klicev</string>
+    <string name="settings_voice_reply_language">Jezik odgovora</string>
+    <string name="settings_voice_reply_language_automatic">Samodejno</string>
     <string name="settings_voice_call_history">Zgodovina klicev</string>
     <string name="settings_voice_edit_key_label">Uredi ključ API za %1$s</string>
     <string name="settings_voice_key_verified">Preverjen</string>

@@ -246,6 +246,8 @@
     <string name="settings_voice_call_voice">Veu</string>
     <string name="settings_voice_raise_to_talk">Apropa\'l per parlar</string>
     <string name="settings_voice_call_sounds">Sons de trucada</string>
+    <string name="settings_voice_reply_language">Llengua de resposta</string>
+    <string name="settings_voice_reply_language_automatic">Automàtic</string>
     <string name="settings_voice_call_history">Historial de trucades</string>
     <string name="settings_voice_edit_key_label">Edita la teva tecla API de %1$s</string>
     <string name="settings_voice_key_verified">Verificada</string>

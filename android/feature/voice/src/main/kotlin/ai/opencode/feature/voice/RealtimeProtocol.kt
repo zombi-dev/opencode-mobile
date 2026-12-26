@@ -12,6 +12,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.time.Instant
 import java.util.Base64
+import java.util.Locale
 
 // OpenAI Realtime wire protocol (GA shape, `session.type: "realtime"`), and
 // xAI's Grok Voice, which speaks it with a flatter `session.update`. Kept free
@@ -80,8 +81,12 @@ data class RealtimeSessionConfig(
     val instructions: String,
     val tools: List<RealtimeFunctionTool>,
     val transcriptionModel: String = "gpt-live-transcribe",
-    /** Without a language, short sounds transcribe as other scripts ("嗯"). */
-    val transcriptionLanguages: List<String> = listOf("en"),
+    /**
+     * Without a language, short sounds transcribe as other scripts ("嗯"). The
+     * phone's language leads and English always follows, so English words and
+     * code terms mid-call still transcribe cleanly.
+     */
+    val transcriptionLanguages: List<String> = transcriptionLanguages(listOf(Locale.getDefault().toLanguageTag())),
     /**
      * Semantic turn detection waits for a finished thought instead of a fixed
      * silence, so a pause mid-sentence doesn't end the user's turn.
@@ -191,6 +196,34 @@ data class RealtimeSessionConfig(
 
     companion object {
         const val defaultModel = "gpt-realtime-2.1"
+
+        /**
+         * The `languages` hint (ISO 639-1): the phone's first preferred
+         * language, then English, without repeats. A language with no
+         * two-letter code (like Filipino) leaves English alone. `Locale`'s
+         * legacy codes (`iw`, `in`, `ji`) map to the current ones (`he`, `id`, `yi`).
+         */
+        fun transcriptionLanguages(preferred: List<String>): List<String> {
+            val lead = preferred.firstOrNull()?.let(::alpha2)?.takeIf { it != "en" }
+            return if (lead == null) listOf("en") else listOf(lead, "en")
+        }
+
+        /**
+         * Settings › Voice › Reply Language: the fixed language's ISO 639-1 code leads `languages`,
+         * ahead of the phone's language and English, without repeats. Automatic (empty) or a code
+         * with no two-letter form leaves [then] as it is.
+         */
+        fun transcriptionLanguages(replyLanguage: String, then: List<String>): List<String> {
+            val lead = replyLanguage.takeIf { it.isNotEmpty() }?.let(::alpha2) ?: return then
+            return listOf(lead) + then.filter { it != lead }
+        }
+
+        private fun alpha2(tag: String): String? = when (val code = Locale.forLanguageTag(tag).language) {
+            "iw" -> "he"
+            "in" -> "id"
+            "ji" -> "yi"
+            else -> code
+        }.takeIf { it.length == 2 }
 
         /** Pinned rather than `grok-voice-latest`, as xAI recommends for production. */
         const val grokModel = "grok-voice-3.0"

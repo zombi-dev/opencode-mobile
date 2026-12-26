@@ -250,6 +250,8 @@
     <string name="settings_voice_call_voice">Hlas</string>
     <string name="settings_voice_raise_to_talk">Přiložením zahájit hovor</string>
     <string name="settings_voice_call_sounds">Zvuky hovorů</string>
+    <string name="settings_voice_reply_language">Jazyk odpovědí</string>
+    <string name="settings_voice_reply_language_automatic">Automaticky</string>
     <string name="settings_voice_call_history">Historie hovorů</string>
     <string name="settings_voice_edit_key_label">Upravit váš API klíč pro %1$s</string>
     <string name="settings_voice_key_verified">Ověřeno</string>

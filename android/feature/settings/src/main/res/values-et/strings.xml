@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Hääl</string>
     <string name="settings_voice_raise_to_talk">Tõsta rääkimiseks</string>
     <string name="settings_voice_call_sounds">Kõnehelid</string>
+    <string name="settings_voice_reply_language">Vastuse keel</string>
+    <string name="settings_voice_reply_language_automatic">Automaatne</string>
     <string name="settings_voice_call_history">Kõneajalugu</string>
     <string name="settings_voice_edit_key_label">Muuda oma %1$s API klahvi</string>
     <string name="settings_voice_key_verified">Kontrollitud</string>

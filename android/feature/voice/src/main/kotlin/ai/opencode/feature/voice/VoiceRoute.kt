@@ -75,18 +75,23 @@ sealed interface VoiceRoute {
         server: OpenCodeServer,
         delegation: LiveDelegation = LiveDelegation.client,
         unboundSpeechUsesInstructions: Boolean = false,
-    ): RealtimeSessionConfig = RealtimeSessionConfig(
-        engine = engine,
-        model = modelID,
-        voice = voice,
-        instructions = VoiceInstructions.build(context, route = this),
-        tools = if (engine == VoiceEngine.gptLive) emptyList() else VoiceInstructions.tools,
-        isAtEar = isAtEar,
-        serverVoice = if (isServer) server else null,
-        provider = provider,
-        liveDelegation = if (usesBrokerDelegator) delegation else LiveDelegation.client,
-        unboundSpeechUsesInstructions = unboundSpeechUsesInstructions,
-    )
+    ): RealtimeSessionConfig {
+        val config = RealtimeSessionConfig(
+            engine = engine,
+            model = modelID,
+            voice = voice,
+            instructions = VoiceInstructions.build(context, route = this),
+            tools = if (engine == VoiceEngine.gptLive) emptyList() else VoiceInstructions.tools,
+            isAtEar = isAtEar,
+            serverVoice = if (isServer) server else null,
+            provider = provider,
+            liveDelegation = if (usesBrokerDelegator) delegation else LiveDelegation.client,
+            unboundSpeechUsesInstructions = unboundSpeechUsesInstructions,
+        )
+        return config.copy(
+            transcriptionLanguages = RealtimeSessionConfig.transcriptionLanguages(context.replyLanguage, then = config.transcriptionLanguages),
+        )
+    }
 
     companion object {
         fun serverOpenAI(model: OpenAI): VoiceRoute = Server(ServerRoute.OpenAI(model))

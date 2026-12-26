@@ -246,6 +246,8 @@
     <string name="settings_voice_call_voice">Глас</string>
     <string name="settings_voice_raise_to_talk">Принеси за разговор</string>
     <string name="settings_voice_call_sounds">Звуци позива</string>
+    <string name="settings_voice_reply_language">Језик одговора</string>
+    <string name="settings_voice_reply_language_automatic">Аутоматски</string>
     <string name="settings_voice_call_history">Историја позива</string>
     <string name="settings_voice_edit_key_label">Уреди свој API кључ за %1$s</string>
     <string name="settings_voice_key_verified">Проверен</string>

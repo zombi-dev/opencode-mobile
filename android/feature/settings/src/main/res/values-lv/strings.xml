@@ -246,6 +246,8 @@
     <string name="settings_voice_call_voice">Balss</string>
     <string name="settings_voice_raise_to_talk">Pacelt, lai runātu</string>
     <string name="settings_voice_call_sounds">Zvanu skaņas</string>
+    <string name="settings_voice_reply_language">Atbildes valoda</string>
+    <string name="settings_voice_reply_language_automatic">Automātiski</string>
     <string name="settings_voice_call_history">Zvanu vēsture</string>
     <string name="settings_voice_edit_key_label">Rediģēt tavu %1$s API atslēgu</string>
     <string name="settings_voice_key_verified">Pārbaudīta</string>

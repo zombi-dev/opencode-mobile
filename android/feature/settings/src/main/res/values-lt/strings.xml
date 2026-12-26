@@ -250,6 +250,8 @@
     <string name="settings_voice_call_voice">Balsas</string>
     <string name="settings_voice_raise_to_talk">Pakelti ir kalbėti</string>
     <string name="settings_voice_call_sounds">Skambučių garsai</string>
+    <string name="settings_voice_reply_language">Atsakymo kalba</string>
+    <string name="settings_voice_reply_language_automatic">Automatiškai</string>
     <string name="settings_voice_call_history">Skambučių istorija</string>
     <string name="settings_voice_edit_key_label">Redaguoti jūsų %1$s API raktą</string>
     <string name="settings_voice_key_verified">Patikrintas</string>

@@ -242,6 +242,8 @@
     <string name="settings_voice_call_voice">Ses</string>
     <string name="settings_voice_raise_to_talk">Konuşmak için kaldır</string>
     <string name="settings_voice_call_sounds">Arama sesleri</string>
+    <string name="settings_voice_reply_language">Yanıt dili</string>
+    <string name="settings_voice_reply_language_automatic">Otomatik</string>
     <string name="settings_voice_call_history">Arama geçmişi</string>
     <string name="settings_voice_edit_key_label">%1$s API anahtarınızı düzenleyin</string>
     <string name="settings_voice_key_verified">Doğrulandı</string>

@@ -250,6 +250,8 @@
     <string name="settings_voice_call_voice">Głos</string>
     <string name="settings_voice_raise_to_talk">Podnieś, by rozmawiać</string>
     <string name="settings_voice_call_sounds">Dźwięki rozmów</string>
+    <string name="settings_voice_reply_language">Język odpowiedzi</string>
+    <string name="settings_voice_reply_language_automatic">Automatycznie</string>
     <string name="settings_voice_call_history">Historia rozmów</string>
     <string name="settings_voice_edit_key_label">Edytuj swój klucz API %1$s</string>
     <string name="settings_voice_key_verified">Zweryfikowany</string>
