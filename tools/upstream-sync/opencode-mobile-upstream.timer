@@ -1,0 +1,10 @@
+[Unit]
+Description=Check OpenCode Mobile upstream for new commits every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:43
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

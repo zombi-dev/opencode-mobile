@@ -72,3 +72,5 @@ The signed APK was tested on Android 11 and 12 emulators. Physical Samsung devic
 This project combines [OpenCode Mobile](https://github.com/anomalyco/opencode-mobile) with [vincenzosco’s Android 11 port](https://github.com/vincenzosco/opencode-mobile/commit/669cd313ea0abc5e576485e18929532945e53449), [St3rbenK’s compatibility work](https://github.com/anomalyco/opencode-mobile/pull/308) and [Will1022’s dictation fix](https://github.com/anomalyco/opencode-mobile/pull/295). Thanks to the contributors behind the [36 community commits](https://github.com/zombi-dev/opencode-mobile/compare/f95750ba...20f00774) included in the first release.
 
 `dev` is the integrated branch. This repository publishes Android APKs only. It retains the upstream [iOS app](ios/), [notification relay](relay/) and [shared packages](packages/) for reference.
+
+[Upstream reviews](tools/upstream-sync/README.md) collect new OpenCode Mobile commits in one pull request. Merging and releasing an APK are separate decisions.
