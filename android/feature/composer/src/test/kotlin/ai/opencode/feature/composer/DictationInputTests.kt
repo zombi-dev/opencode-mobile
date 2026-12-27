@@ -10,6 +10,14 @@ import org.junit.Test
  * "whose samples all convert to `value`" is simply filled with it.
  */
 class DictationInputTests {
+    @Test fun recognizerPrefersTheAppLanguageAndKeepsAnAvailableRegionalTag() {
+        val preferred = java.util.Locale.forLanguageTag("es-MX")
+        assertEquals("es-MX", dictationLanguage(preferred, null))
+        assertEquals("es-MX", dictationLanguage(preferred, listOf("es-ES", "es-MX")))
+        assertEquals("es-ES", dictationLanguage(preferred, listOf("en-US", "es-ES")))
+        assertEquals("en-US", dictationLanguage(preferred, listOf("en-US")))
+    }
+
     private val micFormat = DictationAudioFormat(sampleRate = 48_000, channelCount = 1)
     private val analyzerFormat = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
 

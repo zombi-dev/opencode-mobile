@@ -5,6 +5,7 @@ import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.log.AppLog
+import ai.opencode.core.strings.StringsClient
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.voice.AudioSessionGeneration
 import android.Manifest
@@ -263,7 +264,11 @@ class DictationEngine(
                     AudioSessionGeneration.value
                 },
                 sessionOwner = { AudioSessionGeneration.value },
-                startCapture = { input, onEvent -> LiveCapture.start(context, audio, input, onEvent) },
+                startCapture = { input, onEvent ->
+                    if (Build.VERSION.SDK_INT >= 33) LiveCapture.start(context, audio, input, onEvent)
+                    // Before EXTRA_AUDIO_SOURCE the recognition service owns the microphone.
+                    else DictationCapture(DictationAudioFormat(SPEECH_RATE, 1), stop = {})
+                },
                 releaseSession = { end, owner -> audio.release(end, owner) },
                 loadModel = { install -> speech.loadedModel(install).model() },
             )
@@ -461,14 +466,23 @@ class BufferConverter(private val source: DictationAudioFormat, target: Dictatio
     }
 }
 
+internal fun dictationLanguage(preferred: Locale, supported: List<String>?): String {
+    val tag = preferred.toLanguageTag()
+    if (supported == null) return tag
+    return supported.firstOrNull { it.equals(tag, ignoreCase = true) }
+        ?: supported.firstOrNull { Locale.forLanguageTag(it).language == preferred.language }
+        ?: supported.firstOrNull { it.equals("en-US", ignoreCase = true) }
+        ?: throw DictationError.LocaleUnsupported()
+}
+
 /**
- * The recognizer's language, install and kind (on-device or not), resolved once.
+ * The recognizer's language, install and kind (on-device or not), resolved per app locale.
  * Every recognizer call runs on the main thread, as `SpeechRecognizer` requires.
  */
 private class SpeechSetup(private val context: Context) {
     private val mutex = Mutex()
 
-    private data class Language(val tag: String, val onDevice: Boolean, val isInstallFallback: Boolean)
+    private data class Language(val tag: String, val onDevice: Boolean, val isInstallFallback: Boolean, val preferred: Locale)
     private var resolved: Language? = null
 
     /**
@@ -492,9 +506,9 @@ private class SpeechSetup(private val context: Context) {
      * One shared resolution and install: every load joins the one under way. A
      * failure isn't kept, so a later attempt retries.
      */
-    @Suppress("NewApi")
     private suspend fun setup(install: Boolean): Language = mutex.withLock {
-        resolved?.let { return it }
+        val preferred = dependency(StringsClient).locale()
+        resolved?.takeIf { it.preferred == preferred }?.let { return it }
         val onDevice = withContext(Dispatchers.Main) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
@@ -504,18 +518,18 @@ private class SpeechSetup(private val context: Context) {
         }
         val available = withContext(Dispatchers.Main) { SpeechRecognizer.isRecognitionAvailable(context) }
         if (!onDevice && !available) throw DictationError.LocaleUnsupported()
-        val support = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            withTimeoutOrNull(INSTALL_WAIT) { support(onDevice) }
-        } else {
-            null
+        if (Build.VERSION.SDK_INT < 33) {
+            return@withLock Language(preferred.toLanguageTag(), onDevice, isInstallFallback = false, preferred = preferred)
+                .also { resolved = it }
         }
+        val support = withTimeoutOrNull(INSTALL_WAIT) { support(onDevice) }
         val supported = when {
             support == null -> null
-            onDevice -> support!!.installedOnDeviceLanguages + support!!.pendingOnDeviceLanguages + support!!.supportedOnDeviceLanguages
-            else -> support!!.onlineLanguages + support!!.installedOnDeviceLanguages
+            onDevice -> support.installedOnDeviceLanguages + support.pendingOnDeviceLanguages + support.supportedOnDeviceLanguages
+            else -> support.onlineLanguages + support.installedOnDeviceLanguages
         }
-        val language = bestLocale(supported)
-        val needsInstall = onDevice && support != null && language !in support!!.installedOnDeviceLanguages
+        val language = dictationLanguage(preferred, supported)
+        val needsInstall = onDevice && support != null && language !in support.installedOnDeviceLanguages
         // Warming up never downloads: `triggerModelDownload` shows a system
         // dialog, which belongs to the press that needs the language.
         if (needsInstall && !install) throw DictationModelNotInstalled()
@@ -523,15 +537,15 @@ private class SpeechSetup(private val context: Context) {
             install(language) ?: awaitInstalled(language)
         } == true
         if (!installed && !available) throw DictationError.LocaleUnsupported()
-        val result = Language(language, onDevice = installed && onDevice, isInstallFallback = !installed)
+        val result = Language(language, onDevice = installed && onDevice, isInstallFallback = !installed, preferred = preferred)
         resolved = result
         result
     }
 
-    @Suppress("NewApi")
+    @RequiresApi(33)
     /** What the recognizer supports, or nil when it can't say (dictation then tries the current language). */
     private suspend fun support(onDevice: Boolean): RecognitionSupport? = withContext(Dispatchers.Main) {
-        val recognizer = if (onDevice && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val recognizer = if (onDevice) {
             SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
         } else {
             SpeechRecognizer.createSpeechRecognizer(context)
@@ -557,7 +571,7 @@ private class SpeechSetup(private val context: Context) {
         }
     }
 
-    @Suppress("NewApi")
+    @RequiresApi(33)
     /** Downloads the on-device model for [language]: true installed, null scheduled, false when it won't be there. */
     private suspend fun install(language: String): Boolean? = withContext(Dispatchers.Main) {
         val recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
@@ -581,7 +595,7 @@ private class SpeechSetup(private val context: Context) {
      * request and this polling by [INSTALL_WAIT]. False if no longer pending (declined or failed)
      * after [INSTALL_GRACE].
      */
-    @Suppress("NewApi")
+    @RequiresApi(33)
     private suspend fun awaitInstalled(language: String): Boolean {
         val started = SystemClock.uptimeMillis()
         while (true) {
@@ -597,15 +611,6 @@ private class SpeechSetup(private val context: Context) {
         }
         AppLog.voice.notice("dictation_language_not_installed")
         return false
-    }
-
-    private fun bestLocale(supported: List<String>?): String {
-        val current = Locale.getDefault()
-        val tag = current.toLanguageTag()
-        if (supported == null) return tag
-        if (supported.any { it.equals(tag, ignoreCase = true) }) return tag
-        supported.firstOrNull { Locale.forLanguageTag(it).language == current.language }?.let { return it }
-        return supported.firstOrNull { it.equals("en-US", ignoreCase = true) } ?: throw DictationError.LocaleUnsupported()
     }
 
     private companion object {
@@ -650,7 +655,12 @@ private class LoadedSpeech(
 
     fun model(): DictationModel = DictationModel(
         start = { input, format -> withContext(Dispatchers.Main) { start(input, format) } },
-        finish = { done.await() },
+        finish = {
+            if (Build.VERSION.SDK_INT < 33) withContext(Dispatchers.Main) {
+                if (!destroyed) recognizer.stopListening()
+            }
+            done.await()
+        },
         isInstallFallback = isInstallFallback,
         cancel = {
             withContext(Dispatchers.Main) {
@@ -664,16 +674,20 @@ private class LoadedSpeech(
     private fun start(input: DictationInput, format: DictationAudioFormat): ReceiveChannel<DictationResult> {
         val channel = Channel<DictationResult>(Channel.UNLIMITED)
         results = channel
-        val (read, write) = ParcelFileDescriptor.createPipe().let { it[0] to it[1] }
-        readEnd = read
-        val writer = PipeWriter(write).also { this.writer = it }
         recognizer.setRecognitionListener(Listener(channel))
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
             .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
-            .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, read)
+        if (Build.VERSION.SDK_INT < 33) {
+            recognizer.startListening(intent)
+            return channel
+        }
+        val (read, write) = ParcelFileDescriptor.createPipe().let { it[0] to it[1] }
+        readEnd = read
+        val writer = PipeWriter(write).also { this.writer = it }
+        intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, read)
             .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
             .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
             .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, TARGET.sampleRate)

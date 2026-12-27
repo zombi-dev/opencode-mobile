@@ -1,5 +1,6 @@
 package ai.opencode.feature.composer
 
+import ai.opencode.core.audio.addOnModeChangedListenerCompat
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
@@ -18,7 +19,6 @@ import android.media.AudioManager
 import android.media.AudioPlaybackConfiguration
 import android.media.AudioRecord
 import android.media.AudioRecordingConfiguration
-import android.os.Build
 import android.media.MediaRecorder
 import android.os.Bundle
 import android.os.Handler
@@ -803,11 +803,9 @@ private object LiveDictationAudioEvents {
                 playing = now
             }
         }, main)
-        // A call taking the audio. addOnModeChangedListener is API 31+: skipped on Android 11.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            audioManager.addOnModeChangedListener(Executor(main::post)) { mode ->
-                if (isCallMode(mode)) handler(DictationAudioEvent.InterruptionBegan)
-            }
+        // A call taking the audio.
+        audioManager.addOnModeChangedListenerCompat(Executor(main::post)) { mode ->
+            if (isCallMode(mode)) handler(DictationAudioEvent.InterruptionBegan)
         }
         // Devices coming and going.
         audioManager.registerAudioDeviceCallback(object : AudioDeviceCallback() {
@@ -899,12 +897,8 @@ object LiveCapture {
             if (previous != null && id != previous) onEvent(DictationCaptureEvent.Interrupted)
         }
         record.addOnRoutingChangedListener(routing, main)
-        val modes = AudioManager.OnModeChangedListener { mode ->
+        val modes = audioManager.addOnModeChangedListenerCompat(Executor(main::post)) { mode ->
             if (LiveDictationAudioEvents.isCallMode(mode)) onEvent(DictationCaptureEvent.Interrupted)
-        }
-        // addOnModeChangedListener / removeOnModeChangedListener are API 31+: skipped on Android 11.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            audioManager.addOnModeChangedListener(Executor(main::post), modes)
         }
         val recordings = object : AudioManager.AudioRecordingCallback() {
             override fun onRecordingConfigChanged(configs: MutableList<AudioRecordingConfiguration>) {
@@ -922,9 +916,7 @@ object LiveCapture {
             },
             removeObservers = {
                 record.removeOnRoutingChangedListener(routing)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    audioManager.removeOnModeChangedListener(modes)
-                }
+                modes?.close()
                 audioManager.unregisterAudioRecordingCallback(recordings)
             },
         )

@@ -13,6 +13,7 @@ import ai.opencode.core.store.observe
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.AgentDisplayName
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -116,13 +117,15 @@ fun SessionsSettingsView(store: SettingsStore) {
                 onCheckedChange = { send(HomeSettingsFeature.Action.DictationChanged(it)) },
             )
         }
-        settingsSection(key = "send-voice-as-audio", footer = footerText(audioFooter)) {
-            SettingsToggleRow(
-                stringResource(R.string.settings_sessions_send_voice_as_audio),
-                checked = sendVoiceAsAudio,
-                onCheckedChange = { send(HomeSettingsFeature.Action.SendVoiceAsAudioChanged(it)) },
-                enabled = dictation,
-            )
+        if (Build.VERSION.SDK_INT >= 33) {
+            settingsSection(key = "send-voice-as-audio", footer = footerText(audioFooter)) {
+                SettingsToggleRow(
+                    stringResource(R.string.settings_sessions_send_voice_as_audio),
+                    checked = sendVoiceAsAudio,
+                    onCheckedChange = { send(HomeSettingsFeature.Action.SendVoiceAsAudioChanged(it)) },
+                    enabled = dictation,
+                )
+            }
         }
         settingsSection(key = "transcript", header = transcriptHeader) {
             VerbosityRow(verbosity) { send(HomeSettingsFeature.Action.TranscriptVerbosityChanged(it)) }
