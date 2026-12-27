@@ -960,7 +960,8 @@ private class DockScope(
         val colors = OpenCodeTheme.colors
         val name = OpenCodeToolCall.displayName(permission.action)
         // What it does, in the tool call's own words; an edit names its file.
-        val description = call?.input?.obj?.get("description")?.string?.trim()?.ifEmpty { null }
+        val description = permission.message?.trim()?.ifEmpty { null }
+            ?: call?.input?.obj?.get("description")?.string?.trim()?.ifEmpty { null }
             ?: permission.filePreview?.let { lastPathComponent(it.first) }?.ifEmpty { null }
         val owner = captionText(name, permission.sessionID)
         val caption = buildAnnotatedString {
@@ -971,7 +972,12 @@ private class DockScope(
             }
         }
         val spoken = description?.let { "$owner, $it" } ?: owner
-        val command = call?.input?.obj?.get("command")?.string?.ifEmpty { null }
+        val command = if (permission.action == "shell" || permission.action == "bash") {
+            (permission.metadata?.get("input") ?: call?.input)?.obj?.get("command")?.string?.ifBlank { null }
+        } else null
+        val arguments = remember(permission, call?.input) {
+            if (command == null) permission.argumentsPreview(call?.input) else null
+        }
         val expanded = state.expandedPermissionID == permission.id
         val fontScale = LocalDensity.current.fontScale
         RequestPanelFallback(
@@ -989,7 +995,7 @@ private class DockScope(
             },
         ) {
             Header(caption, spoken, closes = dock.requestFailures[permission.id]?.isSettled == true)
-            SummaryRow(permission, command, expanded)
+            SummaryRow(permission, command, arguments, expanded)
             if (expanded) {
                 val entrance = rememberEntrance(animate = true, slide = false)
                 FadingScroll(
@@ -999,7 +1005,7 @@ private class DockScope(
                     identifier = "request-command",
                     modifier = entrance,
                 ) {
-                    PermissionPreview(permission, command)
+                    PermissionPreview(permission, command, arguments)
                 }
             }
             ErrorLines(permission.id, isForm = false)
@@ -1008,9 +1014,9 @@ private class DockScope(
 
     /** What's asked, in a line or two; tapping it shows the whole command or diff. */
     @Composable
-    fun SummaryRow(permission: OpenCodePermissionRequest, command: String?, expanded: Boolean) {
+    fun SummaryRow(permission: OpenCodePermissionRequest, command: String?, arguments: String?, expanded: Boolean) {
         val colors = OpenCodeTheme.colors
-        val summary = remember(permission, command) { PermissionSummary(permission, command) }
+        val summary = remember(permission, command, arguments) { PermissionSummary(permission, command, arguments) }
         // It turns over; under Reduce Motion the glyph swaps instead.
         val turn by animateFloatAsState(
             MotionReduce.rotation(if (expanded) 180f else 0f, reducedMotion),
@@ -1036,7 +1042,7 @@ private class DockScope(
                 .clearAndSetSemantics {
                     contentDescription = summary.text
                     stateDescription = if (expanded) expandedText else collapsedText
-                    onClick(label = if (expanded) hideDetailsText else if (summary.isCode) showCommandText else showDetailsText) {
+                    onClick(label = if (expanded) hideDetailsText else if (command != null) showCommandText else showDetailsText) {
                         state.expandedPermissionID = if (expanded) null else permission.id
                         true
                     }
