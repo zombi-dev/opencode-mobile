@@ -113,6 +113,9 @@ tests loop inside one test). Tests driving `SessionFeature`, `HomeFeature` or `A
 `:feature:session` (branch `tests/session`), drawer and `:app` ("skipped"); each Kotlin file's header
 lists them by name. "Dropped" tests can't exist as JVM unit tests. Tests needing Android framework classes (`ContentResolver`, Bitmap encode/decode, `KeyEvent`, drawing) run under Robolectric (test-only, native graphics).
 
+Android-only: `ComposerKeyboardProgressTests` advances the simulated frame clock so the field
+can request focus before the test hands it keyboard control or reads its accessibility state.
+
 | iOS file | Kotlin file | Ported | Skipped (owner) | Dropped (reason) |
 | --- | --- | ---: | --- | --- |
 | `ComposerMorphPhaseTests.swift` | – | 0 | – | All: Android uses the system photo picker, so the in-app photo sheet is not ported. |
