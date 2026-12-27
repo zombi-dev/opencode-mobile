@@ -37,6 +37,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowChoreographer
 
 /**
  * Pushing and popping a subagent flips the session screen's `isCovered`, and the composer's text
@@ -50,6 +51,9 @@ class ComposerIdentityTests {
     @get:Rule val isolation = TestIsolationRule()
 
     @Test fun pushingAndPoppingSubagentKeepsComposerStructuralIdentity() {
+        // The running-session glyph requests another frame forever; only pump() should advance time.
+        ShadowChoreographer.setPaused(true)
+        ShadowChoreographer.setFrameDelay(java.time.Duration.ofMillis(16))
         val state = makeSessionState(
             id = "ses_identity",
             title = "Identity check",
@@ -90,6 +94,7 @@ class ComposerIdentityTests {
             assertEquals(false, sessionStore.state.isCovered)
             assertEquals("Popping a subagent must not recreate the composer's text field", initialTextID, findTextField(view)?.id)
         } finally {
+            view.disposeComposition()
             activity.finish()
             scope.cancel()
         }
