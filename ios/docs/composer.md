@@ -95,8 +95,10 @@ extra attempts; the identity is observational only (network-resilience.md).
   keeps the caret in view as scrolling turns on.
 - A typed or deleted line grows or shrinks the field on a short spring
   (`composer.lines.grow`, 0.28 s, no bounce): `ComposerTextInput.Coordinator.textViewDidChange`
-  sets the text inside `withAnimation` when the fitted height changes, so the next keystroke
-  retargets it with its velocity, and the list rides the composer's drawn top
+  sets the text inside `withAnimation` and notifies `ComposerLineGrowthState` when the fitted
+  height changes, so `ComposerLineGrowthModifier` carries the spring across `ComposerFieldScope`
+  to the outer composer column without subscribing `SessionView` or the composer to `draft`; the
+  next keystroke retargets it with its velocity, and the list rides the composer's drawn top
   (docs/transcript.md, "Bottom chrome moves as one"). While the field is shorter or taller
   than its text, `ImagePasteTextView` holds the text to its bottom (`holdLineGrowth`), so the
   caret's line stays put and no line is clipped at the bottom, except that growing never
@@ -106,7 +108,10 @@ extra attempts; the identity is observational only (network-resilience.md).
 - Programmatic text takes the same path: an update that arrives inside an animation
   (`configure(animatesHeight:)`) holds the text the same way (`beginLineGrowth`). A send
   clears a multiline draft inside a critical spring quicker than the list's arrival glide
-  (`ImagePasteTextView.sendShrinkAnimation`, ω = `composer.lines.sendShrinkSpeed`, default 1.25,
+  (also forwarded through `ComposerLineGrowthState` outside `withAnimation` once the draft clears
+  so the modifier upgrades the implicit `invalidateIntrinsicContentSize` layout pass — or on the
+  image-clear spring while an image flight is active —
+  `ImagePasteTextView.sendShrinkAnimation`, ω = `composer.lines.sendShrinkSpeed`, default 1.25,
   × `BottomSpring.arrivalOmega`).
   Both start in the send's update and the glide aims at the bottom the composer leaves, so
   the composer lands first and the bubble lands once: a slower shrink let the glide land and
@@ -134,8 +139,9 @@ extra attempts; the identity is observational only (network-resilience.md).
     rewrites the whole draft once.
   - `ImagePasteTextView` stays on TextKit 2 throughout styling, inline autocomplete chips
     (`NSTextLayoutManagerDelegate`), and send snapshots (`ComposerSendTransition`), never
-    touching `.layoutManager`. `sizeThatFits` keeps its answer for the text, width, insets,
-    font and styling generation, so a keystroke runs TextKit once however many callers ask
+    touching `.layoutManager`. `sizeThatFits` keeps its last four requested sizes (LRU) for the
+    same text, insets, font, padding and styling generation, so a keystroke runs TextKit once per
+    distinct proposed size while cached however many callers ask
     (line growth, the layout, the tail). `configure` invalidates the field's size only when its
     fitted height or overflow changed.
   - The composer's frame and readable column for the resting orb's room live in

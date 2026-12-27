@@ -34,6 +34,10 @@ struct ComposerTextInput: UIViewRepresentable {
   var onFocusKeyboard: (() -> Void)? = nil
   var onCommandReturn: (() -> Void)? = nil
   var onNonSendNewline: ((String) -> Void)? = nil
+  /// Fired right before a typed edit changes the field's fitted line height,
+  /// carrying the spring so the outer composer column (outside `ComposerFieldScope`)
+  /// animates with the field without observing `store.draft`.
+  var onLineGrowth: ((Animation) -> Void)? = nil
   var onDropTargetedChange: ((Bool) -> Void)? = nil
   /// True while something covering the composer owns it (One Picker open), so
   /// UIKit restoring focus as a sheet leaves can't raise the keyboard over it.
@@ -302,6 +306,12 @@ struct ComposerTextInput: UIViewRepresentable {
         view.notifyNonSendNewlineIfNeeded(previousText: parent.text)
         lineGrowth = lineGrowthAnimation(for: view)
       }
+      // Keep the generation bump outside withAnimation: UIViewRepresentable's
+      // invalidateIntrinsicContentSize re-measures sizeThatFits on the implicit
+      // (non-animated) layout transaction, so ComposerLineGrowthModifier must
+      // invalidate in that transaction (not the separate withAnimation one) to
+      // attach the spring to the outer composer column and ComposerTopEdge.
+      if let lineGrowth { parent.onLineGrowth?(lineGrowth) }
       if let onEdit = parent.onEdit {
         let caret = parent.autocompleteBridge?.caretUpdateAfterEdit(in: textView) ?? .unchanged
         if let lineGrowth {
@@ -328,7 +338,8 @@ struct ComposerTextInput: UIViewRepresentable {
       // Holding the text (`contentOffset`) mid-composition commits an IME's
       // marked text where the line wraps (#190): a composing line lands at once.
       guard !reduceMotion, view.bounds.width > 0, view.markedTextRange == nil,
-            !(parent.returnKeySends && ImagePasteTextView.isSingleAppendedNewline(view.text ?? "", after: parent.text)) else { return nil }
+            !(parent.returnKeySends && !view.isPerformingNonSendEdit
+              && ImagePasteTextView.isSingleAppendedNewline(view.text ?? "", after: parent.text)) else { return nil }
       let target = parent.fittedHeight(width: view.bounds.width, uiView: view).height
       return view.beginLineGrowth(toward: target) ? ComposerTunables.lineGrowth.animation : nil
     }
@@ -461,7 +472,7 @@ final class ImagePasteTextView: UITextView, UITextDropDelegate {
   var commandReturnHandler: (() -> Void)?
   var nonSendNewlineHandler: ((String) -> Void)?
   var dropTargetedHandler: ((Bool) -> Void)?
-  private var isPerformingNonSendEdit = false
+  private(set) var isPerformingNonSendEdit = false
   private var didNotifyNonSendNewline = false
   weak var autocompleteBridge: ComposerAutocompleteTextBridge?
   fileprivate var isPublishingText = false
@@ -791,31 +802,55 @@ final class ImagePasteTextView: UITextView, UITextDropDelegate {
       return CGSize(width: size.width, height: min(size.height, max(contentSize.height, ceil(lineHeight * 12 + insets))))
     }
     let key = FitKey(
-      text: text ?? "", size: size, insets: textContainerInset, font: font,
+      text: text ?? "", insets: textContainerInset, font: font,
       padding: textContainer.lineFragmentPadding, styling: autocompleteBridge?.stylingGeneration ?? 0
     )
-    if let fit, fit.key == key { return fit.size }
+    if let fit, fit.key == key, let index = fit.sizes.firstIndex(where: { $0.size == size }) {
+      let entry = fit.sizes[index]
+      if index + 1 < fit.sizes.count {
+        var current = fit
+        current.sizes.remove(at: index)
+        current.sizes.append(entry)
+        self.fit = current
+      }
+      return entry.fitted
+    }
     #if DEBUG
+    sizeThatFitsMeasurementsForTesting += 1
     ComposerTextPerfProbe.count(&ComposerTextPerfProbe.measurements)
     #endif
     let fitted = super.sizeThatFits(size)
     if let textLayoutManager, length <= Self.maxFullLayoutLength {
       textLayoutManager.ensureLayout(for: textLayoutManager.documentRange)
     }
-    fit = (key, fitted)
+    if !size.width.isNaN, !size.height.isNaN {
+      if var current = fit, current.key == key {
+        if current.sizes.count >= Self.maxCachedFitSizes { current.sizes.removeFirst() }
+        current.sizes.append((size, fitted))
+        fit = current
+      } else {
+        fit = (key, [(size, fitted)])
+      }
+    }
     return fitted
   }
 
   private struct FitKey: Equatable {
     var text: String
-    var size: CGSize
     var insets: UIEdgeInsets
     var font: UIFont?
     var padding: CGFloat
     var styling: Int
   }
 
-  private var fit: (key: FitKey, size: CGSize)?
+  /// SwiftUI layout passes alternate between probe widths (e.g. ideal 320 and
+  /// the resolved container width) for the same text; keeping a few widths per
+  /// content key avoids evicting and re-running TextKit 2 layout every frame.
+  private static let maxCachedFitSizes = 4
+  private var fit: (key: FitKey, sizes: [(size: CGSize, fitted: CGSize)])?
+  #if DEBUG
+  private(set) var sizeThatFitsMeasurementsForTesting = 0
+  #endif
 
   override func layoutSubviews() {
     super.layoutSubviews()

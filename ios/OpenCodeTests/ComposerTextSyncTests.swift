@@ -294,4 +294,114 @@ struct ComposerTextSyncTests {
     view.text = ""
     #expect(view.selectedRange == NSRange(location: 0, length: 0))
   }
+
+  @Test
+  func onLineGrowthFiresOnlyWhenTypedEditChangesFittedHeight() {
+    let view = ImagePasteTextView(frame: CGRect(x: 0, y: 0, width: 280, height: 24))
+    let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 400))
+    window.addSubview(view)
+    window.makeKeyAndVisible()
+    defer { view.removeFromSuperview(); window.isHidden = true }
+    let state = ComposerLineGrowthState()
+    var draft = "hi"
+    var returnKeySends = false
+    func makeInput() -> ComposerTextInput {
+      ComposerTextInput(
+        text: Binding(get: { draft }, set: { draft = $0 }),
+        currentText: { draft },
+        isFocused: .constant(true),
+        expanded: true,
+        onImagePaste: { _ in },
+        onLineGrowth: { state.trigger($0) },
+        returnKeySends: returnKeySends
+      )
+    }
+    var input = makeInput()
+    let coordinator = input.makeCoordinator()
+    input.configure(view, coordinator: coordinator)
+    _ = input.measureSize(width: 280, uiView: view)
+    #expect(state.generation == 0)
+
+    // Same-line edit stays quiet.
+    view.text = "hi!"
+    coordinator.textViewDidChange(view)
+    input.configure(view, coordinator: coordinator)
+    _ = input.measureSize(width: 280, uiView: view)
+    #expect(state.generation == 0)
+
+    // Adding a line emits the growth spring once.
+    view.text = "hi!\nline 2"
+    coordinator.textViewDidChange(view)
+    input.configure(view, coordinator: coordinator)
+    _ = input.measureSize(width: 280, uiView: view)
+    #expect(state.generation == 1)
+    #expect(state.animation != nil)
+
+    // Reduce Motion skips the spring.
+    coordinator.reduceMotion = true
+    view.text = "hi!\nline 2\nline 3"
+    coordinator.textViewDidChange(view)
+    input.configure(view, coordinator: coordinator)
+    _ = input.measureSize(width: 280, uiView: view)
+    #expect(state.generation == 1)
+
+    // A single appended newline when Return sends skips the spring.
+    coordinator.reduceMotion = false
+    returnKeySends = true
+    input = makeInput()
+    input.configure(view, coordinator: coordinator)
+    _ = input.measureSize(width: 280, uiView: view)
+    view.text = draft + "\n"
+    coordinator.textViewDidChange(view)
+    #expect(state.generation == 1)
+
+    // A non-send trailing newline (Shift-Return or paste) still animates growth.
+    draft = "hi!\nline 2\nline 3"
+    view.text = draft
+    input = makeInput()
+    input.configure(view, coordinator: coordinator)
+    _ = input.measureSize(width: 280, uiView: view)
+    view.performNonSendEdit {
+      view.text = draft + "\n"
+      coordinator.textViewDidChange(view)
+    }
+    #expect(state.generation == 2)
+  }
+
+  @Test
+  func sizeThatFitsCachesAlternatingWidthsUntilContentChanges() {
+    let view = ImagePasteTextView(frame: CGRect(x: 0, y: 0, width: 360, height: 40))
+    view.font = .systemFont(ofSize: 17)
+    view.text = "Can you check why the drawer stutters when four sessions stream at once?"
+    let narrow = CGSize(width: 140, height: CGFloat.greatestFiniteMagnitude)
+    let wide = CGSize(width: 520, height: CGFloat.greatestFiniteMagnitude)
+    let a1 = view.sizeThatFits(narrow)
+    let b1 = view.sizeThatFits(wide)
+    #expect(a1.height > b1.height, "Narrow width wraps taller than wide width")
+    #expect(view.sizeThatFitsMeasurementsForTesting == 2)
+
+    for _ in 0..<3 {
+      #expect(view.sizeThatFits(narrow) == a1)
+      #expect(view.sizeThatFits(wide) == b1)
+    }
+    #expect(view.sizeThatFitsMeasurementsForTesting == 2, "Alternating probe widths hit the cache")
+
+    // Filling past the 4-size LRU keeps the refreshed narrow width and evicts wide (unlike FIFO or unbounded).
+    _ = view.sizeThatFits(CGSize(width: 200, height: CGFloat.greatestFiniteMagnitude))
+    _ = view.sizeThatFits(CGSize(width: 300, height: CGFloat.greatestFiniteMagnitude))
+    #expect(view.sizeThatFits(narrow) == a1) // refresh narrow above wide
+    #expect(view.sizeThatFitsMeasurementsForTesting == 4)
+    _ = view.sizeThatFits(CGSize(width: 420, height: CGFloat.greatestFiniteMagnitude)) // evicts wide
+    #expect(view.sizeThatFitsMeasurementsForTesting == 5)
+    #expect(view.sizeThatFits(narrow) == a1)
+    #expect(view.sizeThatFitsMeasurementsForTesting == 5, "Refreshed narrow entry remains cached")
+    #expect(view.sizeThatFits(wide) == b1)
+    #expect(view.sizeThatFitsMeasurementsForTesting == 6, "Least-recently-used wide entry was evicted")
+
+    // Changing text drops resident cached sizes (narrow is still resident) and measures fresh.
+    view.text = "Short"
+    let short = view.sizeThatFits(narrow)
+    #expect(short.height < a1.height)
+    #expect(view.sizeThatFitsMeasurementsForTesting == 7)
+  }
 }
