@@ -32,7 +32,8 @@ import android.view.KeyboardShortcutGroup
 import android.view.Menu
 import android.view.ViewGroup
 import android.view.Window
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.activity.OnBackPressedCallback
 import ai.opencode.devtools.DevTools
 import ai.opencode.devtools.DevToolsOverlay
@@ -55,7 +56,7 @@ import kotlinx.coroutines.launch
  * The app's window. Its [Store] lives in a retained [RootStore] so configuration changes keep state
  * and in-flight effects. [route] turns intents into [AppFeature.Action]s.
  */
-class MainActivity : ComponentActivity(), SessionKeyboardShortcutHost {
+class MainActivity : AppCompatActivity(), SessionKeyboardShortcutHost {
     private val root: RootStore by viewModels()
     private val store get() = root.store
 
@@ -74,8 +75,7 @@ class MainActivity : ComponentActivity(), SessionKeyboardShortcutHost {
     override var sessionKeyboardShortcuts: SessionKeyboardShortcutHandler? = null
 
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(newBase)
-        LeftToRight.configuration(newBase)?.let(::applyOverrideConfiguration)
+        super.attachBaseContext(LeftToRight.configuration(newBase)?.let(newBase::createConfigurationContext) ?: newBase)
     }
 
     private class TouchModeExit(val at: Long, val hadFocus: Boolean)
@@ -109,6 +109,7 @@ class MainActivity : ComponentActivity(), SessionKeyboardShortcutHost {
             Process.killProcess(Process.myPid())
             return
         }
+        if (Build.VERSION.SDK_INT < 33) (application as OpenCodeApplication).languageResources = resources
         // Debug lab hooks run before anything reads the store.
         if (savedInstanceState == null) LabLaunch.apply(intent)
         // The transcript cache decodes off the main thread; the store's first read takes it.
@@ -223,9 +224,16 @@ class MainActivity : ComponentActivity(), SessionKeyboardShortcutHost {
                     false -> UiModeManager.MODE_NIGHT_NO
                     null -> UiModeManager.MODE_NIGHT_AUTO
                 }
-                // setApplicationNightMode is API 31+: skipped on Android 11.
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     uiModeManager.setApplicationNightMode(mode)
+                } else {
+                    AppCompatDelegate.setDefaultNightMode(
+                        when (scheme.isDark) {
+                            true -> AppCompatDelegate.MODE_NIGHT_YES
+                            false -> AppCompatDelegate.MODE_NIGHT_NO
+                            null -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+                        },
+                    )
                 }
             }
         }
