@@ -21,6 +21,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
@@ -123,7 +124,7 @@ internal object PushNotifications {
             val shown = active.firstOrNull { it.id == SessionPushNotifications.NOTIFICATION_ID && it.tag == key }
             if (shown != null && shown.notification.extras.getBoolean(EXTRA_LEAVING)) continue
             val kept = shown != null && (shown.notification.flags and FLAG_LIFETIME_EXTENDED_BY_DIRECT_REPLY) != 0
-            if (shown != null && (replied || kept)) {
+            if (Build.VERSION.SDK_INT >= 26 && shown != null && (replied || kept)) {
                 // Android refuses an app's cancel of a notification that was replied to inline, so it is posted again to time out.
                 runCatching {
                     val again = android.app.Notification.Builder.recoverBuilder(context, shown.notification)

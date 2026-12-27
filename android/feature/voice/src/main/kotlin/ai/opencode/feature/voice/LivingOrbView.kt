@@ -328,7 +328,11 @@ private class WispOrbRaster {
     }
 
     private val renderer: Renderer =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Agsl() else Gl()
+        when {
+            Build.VERSION.SDK_INT >= 33 -> Agsl()
+            Build.VERSION.SDK_INT >= 26 -> Gl()
+            else -> CanvasLens()
+        }
 
     val prepared: Boolean get() = renderer.prepared
 
@@ -419,6 +423,7 @@ private class WispOrbRaster {
      * (`texelFetch`, the same texels `cells.eval(2i + 0.5)` and `2i + 1.5` read). The uniform
      * names and values keep [WispOrbShaders.rasterSlots].
      */
+    @RequiresApi(26)
     private class Gl : Renderer {
         private val pass = GlPass(WispOrbShaders.wispOrbFragmentGlsl)
 

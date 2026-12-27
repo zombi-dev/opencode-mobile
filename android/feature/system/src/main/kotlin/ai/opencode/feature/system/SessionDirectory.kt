@@ -1,5 +1,7 @@
 package ai.opencode.feature.system
 
+import ai.opencode.core.files.moveInAppStorage
+import java.nio.file.StandardCopyOption
 import ai.opencode.feature.system.share.ShareConversation
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -96,10 +98,7 @@ data class SessionDirectory(
             file.parentFile?.mkdirs()
             val temporary = File(file.parentFile, ".${file.name}.tmp")
             temporary.writeText(data)
-            java.nio.file.Files.move(
-                temporary.toPath(), file.toPath(),
-                java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING,
-            )
+            temporary.moveInAppStorage(file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
         }
     }
 

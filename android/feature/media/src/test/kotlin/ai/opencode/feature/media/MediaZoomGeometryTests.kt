@@ -158,13 +158,18 @@ class FullscreenViewerFeatureTests {
             this[AgentFileShareClient] = AgentFileShareClient(
                 share = { _, _ -> false },
                 view = { _, _ -> error("An APK must not launch the installer") },
-                saveToDownloads = { copy, _ -> saved = copy },
+                saveToDownloads = { copy, _ ->
+                    if (saved != null) throw SaveDocumentClient.Cancelled()
+                    saved = copy
+                },
             )
         }
 
         store.send(FullscreenViewerFeature.Action.ExternalOpenTapped(file)) { it.copy(documentStatus = DocumentStatus.Saving) }
         store.receive(FullscreenViewerFeature.Action.DownloadFinished(true)) { it.copy(documentStatus = DocumentStatus.Saved) }
         assertEquals(file, saved)
+        store.send(FullscreenViewerFeature.Action.ExternalOpenTapped(file)) { it.copy(documentStatus = DocumentStatus.Saving) }
+        store.receive(FullscreenViewerFeature.Action.SaveCancelled) { it.copy(documentStatus = null) }
         store.finish()
     }
 
@@ -199,10 +204,12 @@ class FullscreenViewerFeatureTests {
         val sharedLabels = Locked(listOf<String>())
         val haptics = Locked(listOf<Haptic>())
         val shouldFail = Locked(false)
+        val cancelled = Locked(false)
 
         val store = TestStore(FullscreenViewerFeature.State(preview), FullscreenViewerFeature(), this) {
             this[HapticsClient] = HapticsClient(play = { haptic -> haptics.update { it + haptic } })
             this[PhotoSaveClient] = PhotoSaveClient(saveImage = { image ->
+                if (cancelled.current) throw SaveDocumentClient.Cancelled()
                 if (shouldFail.current) throw PhotoSaveClientError.Denied
                 savedImages.update { it + image }
             })
@@ -223,6 +230,11 @@ class FullscreenViewerFeatureTests {
         shouldFail.set(true)
         store.send(FullscreenViewerFeature.Action.SaveTapped) { it.copy(isSaving = true) }
         store.receive(FullscreenViewerFeature.Action.SaveFinished(false)) { it.copy(isSaving = false) }
+        assertEquals(listOf(Haptic.success, Haptic.error), haptics.current)
+
+        cancelled.set(true)
+        store.send(FullscreenViewerFeature.Action.SaveTapped) { it.copy(isSaving = true) }
+        store.receive(FullscreenViewerFeature.Action.SaveCancelled) { it.copy(isSaving = false) }
         assertEquals(listOf(Haptic.success, Haptic.error), haptics.current)
 
         store.send(FullscreenViewerFeature.Action.ShareTapped())

@@ -13,6 +13,8 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.drawable.Icon
 import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.core.content.ContextCompat
 import android.util.Rational
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
@@ -58,7 +60,7 @@ internal class AgentFilePictureInPicture(private val activity: ComponentActivity
         }
 
     val isSupported: Boolean =
-        activity.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
+        Build.VERSION.SDK_INT >= 26 && activity.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
 
     private val action = "${activity.packageName}.agentfile.pip.playPause"
 
@@ -88,7 +90,7 @@ internal class AgentFilePictureInPicture(private val activity: ComponentActivity
     fun attach() {
         player.addListener(listener)
         activity.addOnPictureInPictureModeChangedListener(modeListener)
-        activity.registerReceiver(receiver, IntentFilter(action), Context.RECEIVER_NOT_EXPORTED)
+        ContextCompat.registerReceiver(activity, receiver, IntentFilter(action), ContextCompat.RECEIVER_NOT_EXPORTED)
         update()
     }
 
@@ -97,10 +99,10 @@ internal class AgentFilePictureInPicture(private val activity: ComponentActivity
         activity.removeOnPictureInPictureModeChangedListener(modeListener)
         runCatching { activity.unregisterReceiver(receiver) }
         // The activity's params outlive the page: nothing starts PiP once the video is gone.
-        if (isSupported) {
+        if (Build.VERSION.SDK_INT >= 26 && isSupported) {
             runCatching {
                 val builder = PictureInPictureParams.Builder().setActions(emptyList())
-                // setAutoEnterEnabled is API 31+: skipped on Android 11.
+                // setAutoEnterEnabled is API 31+: skipped on older versions.
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     builder.setAutoEnterEnabled(false)
                 }
@@ -111,21 +113,22 @@ internal class AgentFilePictureInPicture(private val activity: ComponentActivity
 
     /** The controls' button. */
     fun start() {
-        if (!isSupported || isActive) return
+        if (Build.VERSION.SDK_INT < 26 || !isSupported || isActive) return
         val started = runCatching { activity.enterPictureInPictureMode(params()) }.getOrDefault(false)
         if (!started) AppLog.app.notice { "Agent file PiP refused" }
     }
 
     private fun update() {
-        if (!isSupported) return
+        if (Build.VERSION.SDK_INT < 26 || !isSupported) return
         runCatching { activity.setPictureInPictureParams(params()) }
             .onFailure { AppLog.app.notice { "Agent file PiP params: ${it::class.java.simpleName}" } }
     }
 
+    @RequiresApi(26)
     private fun params(): PictureInPictureParams {
         val builder = PictureInPictureParams.Builder()
             // Like AVKit's, the window follows the playing video home.
-            // setAutoEnterEnabled is API 31+: skipped on Android 11.
+            // setAutoEnterEnabled is API 31+: skipped on older versions.
             .apply { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) setAutoEnterEnabled(player.isPlaying) }
             .apply { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) setSeamlessResizeEnabled(true) }
             .setActions(listOf(playPauseAction()))
@@ -151,6 +154,7 @@ internal class AgentFilePictureInPicture(private val activity: ComponentActivity
         }
     }
 
+    @RequiresApi(26)
     private fun playPauseAction(): RemoteAction {
         val playing = !Util.shouldShowPlayButton(player)
         val title = if (playing) activity.getString(R.string.media_player_pause) else activity.getString(R.string.media_player_play)
@@ -174,7 +178,7 @@ internal class AgentFilePictureInPicture(private val activity: ComponentActivity
 @Composable
 internal fun rememberAgentFilePictureInPicture(player: Player, isAudio: Boolean): AgentFilePictureInPicture? {
     val activity = LocalContext.current.findComponentActivity() ?: return null
-    if (isAudio) return null
+    if (isAudio || Build.VERSION.SDK_INT < 26) return null
     val pip = remember(activity, player) { AgentFilePictureInPicture(activity, player) }
     DisposableEffect(pip) {
         pip.attach()

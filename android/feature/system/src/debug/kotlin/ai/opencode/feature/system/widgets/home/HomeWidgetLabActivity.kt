@@ -4,6 +4,7 @@ import android.app.Activity
 import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
+import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -39,6 +40,7 @@ class HomeWidgetLabActivity : Activity() {
         // getPackageName is API 31+: on Android 11 derive the package from the class name.
         val home = HomeWidgets::class.java.name.substringBeforeLast('.')
         if (intent.getBooleanExtra("pin", false)) {
+            if (Build.VERSION.SDK_INT < 26) return finish()
             AppWidgetManager.getInstance(this).requestPinAppWidget(ComponentName(this, "$home.${name}WidgetReceiver"), null, null)
             return finish()
         }
@@ -53,7 +55,7 @@ class HomeWidgetLabActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(gap, gap * 3, gap, gap)
         }
-        val night = resources.configuration.isNightModeActive
+        val night = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
         setContentView(ScrollView(this).apply {
             setBackgroundColor(if (night) Color.rgb(38, 44, 56) else Color.rgb(196, 205, 220))
             addView(column)

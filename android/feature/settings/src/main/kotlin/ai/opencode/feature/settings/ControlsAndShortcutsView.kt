@@ -38,17 +38,23 @@ fun ControlsAndShortcutsView(store: SettingsStore) {
                 }
             }
         }
-        settingsSection(key = "widgets", header = widgetsHeader, footer = footerText(widgetsFooter)) {
+        settingsSection(key = "widgets", header = widgetsHeader, footer = if (Build.VERSION.SDK_INT >= 26) footerText(widgetsFooter) else null) {
             for ((index, widget) in HomeWidget.entries.withIndex()) {
                 if (index > 0) SettingsDivider()
-                AddRow(stringResource(widget.title), stringResource(widget.summary)) {
-                    store.send(SettingsFeature.Action.Settings(HomeSettingsFeature.Action.AddWidgetTapped(widget)))
+                if (Build.VERSION.SDK_INT >= 26) {
+                    AddRow(stringResource(widget.title), stringResource(widget.summary)) {
+                        store.send(SettingsFeature.Action.Settings(HomeSettingsFeature.Action.AddWidgetTapped(widget)))
+                    }
+                } else {
+                    SettingsValueRow(stringResource(widget.title), stringResource(widget.summary))
                 }
             }
         }
         settingsSection(key = "shortcuts", header = shortcutsHeader) {
-            SettingsValueRow(stringResource(R.string.settings_controls_app_shortcuts_title), stringResource(R.string.settings_controls_app_shortcuts_summary))
-            SettingsDivider()
+            if (Build.VERSION.SDK_INT >= 25) {
+                SettingsValueRow(stringResource(R.string.settings_controls_app_shortcuts_title), stringResource(R.string.settings_controls_app_shortcuts_summary))
+                SettingsDivider()
+            }
             SettingsValueRow(stringResource(R.string.settings_controls_share_title), stringResource(R.string.settings_controls_share_summary))
         }
         if (notificationPermission != null) {

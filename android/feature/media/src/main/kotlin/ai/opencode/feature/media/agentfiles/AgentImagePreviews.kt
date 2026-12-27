@@ -10,6 +10,8 @@ import android.content.ComponentCallbacks2
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
+import android.os.Build
+import ai.opencode.core.files.ImageDownsampling
 import android.os.PowerManager
 import android.util.LruCache
 import androidx.compose.runtime.getValue
@@ -998,6 +1000,7 @@ class AgentImagePreviews(
 
         /** Decodes at most [maxPixelSize] on the long side, with EXIF orientation applied (iOS `CGImageSourceCreateThumbnailAtIndex`). */
         suspend fun decode(data: ByteArray, maxPixelSize: Int): Bitmap? = withContext(Dispatchers.Default) {
+            if (Build.VERSION.SDK_INT < 28) return@withContext ImageDownsampling.decode(data, maxPixelSize)
             try {
                 ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(data))) { decoder, info, _ ->
                     decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE

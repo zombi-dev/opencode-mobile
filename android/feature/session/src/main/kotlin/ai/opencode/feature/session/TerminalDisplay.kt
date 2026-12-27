@@ -4,6 +4,7 @@ import ai.opencode.core.R as CoreR
 import ai.opencode.core.log.AppLog
 import android.annotation.SuppressLint
 import android.content.Context
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.Base64
@@ -330,7 +331,7 @@ internal class TerminalDisplay {
             allowContentAccess = false
             setSupportZoom(false)
             textZoom = 100
-            safeBrowsingEnabled = false
+            if (Build.VERSION.SDK_INT >= 26) safeBrowsingEnabled = false
         }
         view.setBackgroundColor(background)
         view.overScrollMode = View.OVER_SCROLL_NEVER

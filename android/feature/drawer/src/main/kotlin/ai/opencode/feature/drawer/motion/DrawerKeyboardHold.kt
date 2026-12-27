@@ -3,6 +3,8 @@ package ai.opencode.feature.drawer.motion
 import ai.opencode.core.ui.DrawerKeyboardSignals
 import ai.opencode.core.ui.LocalDrawerKeyboardSignals
 import android.graphics.Insets
+import android.os.Build
+import androidx.annotation.RequiresApi
 import android.os.CancellationSignal
 import android.view.View
 import android.view.WindowInsets
@@ -446,6 +448,7 @@ class DrawerKeyboardHold(
  * time, its shown fraction set each frame, finished shown or hidden when the card rests. Asking for
  * control while the keys are down brings them up from hidden, so they rise with a closing card.
  */
+@RequiresApi(30)
 class ImeFollower(private val view: View) : DrawerKeyboardHold.Follower {
     private var controller: WindowInsetsAnimationController? = null
     private var cancellation: CancellationSignal? = null
@@ -588,7 +591,7 @@ fun rememberDrawerKeyboardHold(monitor: DrawerKeyboardMonitor? = null): DrawerKe
     val keyboard = LocalSoftwareKeyboardController.current
     val view = LocalView.current
     val context = LocalContext.current
-    val follower = remember(view) { ImeFollower(view) }
+    val follower = remember(view) { if (Build.VERSION.SDK_INT >= 30) ImeFollower(view) else null }
     if (hold.follower !== follower) hold.follower = follower
     val accessibility = remember(context) { context.getSystemService(AccessibilityManager::class.java) }
     DisposableEffect(hold, accessibility) {

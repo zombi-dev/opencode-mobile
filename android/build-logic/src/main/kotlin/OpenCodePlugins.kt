@@ -15,7 +15,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 object OpenCodeBuild {
     const val COMPILE_SDK = 37
     const val COMPILE_SDK_MINOR = 1
-    const val MIN_SDK = 30
+    const val MIN_SDK = 24
     const val TARGET_SDK = 37
 }
 
@@ -41,6 +41,7 @@ private fun CommonExtension.configureCommon() {
     defaultConfig.minSdk = OpenCodeBuild.MIN_SDK
     compileOptions.sourceCompatibility = JavaVersion.VERSION_17
     compileOptions.targetCompatibility = JavaVersion.VERSION_17
+    compileOptions.isCoreLibraryDesugaringEnabled = true
     buildFeatures.compose = true
     testOptions.unitTests.isReturnDefaultValues = true
     // Robolectric tests render screens that read strings.xml.
@@ -57,6 +58,7 @@ private fun CommonExtension.configureCommon() {
 private fun Project.addCommonDependencies() {
     val libs = catalog()
     dependencies {
+        add("coreLibraryDesugaring", libs.findLibrary("desugar-jdk-libs").get())
         add("implementation", platform(libs.findLibrary("compose-bom").get()))
         add("implementation", libs.findLibrary("kotlinx-coroutines-android").get())
         add("testImplementation", libs.findLibrary("junit").get())

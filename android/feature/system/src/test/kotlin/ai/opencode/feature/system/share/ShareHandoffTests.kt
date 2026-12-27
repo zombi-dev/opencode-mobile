@@ -1,5 +1,6 @@
 package ai.opencode.feature.system.share
 
+import ai.opencode.core.files.ImageDownsampling
 import ai.opencode.core.files.ComposerFileStaging
 import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.testing.TestIsolationRule
@@ -262,6 +263,18 @@ class SharedImageEncoderTests {
         val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(data, 0, data.size, options)
         return options.outWidth to options.outHeight
+    }
+
+    @Test
+    fun legacyImageDecoderAppliesOrientationAndSourceLimitsBeforeSharing() {
+        val original = cameraPhoto()
+        val decoded = checkNotNull(ImageDownsampling.decode(original, 600))
+        assertEquals(400 to 600, decoded.width to decoded.height)
+        decoded.recycle()
+        assertNull(ImageDownsampling.decode(96, maxSide = 2048) { original.inputStream() })
+        assertNull(ImageDownsampling.decode(96, minSide = 2048) { original.inputStream() })
+        assertNull(ImageDownsampling.decode(original, 0))
+        assertNull(ImageDownsampling.decode(byteArrayOf(1, 2, 3), 96))
     }
 
     @Test

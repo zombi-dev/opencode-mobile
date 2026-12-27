@@ -11,6 +11,7 @@ import ai.opencode.core.tuning.InternalBuild
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import androidx.core.content.pm.PackageInfoCompat
 import android.os.Process
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
@@ -122,7 +123,7 @@ class DevToolsClient(
                     val info = runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
                     ProblemReportDevice(
                         appVersion = info?.versionName ?: "?",
-                        build = info?.longVersionCode?.toString() ?: "?",
+                        build = info?.let(PackageInfoCompat::getLongVersionCode)?.toString() ?: "?",
                         distribution = when {
                             InternalBuild.isDebug -> "Debug"
                             InternalBuild.isEnabled -> "Internal"

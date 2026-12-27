@@ -15,6 +15,7 @@ import android.app.Activity
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.os.Build
+import androidx.core.content.pm.PackageInfoCompat
 import android.os.Handler
 import android.os.Looper
 import android.view.PixelCopy
@@ -198,7 +199,7 @@ data class VoiceAppState(
             }.getOrNull()
             return ProblemReportDevice(
                 appVersion = info?.versionName ?: "?",
-                build = info?.longVersionCode?.toString() ?: "?",
+                build = info?.let(PackageInfoCompat::getLongVersionCode)?.toString() ?: "?",
                 distribution = "?",
                 system = "Android ${Build.VERSION.RELEASE ?: "?"} (API ${Build.VERSION.SDK_INT})",
                 model = listOfNotNull(Build.MANUFACTURER, Build.MODEL).joinToString(" ").ifEmpty { "?" },
@@ -395,7 +396,9 @@ object VoiceScreenshot {
         if (policy.markedSurfaces(CredentialSurface.marks) > 0 || secure) return VoiceScreenshotClient.Result.Failed(VoiceScreenshotClient.Failure.credentials)
         val full = withContext(Dispatchers.Main) {
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-            val copied = suspendCancellableCoroutine { continuation ->
+            val copied = if (Build.VERSION.SDK_INT < 26) {
+                runCatching { view.draw(android.graphics.Canvas(bitmap)) }.isSuccess
+            } else suspendCancellableCoroutine { continuation ->
                 PixelCopy.request(window, bitmap, { result -> continuation.resume(result == PixelCopy.SUCCESS) }, Handler(Looper.getMainLooper()))
             }
             if (copied) bitmap else null.also { bitmap.recycle() }

@@ -23,7 +23,6 @@ import ai.opencode.server.model.AgentFileReference
 import android.graphics.BitmapFactory
 import android.net.Uri
 import java.io.File
-import java.nio.file.Files
 import java.util.IdentityHashMap
 import android.content.Context
 import android.graphics.Bitmap
@@ -31,6 +30,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
+import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -145,7 +145,7 @@ object ComposerPhotoViewer {
         val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = android.graphics.Color.WHITE
             textSize = 11f * density * fontScale
-            typeface = Typeface.create(Typeface.DEFAULT, 600, false)
+            typeface = if (Build.VERSION.SDK_INT >= 28) Typeface.create(Typeface.DEFAULT, 600, false) else Typeface.DEFAULT_BOLD
             fontFeatureSettings = "tnum"
         }
         val inset = PlusMenuTunables.VIDEO_BADGE_INSET * density
@@ -243,7 +243,7 @@ object ComposerPhotoViewer {
     private fun leaseMovie(staged: File): File? {
         val root = staged.parentFile?.parentFile ?: return null
         val link = File(root, ".viewer-${UUID.randomUUID()}.${staged.extension}")
-        return runCatching { Files.createLink(link.toPath(), staged.toPath()); link }.getOrNull()
+        return runCatching { ai.opencode.core.files.ComposerFileStaging.link(staged, link); link }.getOrNull()
     }
 
     private val movieLinks = IdentityHashMap<TranscriptImagePreview, List<File>>()

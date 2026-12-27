@@ -6,6 +6,11 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.strings.localized
 import android.content.ContentResolver
 import android.net.Uri
+import android.os.Build
+import android.os.ParcelFileDescriptor
+import android.system.ErrnoException
+import android.system.Os
+import android.system.OsConstants
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
@@ -18,6 +23,14 @@ import java.nio.file.StandardCopyOption
 import java.nio.file.StandardOpenOption
 import java.nio.file.attribute.PosixFilePermissions
 import java.util.UUID
+
+/** Android 7's desugared Files.move ignores a failed rename. All callers stay on one volume. */
+fun File.moveInAppStorage(destination: File, vararg options: StandardCopyOption) {
+    if (Build.VERSION.SDK_INT in 24..25) {
+        if (StandardCopyOption.REPLACE_EXISTING !in options && destination.exists()) throw IOException("Destination exists")
+        if (!renameTo(destination)) throw IOException("Rename failed")
+    } else Files.move(toPath(), destination.toPath(), *options)
+}
 
 /**
  * A file copied into the app's temporary storage. Moved to `:core`: the composer and the share
@@ -61,6 +74,17 @@ object ComposerFileStaging {
 
     private const val CHUNK_SIZE = 64 * 1024
 
+    /** Desugared NIO on Android 7 can't create hard links. */
+    fun link(original: File, destination: File) {
+        if (Build.VERSION.SDK_INT in 24..25) {
+            try {
+                Os.link(original.path, destination.path)
+            } catch (error: ErrnoException) {
+                throw IOException(error)
+            }
+        } else Files.createLink(destination.toPath(), original.toPath())
+    }
+
     private fun folderName(id: UUID) = id.toString().uppercase()
 
     /** Copies [source] into a fresh per-file directory that keeps the original name. */
@@ -94,6 +118,20 @@ object ComposerFileStaging {
         directory: File = this.directory,
     ): BoundedStageResult {
         if (isCancelled()) return BoundedStageResult.Cancelled
+        if (Build.VERSION.SDK_INT in 24..25) {
+            val size = regularFileSize(source) ?: return if (source.exists()) BoundedStageResult.Rejected else BoundedStageResult.Unavailable
+            if (size > maximumBytes) return BoundedStageResult.Rejected
+            val descriptor = try {
+                openNoFollow(source, OsConstants.O_RDONLY or OsConstants.O_NONBLOCK)
+            } catch (_: Exception) {
+                return BoundedStageResult.Unavailable
+            }
+            return ParcelFileDescriptor.AutoCloseInputStream(descriptor).use { stream ->
+                val info = Os.fstat(stream.fd)
+                if (!OsConstants.S_ISREG(info.st_mode) || info.st_size > maximumBytes) return@use BoundedStageResult.Rejected
+                copyBounded(id, AttachmentFileType.sanitizedName(name ?: source.name), maximumBytes, isCancelled, directory, stream.channel::read)
+            }
+        }
         val path = source.toPath()
         if (Files.isSymbolicLink(path) || Files.isDirectory(path, LinkOption.NOFOLLOW_LINKS)) {
             return BoundedStageResult.Rejected
@@ -178,6 +216,11 @@ object ComposerFileStaging {
         }
     }
 
+    private fun openNoFollow(file: File, flags: Int): ParcelFileDescriptor {
+        val fd = Os.open(file.path, flags or OsConstants.O_NOFOLLOW, OsConstants.S_IRUSR or OsConstants.S_IWUSR)
+        return try { ParcelFileDescriptor.dup(fd) } finally { Os.close(fd) }
+    }
+
     /** The shared write loop: `O_CREAT | O_EXCL | O_NOFOLLOW`, 0600, capped at [maximumBytes]. */
     private fun copyBounded(
         id: UUID,
@@ -191,11 +234,14 @@ object ComposerFileStaging {
         if (!folder.mkdirs() && !folder.isDirectory) return BoundedStageResult.Unavailable
         val destination = File(folder, fileName)
         val output = try {
-            FileChannel.open(
+            if (Build.VERSION.SDK_INT >= 26) FileChannel.open(
                 destination.toPath(),
                 setOf(StandardOpenOption.WRITE, StandardOpenOption.CREATE_NEW, LinkOption.NOFOLLOW_LINKS),
                 PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")),
-            )
+            ) else {
+                val fd = openNoFollow(destination, OsConstants.O_WRONLY or OsConstants.O_CREAT or OsConstants.O_EXCL)
+                ParcelFileDescriptor.AutoCloseOutputStream(fd).channel
+            }
         } catch (_: Exception) {
             folder.deleteRecursively()
             return BoundedStageResult.Unavailable
@@ -254,7 +300,7 @@ object ComposerFileStaging {
             // Atomic: a temporary sibling renamed into place.
             val temporary = File(folder, ".$fileName.tmp")
             temporary.writeBytes(data)
-            Files.move(temporary.toPath(), destination.toPath(), StandardCopyOption.ATOMIC_MOVE)
+            temporary.moveInAppStorage(destination, StandardCopyOption.ATOMIC_MOVE)
         } catch (error: IOException) {
             folder.deleteRecursively()
             throw error
@@ -268,13 +314,17 @@ object ComposerFileStaging {
         val folder = staged.url.parentFile ?: return staged
         if (!isInside(folder, directory)) return staged
         val destination = File(folder, fileName)
-        val moved = runCatching { Files.move(staged.url.toPath(), destination.toPath()) }.isSuccess
+        val moved = runCatching { staged.url.moveInAppStorage(destination) }.isSuccess
         if (!moved) return staged
         return ComposerStagedFile(staged.id, fileName, staged.size, destination)
     }
 
     /** The byte size of [file] only when it is a regular file (not a symlink, directory, or special file). */
     fun regularFileSize(file: File): Long? {
+        if (Build.VERSION.SDK_INT in 24..25) {
+            val info = runCatching { Os.lstat(file.path) }.getOrNull() ?: return null
+            return info.st_size.takeIf { it >= 0 && OsConstants.S_ISREG(info.st_mode) }
+        }
         val path = file.toPath()
         if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) return null
         return runCatching { Files.size(path) }.getOrNull()?.takeIf { it >= 0 }

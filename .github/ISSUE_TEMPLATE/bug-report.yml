@@ -20,7 +20,7 @@ body:
     attributes:
       label: OpenCode Custom version
       description: Shown in Settings or on the GitHub release page
-      placeholder: 0.9.15-s10.1
+      placeholder: 0.9.15-s10.2
     validations:
       required: false
 

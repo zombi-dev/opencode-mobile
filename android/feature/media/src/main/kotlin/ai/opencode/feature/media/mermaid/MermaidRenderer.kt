@@ -416,6 +416,7 @@ class MermaidRenderer private constructor() {
                 if (request.isForMainFrame) load.completeExceptionally(MermaidRenderError.Unavailable)
             }
 
+            @androidx.annotation.RequiresApi(26)
             override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
                 AppLog.app.notice("Mermaid renderer ended crashed=${detail.didCrash()}")
                 if (this@MermaidRenderer.webView === view) reset() else destroy(view)

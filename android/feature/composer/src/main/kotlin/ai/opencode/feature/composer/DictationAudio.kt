@@ -22,6 +22,7 @@ import android.media.AudioRecordingConfiguration
 import android.media.MediaRecorder
 import android.os.Bundle
 import android.os.Handler
+import android.os.Build
 import android.os.Looper
 import android.os.SystemClock
 import kotlinx.coroutines.CoroutineScope
@@ -796,7 +797,7 @@ private object LiveDictationAudioEvents {
         })
         // Another app starting to play.
         var playing = audioManager.isMusicActive
-        audioManager.registerAudioPlaybackCallback(object : AudioManager.AudioPlaybackCallback() {
+        if (Build.VERSION.SDK_INT >= 26) audioManager.registerAudioPlaybackCallback(object : AudioManager.AudioPlaybackCallback() {
             override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>) {
                 val now = audioManager.isMusicActive
                 if (now && !playing) handler(DictationAudioEvent.OtherAudioBegan)
@@ -903,7 +904,7 @@ object LiveCapture {
         val recordings = object : AudioManager.AudioRecordingCallback() {
             override fun onRecordingConfigChanged(configs: MutableList<AudioRecordingConfiguration>) {
                 val mine = configs.firstOrNull { it.clientAudioSessionId == record.audioSessionId } ?: return
-                if (mine.isClientSilenced) onEvent(DictationCaptureEvent.Interrupted)
+                if (Build.VERSION.SDK_INT >= 29 && mine.isClientSilenced) onEvent(DictationCaptureEvent.Interrupted)
             }
         }
         audioManager.registerAudioRecordingCallback(recordings, main)

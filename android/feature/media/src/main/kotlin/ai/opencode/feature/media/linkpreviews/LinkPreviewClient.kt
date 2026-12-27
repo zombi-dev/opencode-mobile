@@ -17,6 +17,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Typeface
+import android.os.Build
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -40,6 +41,7 @@ import java.security.MessageDigest
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlin.math.roundToInt
 
 /** First-party metadata for recognised links, and domain-only site icons. */
 class LinkPreviewClient(
@@ -496,7 +498,7 @@ object LinkPreviewFixtures {
             "example.com.ico" -> iconPNG(side = 64, letter = "E")
             "example.org.ico" -> iconPNG(side = 16, letter = "D")
             "github.com.ico" -> iconPNG(side = 64, letter = "G", color = gray(0.14f))
-            "youtube.com.ico" -> iconPNG(side = 64, letter = "Y", color = Color.argb(1f, 1f, 0f, 0.2f))
+            "youtube.com.ico" -> iconPNG(side = 64, letter = "Y", color = Color.rgb(255, 0, 51))
             // Link Icons' lab reply: a dark mark like the real one.
             "vercel.com.ico" -> iconPNG(side = 64, letter = "▲", color = gray(0.06f))
             // Linear issue links: a round white mark with diagonal stripes on a dark square.
@@ -526,30 +528,30 @@ object LinkPreviewFixtures {
     val videoPoster: ByteArray by lazy {
         val bitmap = Bitmap.createBitmap(960, 540, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        canvas.drawColor(Color.argb(1f, 0.08f, 0.17f, 0.23f))
+        canvas.drawColor(Color.rgb(20, 43, 59))
         val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = 38f
             strokeCap = Paint.Cap.ROUND
         }
         for (index in 0 until 7) {
-            stroke.color = Color.argb(0.2f + index * 0.1f, 0.35f, 0.8f, 0.75f)
+            stroke.color = Color.argb(((0.2f + index * 0.1f) * 255).roundToInt(), 89, 204, 191)
             val x = 80f + index * 100
             canvas.drawLine(x, 420f, x, 330f - index * 35, stroke)
         }
         val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
             textSize = 48f
-            typeface = Typeface.create(Typeface.DEFAULT, 600, false)
+            typeface = if (Build.VERSION.SDK_INT >= 28) Typeface.create(Typeface.DEFAULT, 600, false) else Typeface.DEFAULT_BOLD
         }
         canvas.drawText("Resilient uploads", 60f, 48f - text.ascent(), text)
         ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.JPEG, 80, it) }.toByteArray()
     }
 
-    private fun gray(white: Float) = Color.argb(1f, white, white, white)
+    private fun gray(white: Float) = (white * 255).roundToInt().let { Color.rgb(it, it, it) }
 
     /** A rounded square, orange unless told otherwise, with a white letter. */
-    fun iconPNG(side: Int, letter: String, color: Int = Color.argb(1f, 1f, 0.42f, 0.1f)): ByteArray {
+    fun iconPNG(side: Int, letter: String, color: Int = Color.rgb(255, 107, 26)): ByteArray {
         val bitmap = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color }
@@ -722,14 +724,15 @@ private object LinkPreviewLabGate {
             released.complete(Unit)
         } else {
             runCatching {
-                dependency(AppContext).applicationContext.registerReceiver(
+                androidx.core.content.ContextCompat.registerReceiver(
+                    dependency(AppContext).applicationContext,
                     object : BroadcastReceiver() {
                         override fun onReceive(context: Context, intent: Intent) {
                             released.complete(Unit)
                         }
                     },
                     IntentFilter(RELEASE),
-                    Context.RECEIVER_EXPORTED,
+                    androidx.core.content.ContextCompat.RECEIVER_EXPORTED,
                 )
             }.onFailure { released.complete(Unit) }
         }

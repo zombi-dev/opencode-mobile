@@ -121,6 +121,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import android.os.Build
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -1158,6 +1159,7 @@ private class AttachmentCaptureSession(
 
     @OptIn(ExperimentalCamera2Interop::class)
     private fun focalLengthZoomRatios(info: CameraInfo): List<Double> {
+        if (Build.VERSION.SDK_INT < 28) return emptyList()
         val manager = context.getSystemService(CameraManager::class.java) ?: return emptyList()
         val logicalID = runCatching { Camera2CameraInfo.from(info).cameraId }.getOrNull() ?: return emptyList()
         val logical = runCatching { manager.getCameraCharacteristics(logicalID) }.getOrNull() ?: return emptyList()

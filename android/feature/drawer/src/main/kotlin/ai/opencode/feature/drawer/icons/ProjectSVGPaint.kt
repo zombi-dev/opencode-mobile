@@ -1,8 +1,9 @@
 package ai.opencode.feature.drawer.icons
 
 import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.ColorSpace
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
+import androidx.compose.ui.graphics.toArgb
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RectF
@@ -28,23 +29,20 @@ object ProjectSVGPaint {
         val parts = value.drop(6).dropLast(1).split(Regex("[\\s/]+")).filter { it.isNotEmpty() }
         if (parts.size != 5) return null
         val space = when (parts[0]) {
-            "srgb" -> ColorSpace.get(ColorSpace.Named.SRGB)
-            "display-p3" -> ColorSpace.get(ColorSpace.Named.DISPLAY_P3)
+            "srgb" -> ColorSpaces.Srgb
+            "display-p3" -> ColorSpaces.DisplayP3
             else -> return null
         }
         val values = parts.drop(1).mapNotNull { it.toDoubleOrNull() }
         if (values.size != 4 || !values.all { it.isFinite() && it in 0.0..1.0 }) return null
-        return Color.valueOf(values[0].toFloat(), values[1].toFloat(), values[2].toFloat(), values[3].toFloat(), space)
+        return Color(values[0].toFloat(), values[1].toFloat(), values[2].toFloat(), values[3].toFloat(), space)
     }
 
     /** A colour as sRGB components (r, g, b, a), clamped to 0…1. */
     internal fun srgbComponents(color: Color): FloatArray {
-        val converted = color.convert(ColorSpace.get(ColorSpace.Named.SRGB))
+        val converted = color.convert(ColorSpaces.Srgb)
         return floatArrayOf(
-            converted.red().coerceIn(0f, 1f),
-            converted.green().coerceIn(0f, 1f),
-            converted.blue().coerceIn(0f, 1f),
-            converted.alpha().coerceIn(0f, 1f),
+            converted.red, converted.green, converted.blue, converted.alpha,
         )
     }
 
@@ -60,10 +58,7 @@ object ProjectSVGPaint {
         /** Fills [bounds] (the clip is the caller's), extending the end colours past the stops. */
         fun draw(canvas: Canvas, bounds: RectF, alpha: Float = 1f) {
             if (colors.size < 2 || stops != stops.sorted()) return
-            val ints = colors.map { color ->
-                val c = srgbComponents(color)
-                Color.argb(c[3], c[0], c[1], c[2])
-            }.toIntArray()
+            val ints = colors.map { it.toArgb() }.toIntArray()
             val shader = LinearGradient(
                 bounds.left + startX * bounds.width(), bounds.top + startY * bounds.height(),
                 bounds.left + endX * bounds.width(), bounds.top + endY * bounds.height(),

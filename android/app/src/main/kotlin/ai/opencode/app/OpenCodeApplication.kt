@@ -66,7 +66,7 @@ class OpenCodeApplication : Application(), Configuration.Provider {
     override fun onCreate() {
         super.onCreate()
         // A WebView renderer can run this class in its isolated process, which has no storage.
-        if (Process.isIsolated()) return
+        if (Build.VERSION.SDK_INT >= 28 && Process.isIsolated()) return
         if (UserManagerCompat.isUserUnlocked(this)) {
             startUp()
             return

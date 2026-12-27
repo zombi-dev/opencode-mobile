@@ -1,5 +1,6 @@
 package ai.opencode.feature.composer
 
+import ai.opencode.core.files.posterFrame
 import ai.opencode.core.files.ComposerFileStaging
 import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.dependencies.AppContext
@@ -107,7 +108,7 @@ object ComposerMoviePoster {
         val retriever = MediaMetadataRetriever()
         return try {
             retriever.setDataSource(file.url.path)
-            val frame = retriever.getScaledFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, MAX_PIXELS, MAX_PIXELS) ?: return file
+            val frame = retriever.posterFrame(0, MAX_PIXELS) ?: return file
             val out = ByteArrayOutputStream()
             val encoded = frame.compress(Bitmap.CompressFormat.JPEG, QUALITY, out)
             frame.recycle()

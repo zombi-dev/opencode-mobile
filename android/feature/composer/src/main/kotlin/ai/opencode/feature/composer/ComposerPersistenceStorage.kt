@@ -1,8 +1,8 @@
 package ai.opencode.feature.composer
 
+import ai.opencode.core.files.moveInAppStorage
 import ai.opencode.core.log.AppLog
 import java.io.File
-import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.util.UUID
 
@@ -109,7 +109,7 @@ class ComposerPersistenceStorage(
             val temp = File.createTempFile(".${target.name}.", ".tmp", tempDirectory)
             try {
                 temp.writeBytes(data)
-                Files.move(temp.toPath(), target.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+                temp.moveInAppStorage(target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
             } finally {
                 temp.delete()
             }

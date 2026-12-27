@@ -92,7 +92,7 @@ the OpenCode desktop design system (`packages/ui`, theme `oc-2`), not iOS's SF /
   content fits doesn't move on a drag. `rememberOpenCodeLargeTopBarScrollBehavior(listState)`
   collapses the large title only while the list can scroll (or the bar is already collapsed),
   and `rememberOverscrollIfContentScrolls(state)` drops the stretch overscroll while it can't.
-- On Android 11 and 12, `ui/gl/GlPixelRenderer.kt` runs GLSL ES 3.0 effects on a shared EGL
+- On Android 7–12, `ui/gl/GlPixelRenderer.kt` runs GLSL ES 3.0 effects on a shared EGL
   thread. Each `GlPass` caps its pixel count and reuses its buffers. Callers can skip a failed
   pass or draw with Canvas. Android 13+ uses `RuntimeShader`.
 - Camera screens (pairing scanner, composer camera) are always dark and keep the phone-camera

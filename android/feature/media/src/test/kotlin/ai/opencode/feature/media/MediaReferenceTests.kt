@@ -7,8 +7,10 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.live.MediaReferenceFetch
 import ai.opencode.server.model.OpenCodeImageAttachment
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.net.Uri
 import kotlinx.coroutines.async
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertArrayEquals
@@ -49,6 +51,35 @@ class MediaReferenceTests {
     }
 
     private fun tempDir(): File = Files.createTempDirectory("media-ref-tests-").toFile()
+
+    @Test
+    fun documentSaveWritesOnlyToTheChosenContentUriAndCanRetryAfterCancellation() = runTest {
+        onMain {
+            val resolver = org.robolectric.RuntimeEnvironment.getApplication().contentResolver
+            val uri = Uri.parse("content://provider/document/chosen")
+            val output = ByteArrayOutputStream()
+            org.robolectric.Shadows.shadowOf(resolver).registerOutputStream(uri, output)
+            val client = SaveDocumentClient()
+            var selection: Uri? = null
+            val unregister = client.register { intent ->
+                assertEquals(Intent.ACTION_CREATE_DOCUMENT, intent.action)
+                assertTrue(intent.hasCategory(Intent.CATEGORY_OPENABLE))
+                assertEquals("image/png", intent.type)
+                assertEquals("photo.png", intent.getStringExtra(Intent.EXTRA_TITLE))
+                client.complete(selection)
+            }
+            suspend fun save() = client.save(resolver, "photo.png", "image/png") { it.write(byteArrayOf(12, 34)) }
+            assertTrue(runCatching { save() }.exceptionOrNull() is SaveDocumentClient.Cancelled)
+            selection = Uri.parse("file:///private/photo.png")
+            assertTrue(runCatching { save() }.isFailure)
+            assertEquals(0, output.size())
+            selection = uri
+            save()
+            assertArrayEquals(byteArrayOf(12, 34), output.toByteArray())
+            unregister()
+            assertTrue(runCatching { save() }.isFailure)
+        }
+    }
 
     @Test
     fun loaderKeepsCachedDataInMemoryOnlyAndScopes404PerServerInMemory() = runTest {

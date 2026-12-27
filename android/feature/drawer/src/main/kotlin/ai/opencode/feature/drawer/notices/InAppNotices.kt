@@ -46,7 +46,7 @@ class AccessibilityAnnouncer(val announce: (text: String, urgent: Boolean) -> Un
                 val manager = context.getSystemService(AccessibilityManager::class.java)
                 if (manager == null || !manager.isEnabled) return@AccessibilityAnnouncer
                 @Suppress("DEPRECATION")
-                val event = AccessibilityEvent(AccessibilityEvent.TYPE_ANNOUNCEMENT).apply {
+                val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_ANNOUNCEMENT).apply {
                     packageName = context.packageName
                     this.text.add(text)
                 }

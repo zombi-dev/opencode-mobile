@@ -7,6 +7,8 @@ import ai.opencode.server.model.ProjectMark
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.ImageDecoder
+import android.os.Build
+import ai.opencode.core.files.ImageDownsampling
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
@@ -321,7 +323,9 @@ class ProjectIcon private constructor(
          * than [minimumPixels] on its short side or larger than [maximumSourceDimension]. A
          * multi-image file (ICO) decodes its largest image.
          */
-        fun decodeRaster(data: ByteArray): Bitmap? = try {
+        fun decodeRaster(data: ByteArray): Bitmap? = if (Build.VERSION.SDK_INT < 28) {
+            ImageDownsampling.decode(maximumPixels, minimumPixels, maximumSourceDimension) { data.inputStream() }
+        } else try {
             ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(data))) { decoder, info, _ ->
                 val w = info.size.width
                 val h = info.size.height

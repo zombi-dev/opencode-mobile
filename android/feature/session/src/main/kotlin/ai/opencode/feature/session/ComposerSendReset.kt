@@ -3,7 +3,9 @@ package ai.opencode.feature.session
 import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.MotionSpring
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Picture
+import android.os.Build
 import android.view.View
 import androidx.compose.animation.core.Animatable
 import androidx.compose.runtime.Composable
@@ -51,6 +53,18 @@ internal class ComposerSendReset {
         val width = cardBounds.width.toInt()
         val height = cardBounds.height.toInt()
         if (width <= 0 || height <= 0) return
+        if (Build.VERSION.SDK_INT < 28) {
+            // Hardware-only content can refuse a software snapshot. Sending must still work.
+            outgoing = runCatching {
+                Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also { bitmap ->
+                    val canvas = Canvas(bitmap)
+                    canvas.translate(-cardBounds.left, -cardBounds.top)
+                    view.draw(canvas)
+                }
+            }.getOrNull() ?: return
+            isResetting = true
+            return
+        }
         // A software canvas throws on RuntimeShader (the Working orb); a Picture renders on the GPU.
         val picture = Picture()
         val canvas = picture.beginRecording(width, height)

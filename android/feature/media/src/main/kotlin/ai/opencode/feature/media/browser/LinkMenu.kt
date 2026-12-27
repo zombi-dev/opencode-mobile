@@ -18,6 +18,8 @@ import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.SessionLink
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.os.Build
+import android.content.pm.PackageManager
 import android.content.pm.ApplicationInfo
 import android.graphics.Point
 import android.view.View
@@ -192,7 +194,15 @@ class UniversalLinkClient(
                     val context = dependency(AppContext)
                     val intent = Intent(Intent.ACTION_VIEW, url.toUri())
                         .addCategory(Intent.CATEGORY_BROWSABLE)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    if (Build.VERSION.SDK_INT >= 30) {
+                        intent.addFlags(Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER)
+                    } else {
+                        val match = context.packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY or PackageManager.GET_RESOLVED_FILTER)
+                            ?: return@withContext false
+                        if ((match.filter?.countDataAuthorities() ?: 0) == 0) return@withContext false
+                        intent.setPackage(match.activityInfo.packageName)
+                    }
                     try {
                         context.startActivity(intent)
                         true

@@ -5,7 +5,10 @@ import ai.opencode.core.log.AppLog
 import android.app.*
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.os.Build
 import android.os.IBinder
+import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -72,7 +75,7 @@ class VoiceCallServiceClient(
                 commands.activate(state.callID)
                 commands.noteForegroundStartQueued()
                 try {
-                    context.startForegroundService(VoiceCallService.intent(context, state, foregroundStart = true))
+                    ContextCompat.startForegroundService(context, VoiceCallService.intent(context, state, foregroundStart = true))
                 } catch (error: Exception) {
                     commands.noteForegroundStartFailed()
                     commands.deactivate(state.callID)
@@ -120,6 +123,7 @@ open class VoiceCallService : Service() {
     private val commands get() = dependency(VoiceCallCommands)
     override fun onCreate() {
         super.onCreate()
+        if (Build.VERSION.SDK_INT < 26) return
         getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(CHANNEL, getString(R.string.voice_notification_channel_name), NotificationManager.IMPORTANCE_LOW).apply {
                 description = getString(R.string.voice_notification_channel_description); setSound(null, null); enableVibration(false); setShowBadge(false)
@@ -175,7 +179,7 @@ open class VoiceCallService : Service() {
         return START_NOT_STICKY // Never resurrect a microphone after process death.
     }
     protected open fun startMicrophoneForeground(notification: Notification) {
-        startForeground(NOTIFICATION, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+        ServiceCompat.startForeground(this, NOTIFICATION, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
     }
     private fun promoteForeground(target: VoiceCallServiceState): Boolean {
         // A microphone service may only start with RECORD_AUDIO granted (API 34+ throws
@@ -205,7 +209,9 @@ open class VoiceCallService : Service() {
         state = null; stopForeground(STOP_FOREGROUND_REMOVE); stopSelf(startId)
     }
     private fun notification(state: VoiceCallServiceState): Notification {
-        val builder = Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_voice_call_notification)
+        @Suppress("DEPRECATION")
+        val builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, CHANNEL) else Notification.Builder(this)
+        builder.setSmallIcon(R.drawable.ic_voice_call_notification)
             .setContentTitle("OpenCode").setCategory(Notification.CATEGORY_CALL).setOngoing(state.phase != VoiceCallServiceState.Phase.ended)
             .setOnlyAlertOnce(true).setVisibility(Notification.VISIBILITY_PUBLIC)
         val text = when (state.phase) {

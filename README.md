@@ -1,17 +1,16 @@
 <p align="center">
-  <img src="android/docs/images/banner.webp" width="100%" alt="OpenCode Custom for Android 11+">
+  <img src="android/docs/images/banner.webp" width="100%" alt="OpenCode Custom for Android 7.0+">
 </p>
 
 <p align="center">
   <a href="https://github.com/zombi-dev/opencode-mobile/releases/latest/download/opencode-android.apk"><strong>Download APK</strong></a> &nbsp;·&nbsp;
   <a href="#install-and-pair"><strong>Install and pair</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/zombi-dev/opencode-mobile/releases/latest">Release notes</a> &nbsp;·&nbsp;
+  <a href="https://github.com/zombi-dev/opencode-mobile/releases/latest">Latest release</a> &nbsp;·&nbsp;
   <a href="https://github.com/zombi-dev/opencode-mobile/issues/new/choose">Report an issue</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/zombi-dev/opencode-mobile/releases/tag/android/v0.9.15-s10.1"><img alt="Release 0.9.15-s10.1" src="https://img.shields.io/badge/release-0.9.15--s10.1-126b75"></a>
-  <a href="android/docs/android-12-support.md"><img alt="Android 11 and newer" src="https://img.shields.io/badge/Android-11%2B-127561?logo=android&amp;logoColor=white"></a>
+  <a href="android/docs/compatibility.md"><img alt="Android 7.0 and newer" src="https://img.shields.io/badge/Android-7.0%2B-127561?logo=android&amp;logoColor=white"></a>
   <a href="android/README.md#build"><img alt="Kotlin and Jetpack Compose" src="https://img.shields.io/badge/Kotlin-Jetpack_Compose-345887?logo=kotlin&amp;logoColor=white"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-126b75"></a>
 </p>
@@ -30,10 +29,10 @@ OpenCode runs the commands on your paired computer.
 
 ## Install and pair
 
-You need **Android 11 or newer** and a computer running OpenCode Desktop or the CLI.
+You need **Android 7.0 (Nougat) or newer** and a computer running OpenCode Desktop or the CLI.
 The signed APK installs alongside the official app. Each app has its own settings and pairing.
 
-1. [Download **opencode-android.apk**](https://github.com/zombi-dev/opencode-mobile/releases/latest/download/opencode-android.apk) on your phone and open it. If Android asks, allow installs from that source, then tap **Install**.
+1. [Download **opencode-android.apk**](https://github.com/zombi-dev/opencode-mobile/releases/latest/download/opencode-android.apk) on your phone and open it. If Android asks, allow the install, then tap **Install**. On Android 7, turn **Unknown sources** back off afterward.
 2. On your computer, open **Settings → Pairing → Pair device** in OpenCode Desktop. If you use the CLI, run `opencode pair --remote` instead.
 3. Open **OpenCode Custom** and tap **Scan Code**. Scan the QR code on your computer, then open a recent session or start a new one.
 
@@ -59,11 +58,15 @@ On a tablet, the session list stays beside the conversation so you can switch ta
   <sub>Android 12 · 1280 × 800 dp · <a href="android/docs/images/tablet-light.webp">Light</a> · <a href="android/docs/images/tablet-dark.webp">Dark</a></sub>
 </p>
 
-## Android 11 and 12
+## What works on older phones
 
-This build brings app language selection, graphics effects, photo picking and Back navigation to older phones, including the Galaxy S10+ on Android 12. Dictation uses the phone’s speech service. Sending the recording as audio requires Android 13+.
+One APK covers Android 7.0 (API 24) through Android 17 (API 37), including the Galaxy S10+ on Android 12. Install it over the previous OpenCode Custom release to keep your settings and paired computers.
 
-The signed APK was tested on Android 11 and 12 emulators. Physical Samsung devices, microphone and Bluetooth routing, and push delivery still need device testing. See the [compatibility notes](android/docs/android-12-support.md) for details.
+- **Android 7–9:** Choose a destination in the system file picker when you save a picture or APK. On Android 7, add widgets from the home screen.
+- **Android 7–12:** Change the app language in **Settings → Language**. Dictation uses the phone’s speech service. Add Quick Settings tiles from the system tile editor.
+- **Android 13 and newer:** Use Android’s app language settings, in-app tile setup and the option to send a dictation recording as audio.
+
+The experimental terminal needs a compatible Android System WebView. See [compatibility and device testing](android/docs/compatibility.md) for version differences and limitations.
 
 ## Source and credits
 
@@ -73,4 +76,4 @@ This project combines [OpenCode Mobile](https://github.com/anomalyco/opencode-mo
 
 `dev` is the integrated branch. This repository publishes Android APKs only. It retains the upstream [iOS app](ios/), [notification relay](relay/) and [shared packages](packages/) for reference.
 
-[Upstream reviews](tools/upstream-sync/README.md) collect new OpenCode Mobile commits in one pull request. Merging and releasing an APK are separate decisions.
+The [upstream watcher](tools/upstream-sync/README.md) checks OpenCode Mobile every minute while the maintainer’s computer is awake and online. GitHub Actions also has an hourly check. New commits go into one review PR. Merging and publishing an APK each require a separate decision.
