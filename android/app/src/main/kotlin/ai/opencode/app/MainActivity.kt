@@ -16,6 +16,7 @@ import ai.opencode.feature.composer.DictationPermissionClient
 import ai.opencode.feature.system.notifications.NotificationPermission
 import ai.opencode.feature.system.notifications.NotificationPermissionClient
 import ai.opencode.feature.voice.VoiceMicrophonePermission
+import ai.opencode.feature.media.SaveDocumentClient
 import android.Manifest
 import android.app.UiModeManager
 import android.content.Context
@@ -70,6 +71,9 @@ class MainActivity : AppCompatActivity(), SessionKeyboardShortcutHost {
     private val localNetworkLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         localNetworkRequest?.complete(granted)
         localNetworkRequest = null
+    }
+    private val saveDocumentLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        dependency(SaveDocumentClient).complete(result.data?.data?.takeIf { result.resultCode == RESULT_OK })
     }
     private var removeRequesters: List<() -> Unit> = emptyList()
     override var sessionKeyboardShortcuts: SessionKeyboardShortcutHandler? = null
@@ -194,6 +198,7 @@ class MainActivity : AppCompatActivity(), SessionKeyboardShortcutHost {
             },
             dependency(DictationPermissionClient).register { requestMicrophone() },
             dependency(LocalNetworkPermission).register { requestLocalNetwork() },
+            dependency(SaveDocumentClient).register { saveDocumentLauncher.launch(it) },
         )
     }
 
@@ -269,12 +274,14 @@ class MainActivity : AppCompatActivity(), SessionKeyboardShortcutHost {
         outState.putString(SessionWindowTarget.EXTRA_SESSION_ID, shown.sessionID)
     }
 
+    @androidx.annotation.RequiresApi(29)
     override fun onTopResumedActivityChanged(isTopResumedActivity: Boolean) {
         super.onTopResumedActivityChanged(isTopResumedActivity)
         if (isTopResumedActivity) SceneWindows.resumed(root)
     }
 
     override fun onDestroy() {
+        if (isFinishing) dependency(SaveDocumentClient).complete(null)
         if (isFinishing) root.activityFinished()
         super.onDestroy()
     }

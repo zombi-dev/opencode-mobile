@@ -1,5 +1,7 @@
 package ai.opencode.feature.media
 
+import ai.opencode.core.files.ImageDownsampling
+import android.os.Build
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
@@ -454,6 +456,7 @@ class AgentFileViewerModel(
         }
 
         internal suspend fun loadImage(file: File): Bitmap? = withContext(Dispatchers.IO) {
+            if (Build.VERSION.SDK_INT < 28) return@withContext ImageDownsampling.decode(3072) { file.inputStream() }
             runCatching {
                 ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, info, _ ->
                     // Android won't draw a bitmap over ~100 MB; keep the original otherwise.
@@ -656,7 +659,13 @@ class AgentFileShareClient(
                         start(Intent.createChooser(send, null))
                     } ?: false
                 },
-                saveToDownloads = { file, mime ->
+                saveToDownloads = save@{ file, mime ->
+                    if (Build.VERSION.SDK_INT < 29) {
+                        dependency(SaveDocumentClient).save(context.contentResolver, file.name, mime) { output ->
+                            file.inputStream().use { it.copyTo(output) }
+                        }
+                        return@save
+                    }
                     withContext(Dispatchers.IO) {
                         val resolver = context.contentResolver
                         val values = ContentValues().apply {

@@ -3,6 +3,7 @@ package ai.opencode.feature.media
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import android.graphics.Bitmap
+import android.os.Build
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -84,7 +85,7 @@ data class ImageDrawing(val ink: Ink = Ink.Red, val strokes: List<Stroke> = empt
                 val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
                 canvas.drawColor(Color.BLACK)
                 val target = Rect(0, 0, width, height)
-                if (image.config == Bitmap.Config.HARDWARE) {
+                if (Build.VERSION.SDK_INT >= 26 && image.config == Bitmap.Config.HARDWARE) {
                     // ImageDecoder may supply a GPU-backed image a bitmap-backed Canvas can't
                     // read; shrink first so the software copy is bounded too.
                     val small = Bitmap.createScaledBitmap(image, width, height, true)

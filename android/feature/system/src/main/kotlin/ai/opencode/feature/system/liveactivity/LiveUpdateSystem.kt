@@ -6,11 +6,13 @@ import ai.opencode.feature.system.notifications.SystemNotificationChannels
 import android.annotation.SuppressLint
 import android.app.Notification
 import android.app.NotificationManager
+import android.os.Build
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
@@ -45,6 +47,7 @@ internal class LiveUpdateTracker(
     /** Notifications allowed for the app and this channel. */
     fun areEnabled(): Boolean {
         if (!manager.areNotificationsEnabled()) return false
+        if (Build.VERSION.SDK_INT < 26) return true
         SystemNotificationChannels.ensure(context)
         val importance = context.getSystemService(NotificationManager::class.java)?.getNotificationChannel(channel)?.importance
         return importance != NotificationManager.IMPORTANCE_NONE
@@ -158,7 +161,7 @@ internal object LiveUpdateSystem {
             addAction(NotificationManager.ACTION_APP_BLOCK_STATE_CHANGED)
             addAction(NotificationManager.ACTION_NOTIFICATION_CHANNEL_BLOCK_STATE_CHANGED)
         }
-        context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
         awaitClose { context.unregisterReceiver(receiver) }
     }
 

@@ -2,18 +2,14 @@ package ai.opencode.feature.media
 
 import ai.opencode.core.strings.localized
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.Matrix
-import android.media.ExifInterface
+import ai.opencode.core.files.ImageDownsampling
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Request
-import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.TimeUnit
-import kotlin.math.max
 
 /**
  * Only service-owned identifiers leave the phone. No arbitrary OG fetches, response-provided image
@@ -301,52 +297,4 @@ object LinkPreviewArtwork {
         if (data.size > 2 shl 20) return null
         return ImageDownsampling.decode(data, pixels)
     }
-}
-
-/**
- * ImageIO's `CGImageSourceCreateThumbnailAtIndex` with `ThumbnailMaxPixelSize` and
- * `CreateThumbnailWithTransform`: the first frame, EXIF orientation applied, its longer side at
- * most [maxPixelSize], decoded at a power-of-two subsample first so full pixels never exist.
- */
-internal object ImageDownsampling {
-    fun decode(data: ByteArray, maxPixelSize: Int): Bitmap? {
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        BitmapFactory.decodeByteArray(data, 0, data.size, bounds)
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
-        val longest = max(bounds.outWidth, bounds.outHeight)
-        var sample = 1
-        while (longest / (sample * 2) >= maxPixelSize) sample *= 2
-        val decoded = BitmapFactory.decodeByteArray(
-            data, 0, data.size,
-            BitmapFactory.Options().apply {
-                inSampleSize = sample
-                inPreferredConfig = Bitmap.Config.ARGB_8888
-            },
-        ) ?: return null
-        val scale = maxPixelSize.toFloat() / max(decoded.width, decoded.height)
-        val matrix = orientation(data)
-        if (scale < 1f) matrix.postScale(scale, scale)
-        if (matrix.isIdentity) return decoded
-        val result = Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true)
-        if (result !== decoded) decoded.recycle()
-        return result
-    }
-
-    private fun orientation(data: ByteArray): Matrix {
-        val matrix = Matrix()
-        val value = runCatching {
-            ExifInterface(ByteArrayInputStream(data)).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
-        }.getOrDefault(ExifInterface.ORIENTATION_NORMAL)
-        when (value) {
-            ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> matrix.setScale(-1f, 1f)
-            ExifInterface.ORIENTATION_ROTATE_180 -> matrix.setRotate(180f)
-            ExifInterface.ORIENTATION_FLIP_VERTICAL -> matrix.setScale(1f, -1f)
-            ExifInterface.ORIENTATION_TRANSPOSE -> { matrix.setRotate(90f); matrix.postScale(-1f, 1f) }
-            ExifInterface.ORIENTATION_ROTATE_90 -> matrix.setRotate(90f)
-            ExifInterface.ORIENTATION_TRANSVERSE -> { matrix.setRotate(-90f); matrix.postScale(-1f, 1f) }
-            ExifInterface.ORIENTATION_ROTATE_270 -> matrix.setRotate(-90f)
-        }
-        return matrix
-    }
-
 }

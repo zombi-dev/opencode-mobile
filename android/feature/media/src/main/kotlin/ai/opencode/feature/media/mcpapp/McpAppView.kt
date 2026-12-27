@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -98,6 +99,11 @@ fun McpAppView(
         load = next
     }
     LaunchedEffect(attempt) {
+        // The bridge needs origin-scoped messages, which older WebView providers may lack.
+        if (!runCatching { WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) }.getOrDefault(false)) {
+            show(McpAppLoad.Failed(null))
+            return@LaunchedEffect
+        }
         val next = try {
             val contents = client.mcpAppResource(server, directory, sessionID, app.server, app.resourceUri)
             McpApp.document(contents, app.resourceUri)?.let(McpAppLoad::Loaded) ?: McpAppLoad.Failed(null)
@@ -222,6 +228,7 @@ private fun McpAppFrame(
                 webViewClient = object : WebViewClient() {
                     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true
 
+                    @androidx.annotation.RequiresApi(26)
                     override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
                         AppLog.app.notice("MCP App renderer ended crashed=" + detail.didCrash())
                         onFailed(null)

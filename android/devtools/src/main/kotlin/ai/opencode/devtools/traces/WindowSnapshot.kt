@@ -1,5 +1,6 @@
 package ai.opencode.devtools.traces
 
+import android.os.Build
 import ai.opencode.core.capture.ScreenCaptureFeedback
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.diagnostics.CredentialSurface
@@ -85,7 +86,9 @@ object WindowSnapshot {
         val density = activity.resources.displayMetrics.density
         val scale = min(1f, 2f / density)
         val full = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-        val copied = suspendCancellableCoroutine { continuation ->
+        val copied = if (Build.VERSION.SDK_INT < 26) {
+            runCatching { view.draw(android.graphics.Canvas(full)) }.isSuccess
+        } else suspendCancellableCoroutine { continuation ->
             PixelCopy.request(window, full, { result -> continuation.resume(result == PixelCopy.SUCCESS) }, Handler(Looper.getMainLooper()))
         }
         if (!copied) {

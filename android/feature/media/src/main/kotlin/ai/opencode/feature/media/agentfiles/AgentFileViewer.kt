@@ -1,6 +1,7 @@
 package ai.opencode.feature.media
 
 import ai.opencode.core.R as CoreR
+import android.os.Build
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
@@ -249,12 +250,17 @@ private fun ExternalDocumentView(reference: AgentFileReference, status: Document
             Text(reference.name, style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text, textAlign = TextAlign.Center)
             Text(reference.typeLabel, style = OpenCodeTextStyles.subheadline, color = OpenCodeTheme.colors.secondaryText)
         }
-        val label = if (reference.isApk) R.string.media_file_save_to_downloads else R.string.media_file_open_in_another_app
+        val chooseDestination = Build.VERSION.SDK_INT < 29
+        val label = when {
+            !reference.isApk -> R.string.media_file_open_in_another_app
+            chooseDestination -> CoreR.string.common_save
+            else -> R.string.media_file_save_to_downloads
+        }
         OpenCodePrimaryButton(text = stringResource(label), onClick = onOpen, enabled = status != DocumentStatus.Saving)
         val message = when (status) {
             DocumentStatus.NoApp -> R.string.media_file_no_app_message
-            DocumentStatus.Saved -> R.string.media_file_saved_to_downloads
-            DocumentStatus.SaveFailed -> R.string.media_file_save_failed
+            DocumentStatus.Saved -> if (chooseDestination) CoreR.string.common_done else R.string.media_file_saved_to_downloads
+            DocumentStatus.SaveFailed -> if (chooseDestination) CoreR.string.common_try_again else R.string.media_file_save_failed
             DocumentStatus.Saving, null -> null
         }
         if (message != null) {

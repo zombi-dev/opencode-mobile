@@ -14,6 +14,8 @@ import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
 
 /**
  * Keeps a recording's microphone alive while the app is away. Android silences a background app's
@@ -45,7 +47,7 @@ class DictationRecordingService : Service() {
                     return START_NOT_STICKY
                 }
                 try {
-                    startForeground(NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+                    ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
                     AppLog.voice.info("dictation_service_started")
                 } catch (error: Exception) {
                     // Started too late (the app already left): the recording goes on until
@@ -63,7 +65,7 @@ class DictationRecordingService : Service() {
     private fun notification(): Notification {
         val manager = getSystemService(NotificationManager::class.java)
         manager.activeNotifications.firstOrNull { it.id == NOTIFICATION_ID }?.let { return it.notification }
-        if (manager.getNotificationChannel(CHANNEL) == null) {
+        if (Build.VERSION.SDK_INT >= 26 && manager.getNotificationChannel(CHANNEL) == null) {
             // Same channel the system area creates (`SystemNotificationChannels.DICTATION`).
             manager.createNotificationChannel(
                 NotificationChannel(CHANNEL, getString(R.string.composer_dictation_channel_name), NotificationManager.IMPORTANCE_DEFAULT).apply {
@@ -73,7 +75,9 @@ class DictationRecordingService : Service() {
                 },
             )
         }
-        val builder = Notification.Builder(this, CHANNEL)
+        @Suppress("DEPRECATION")
+        val builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, CHANNEL) else Notification.Builder(this)
+        builder
             .setSmallIcon(SFSymbol.MicFill.drawable)
             .setCategory(Notification.CATEGORY_STATUS)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
@@ -109,7 +113,7 @@ class DictationRecordingService : Service() {
             synchronized(lock) {
                 if (isRunning) return
                 try {
-                    context.startForegroundService(Intent(context, DictationRecordingService::class.java))
+                    ContextCompat.startForegroundService(context, Intent(context, DictationRecordingService::class.java))
                     isRunning = true
                 } catch (error: Exception) {
                     AppLog.voice.notice("dictation_service_failed error=${error.javaClass.simpleName}")

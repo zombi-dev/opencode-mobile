@@ -1,5 +1,8 @@
 package ai.opencode.feature.system.share
 
+import ai.opencode.core.files.ImageDownsampling
+import android.os.Build
+import androidx.annotation.RequiresApi
 import android.content.ContentResolver
 import android.content.res.AssetFileDescriptor
 import android.graphics.Bitmap
@@ -27,13 +30,16 @@ object SharedImageEncoder {
 
     fun jpeg(data: ByteArray): ByteArray? {
         if (data.size > MAX_SOURCE_BYTES) return null
-        return encode(thumbnail(ImageDecoder.createSource(ByteBuffer.wrap(data)), MAX_PIXEL_SIZE))
+        return encode(thumbnail(data, MAX_PIXEL_SIZE))
     }
 
     /** Decodes straight from the file so a large original is never held in memory as a whole. */
     fun jpeg(file: File): ByteArray? {
         val size = runCatching { file.length() }.getOrDefault(Long.MAX_VALUE)
         if (!file.isFile || size > MAX_SOURCE_FILE_BYTES) return null
+        if (Build.VERSION.SDK_INT < 28) {
+            return encode(ImageDownsampling.decode(MAX_PIXEL_SIZE, allowRaw = size <= MAX_SOURCE_BYTES) { file.inputStream() })
+        }
         return encode(thumbnail(ImageDecoder.createSource(file), MAX_PIXEL_SIZE, size))
     }
 
@@ -47,6 +53,11 @@ object SharedImageEncoder {
         }.getOrNull() ?: return null
         if (length != AssetFileDescriptor.UNKNOWN_LENGTH) {
             if (length > MAX_SOURCE_FILE_BYTES) return null
+            if (Build.VERSION.SDK_INT < 28) {
+                return encode(ImageDownsampling.decode(MAX_PIXEL_SIZE, allowRaw = length <= MAX_SOURCE_BYTES) {
+                    contentResolver.openInputStream(uri)
+                })
+            }
             return encode(thumbnail(ImageDecoder.createSource(contentResolver, uri), MAX_PIXEL_SIZE, length))
         }
         val bytes = runCatching {
@@ -68,8 +79,10 @@ object SharedImageEncoder {
     }
 
     fun thumbnail(data: ByteArray, maxPixelSize: Int): Bitmap? =
-        thumbnail(ImageDecoder.createSource(ByteBuffer.wrap(data)), maxPixelSize)
+        if (Build.VERSION.SDK_INT >= 28) thumbnail(ImageDecoder.createSource(ByteBuffer.wrap(data)), maxPixelSize)
+        else ImageDownsampling.decode(data, maxPixelSize)
 
+    @RequiresApi(28)
     private fun thumbnail(source: ImageDecoder.Source, maxPixelSize: Int, sourceBytes: Long = 0): Bitmap? = try {
         ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
             // ImageDecoder reports every RAW format it develops as DNG.

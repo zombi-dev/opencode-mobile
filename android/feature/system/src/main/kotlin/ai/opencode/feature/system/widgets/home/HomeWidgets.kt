@@ -1,11 +1,14 @@
 package ai.opencode.feature.system.widgets.home
 
 import ai.opencode.core.dependencies.AppContext
+import ai.opencode.core.files.moveInAppStorage
+import java.nio.file.StandardCopyOption
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
 import ai.opencode.feature.system.SessionDirectory
 import android.appwidget.AppWidgetManager
+import android.os.Build
 import android.content.Context
 import android.content.Intent
 import kotlinx.coroutines.CoroutineScope
@@ -59,23 +62,22 @@ internal object HomeWidgetStore {
         runCatching {
             val temporary = File(file.parentFile, ".${file.name}.tmp")
             temporary.writeText(SessionDirectory.json.encodeToString(HomeWidgetData.serializer(), data))
-            java.nio.file.Files.move(
-                temporary.toPath(), file.toPath(),
-                java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING,
-            )
+            temporary.moveInAppStorage(file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
         }.onFailure { AppLog.app.error { "Couldn’t save widget data: ${it::class.java.simpleName}" } }
     }
 }
 
 /** The redesigned home-screen widgets as a group: every receiver in this package. */
 object HomeWidgets {
-    // getPackageName is API 31+: on Android 11 derive the package from the class name.
+    // getPackageName is API 31+: derive the package from the class name on older devices.
     private val PACKAGE = HomeWidgets::class.java.name.substringBeforeLast('.') + "."
 
     /** Asks every placed widget to draw again, whether or not its process was alive to see the change. */
     fun redraw(context: Context) {
         val manager = AppWidgetManager.getInstance(context) ?: return
-        for (provider in manager.getInstalledProvidersForPackage(context.packageName, null)) {
+        val providers = if (Build.VERSION.SDK_INT >= 26) manager.getInstalledProvidersForPackage(context.packageName, null)
+            else manager.installedProviders.filter { it.provider.packageName == context.packageName }
+        for (provider in providers) {
             if (!provider.provider.className.startsWith(PACKAGE)) continue
             val ids = manager.getAppWidgetIds(provider.provider)
             if (ids.isEmpty()) continue

@@ -50,7 +50,9 @@ class ControlsAndShortcutsClient(
                     ) {}
                 },
                 addWidget = { widget ->
-                    AppWidgetManager.getInstance(context).requestPinAppWidget(ComponentName(context, widget.receiver), null, null)
+                    if (Build.VERSION.SDK_INT >= 26) {
+                        AppWidgetManager.getInstance(context).requestPinAppWidget(ComponentName(context, widget.receiver), null, null)
+                    }
                 },
             )
         }

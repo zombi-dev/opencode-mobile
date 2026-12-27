@@ -28,7 +28,9 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -94,6 +96,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Density
@@ -1327,7 +1330,7 @@ internal fun MediaViewerHost(
         onCancelled = { controller.backCancelled() },
         onInvoked = { controller.backCommitted() },
     )
-    StatusBarEffect(controller)
+    StatusBarEffect(controller, isMedia)
 
     val dark = MediaPresenter.isDarkRoom(isMedia)
     val page = !isMedia && !reducesMotion
@@ -1530,10 +1533,21 @@ private suspend fun PointerInputScope.trackPointer(controller: MediaViewerContro
  * one it opened over.
  */
 @Composable
-private fun StatusBarEffect(controller: MediaViewerController) {
+private fun StatusBarEffect(controller: MediaViewerController, isMedia: Boolean) {
     val activity = LocalContext.current.findActivity() ?: return
     val window = activity.window
     val insets = remember(window) { WindowCompat.getInsetsController(window, window.decorView) }
+    if (isMedia && Build.VERSION.SDK_INT < 30) {
+        // A pending IME show can land after the composer loses focus and cover the viewer controls.
+        val ime = WindowInsets.ime
+        val density = LocalDensity.current
+        val info = LocalWindowInfo.current
+        LaunchedEffect(insets, ime, density, info) {
+            snapshotFlow { info.isWindowFocused && ime.getBottom(density) > 0 }.collect { visible ->
+                if (visible) insets.hide(WindowInsetsCompat.Type.ime())
+            }
+        }
+    }
     val appLight = !rememberAppAppearance().colorScheme.resolveIsDark(isSystemInDarkTheme())
     val currentAppLight by rememberUpdatedState(appLight)
     val light = controller.statusBarLight

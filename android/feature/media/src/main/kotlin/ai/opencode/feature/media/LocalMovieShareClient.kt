@@ -4,6 +4,7 @@ import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.files.AttachmentFileType
+import ai.opencode.core.files.ComposerFileStaging
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -15,7 +16,6 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
-import java.nio.file.Files
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
@@ -45,7 +45,7 @@ private suspend fun shareOriginal(context: Context, source: Uri, name: String) {
                 staged = dir
                 val copy = File(dir, AttachmentFileType.sanitizedName(name))
                 try {
-                    Files.createLink(copy.toPath(), original.toPath())
+                    ComposerFileStaging.link(original, copy)
                 } catch (_: IOException) {
                     original.inputStream().use { input -> copy.outputStream().use { output ->
                         val buffer = ByteArray(64 * 1024)

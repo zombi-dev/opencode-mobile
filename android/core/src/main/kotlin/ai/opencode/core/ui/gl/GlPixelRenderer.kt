@@ -2,6 +2,7 @@ package ai.opencode.core.ui.gl
 
 import ai.opencode.core.log.AppLog
 import android.graphics.Bitmap
+import android.os.Build
 import android.opengl.EGL14
 import android.opengl.EGLConfig
 import android.opengl.EGLContext
@@ -153,7 +154,7 @@ class GlPass(private val fragmentSource: String) {
         buffer.clear()
         bitmap.copyPixelsToBuffer(buffer)
         buffer.flip()
-        if (bitmap.config == Bitmap.Config.RGBA_F16) {
+        if (Build.VERSION.SDK_INT >= 26 && bitmap.config == Bitmap.Config.RGBA_F16) {
             // Raw data, as the AGSL setInputBuffer children are: the half-float bits the
             // shader reads as values, not colour — GL_RGBA16F keeps them byte-exact.
             GLES30.glTexImage2D(

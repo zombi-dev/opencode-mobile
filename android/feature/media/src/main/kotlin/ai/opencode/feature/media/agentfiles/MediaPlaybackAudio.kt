@@ -1,12 +1,12 @@
 package ai.opencode.feature.media
 
+import ai.opencode.core.audio.AudioFocusCompat
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
 import android.content.Context
 import android.media.AudioAttributes
-import android.media.AudioFocusRequest
 import android.media.AudioManager
 import java.util.concurrent.Executors
 
@@ -61,7 +61,7 @@ class MediaPlaybackAudio(
 private class PlaybackFocus(private val audioManager: AudioManager) {
     private val lock = Any()
     private val holders = LinkedHashSet<MediaPlaybackAudio.Holder>()
-    private var request: AudioFocusRequest? = null
+    private var request: AudioFocusCompat? = null
 
     fun isShared(): Boolean = audioManager.mode == AudioManager.MODE_IN_CALL || audioManager.mode == AudioManager.MODE_IN_COMMUNICATION
 
@@ -70,16 +70,15 @@ private class PlaybackFocus(private val audioManager: AudioManager) {
         synchronized(lock) {
             // Joins a call's or dictation's audio rather than taking focus from its microphone.
             if (!shared && request == null) {
-                val focusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
-                    .setAudioAttributes(
-                        AudioAttributes.Builder()
-                            .setUsage(AudioAttributes.USAGE_MEDIA)
-                            .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE)
-                            .build(),
-                    )
-                    .setOnAudioFocusChangeListener(::focusChanged)
-                    .build()
-                val result = audioManager.requestAudioFocus(focusRequest)
+                val focusRequest = AudioFocusCompat(
+                    audioManager, AudioManager.AUDIOFOCUS_GAIN,
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE)
+                        .build(),
+                    listener = ::focusChanged,
+                )
+                val result = focusRequest.acquire()
                 if (result == AudioManager.AUDIOFOCUS_REQUEST_FAILED) {
                     AppLog.app.notice { "Media playback: audio focus refused" }
                     throw IllegalStateException("Audio focus refused")
@@ -94,7 +93,7 @@ private class PlaybackFocus(private val audioManager: AudioManager) {
     fun deactivate(holder: MediaPlaybackAudio.Holder) {
         synchronized(lock) {
             if (!holders.remove(holder) || holders.isNotEmpty()) return
-            request?.let(audioManager::abandonAudioFocusRequest)
+            request?.abandon()
             request = null
         }
     }

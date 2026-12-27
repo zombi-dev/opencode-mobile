@@ -388,7 +388,11 @@ private class DotScopeRaster {
     }
 
     private val renderer: Renderer =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Agsl() else Gl()
+        when {
+            Build.VERSION.SDK_INT >= 33 -> Agsl()
+            Build.VERSION.SDK_INT >= 26 -> Gl()
+            else -> CanvasDots()
+        }
 
     fun prepare(grid: DotScopeGrid) = renderer.prepare(grid)
 
@@ -495,6 +499,7 @@ private class DotScopeRaster {
      * field uploads as a texture the ported pass samples at the cell centres (`texelFetch`,
      * the same texel `field.eval(cell + 0.5)` reads). The uniforms keep the AGSL pass's names.
      */
+    @RequiresApi(26)
     private class Gl : Renderer {
         private val pass = GlPass(DotScopeShaders.dotScopeFragmentGlsl)
 

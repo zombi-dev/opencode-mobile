@@ -1,5 +1,6 @@
 package ai.opencode.feature.voice
 
+import ai.opencode.core.audio.AudioFocusCompat
 import ai.opencode.core.audio.addOnModeChangedListenerCompat
 import ai.opencode.core.dependencies.*
 import ai.opencode.core.log.AppLog
@@ -12,6 +13,8 @@ import android.content.pm.PackageManager
 import android.media.*
 import android.media.audiofx.*
 import android.os.Handler
+import android.os.Build
+import androidx.core.content.ContextCompat
 import android.os.Looper
 import android.os.Process
 import java.io.File
@@ -61,7 +64,7 @@ interface VoiceAudioSessionControlling {
 class LiveVoiceAudioSession(private val context: Context) : VoiceAudioSessionControlling {
     val manager = context.getSystemService(AudioManager::class.java)
     private val listeners = mutableMapOf<UUID, Pair<(Int) -> Unit, () -> Unit>>()
-    private var request: AudioFocusRequest? = null
+    private var request: AudioFocusCompat? = null
     private var savedMode: Int? = null
     private var registered = false
     private var observedMode: Int? = null
@@ -97,12 +100,12 @@ class LiveVoiceAudioSession(private val context: Context) : VoiceAudioSessionCon
             savedMode = if (current == AudioManager.MODE_NORMAL || current == AudioManager.MODE_IN_COMMUNICATION) current else AudioManager.MODE_NORMAL
         }
         val old = request
-        if (old != null) runCatching { manager.abandonAudioFocusRequest(old) }
-        val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-            .setAudioAttributes(attributes(demo)).setWillPauseWhenDucked(true)
-            .setOnAudioFocusChangeListener({ change -> synchronized(this) { listeners.values.map { it.first } }.forEach { it(change) } }, handler).build()
+        if (old != null) runCatching { old.abandon() }
+        val focus = AudioFocusCompat(
+            manager, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK, attributes(demo), pauseWhenDucked = true,
+        ) { change -> synchronized(this) { listeners.values.map { it.first } }.forEach { it(change) } }
         request = focus // Retain teardown responsibility on a refused request too.
-        if (manager.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED)
+        if (focus.acquire() != AudioManager.AUDIOFOCUS_REQUEST_GRANTED)
             throw VoiceAudioError.engineRejected("Activating call audio", "audio focus denied")
         val mode = if (demo) AudioManager.MODE_NORMAL else AudioManager.MODE_IN_COMMUNICATION
         observedMode = mode // Ignore our own category write, including its async callback.
@@ -121,7 +124,7 @@ class LiveVoiceAudioSession(private val context: Context) : VoiceAudioSessionCon
             }
         }
         val activeRequest = request; request = null
-        if (activeRequest != null) runCatching { manager.abandonAudioFocusRequest(activeRequest) }
+        if (activeRequest != null) runCatching { activeRequest.abandon() }
     }
     override fun route(atEar: Boolean, demo: Boolean) {
         if (demo) { runCatching { manager.clearCommunicationDeviceCompat() }; return }
@@ -155,7 +158,7 @@ class LiveVoiceAudioSession(private val context: Context) : VoiceAudioSessionCon
             // registerAudioDeviceCallback immediately reports every existing device.
             deviceIDs.addAll(manager.getDevices(AudioManager.GET_DEVICES_INPUTS or AudioManager.GET_DEVICES_OUTPUTS).map { it.id })
             manager.registerAudioDeviceCallback(devices, handler)
-            modeListener = manager.addOnModeChangedListenerCompat(context.mainExecutor) { _ ->
+            modeListener = manager.addOnModeChangedListenerCompat(ContextCompat.getMainExecutor(context)) { _ ->
                 val changed = synchronized(this) {
                     val current = manager.mode
                     (registered && current != observedMode).also { observedMode = current }
@@ -358,7 +361,8 @@ class VoiceAudioEngine(
         record = AudioRecord.Builder().setAudioSource(if (demo) MediaRecorder.AudioSource.MIC else MediaRecorder.AudioSource.VOICE_COMMUNICATION)
             .setAudioFormat(PCM.transportFormat).setBufferSizeInBytes(max(inputSize, PCM.chunkFrames * 4)).build()
         track = AudioTrack.Builder().setAudioAttributes(LiveVoiceAudioSession.attributes(demo)).setAudioFormat(PCM.playbackFormat)
-            .setTransferMode(AudioTrack.MODE_STREAM).setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
+            .setTransferMode(AudioTrack.MODE_STREAM)
+            .apply { if (Build.VERSION.SDK_INT >= 26) setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY) }
             .setBufferSizeInBytes(max(outputSize, 480 * 4)).build()
         if (record?.state != AudioRecord.STATE_INITIALIZED || track?.state != AudioTrack.STATE_INITIALIZED) throw VoiceAudioError.formatUnavailable
         if (!demo) {

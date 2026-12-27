@@ -27,7 +27,8 @@ import android.content.res.Configuration
 import android.location.Address
 import android.location.Geocoder
 import android.location.Location
-import android.location.LocationListener
+import androidx.core.location.LocationListenerCompat
+import androidx.core.location.LocationManagerCompat
 import android.location.LocationManager
 import android.location.LocationRequest
 import android.net.Uri
@@ -356,7 +357,7 @@ private object LiveLocation {
         }
         val manager = context.getSystemService(LocationManager::class.java) ?: throw LocationClientError.Unavailable
         // Location turned off for the whole phone.
-        if (!manager.isLocationEnabled) throw LocationClientError.Denied
+        if (!LocationManagerCompat.isLocationEnabled(manager)) throw LocationClientError.Denied
         val fix = bestFix(context, manager)
         var location = SharedLocation(
             latitude = fix.latitude,
@@ -390,15 +391,17 @@ private object LiveLocation {
             close(LocationClientError.Unavailable)
             return@callbackFlow
         }
-        val listener = LocationListener { trySend(it) }
-        val executor: Executor = context.mainExecutor
+        val listener = object : LocationListenerCompat {
+            override fun onLocationChanged(location: Location) { trySend(location) }
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val executor: Executor = context.mainExecutor
             val request = LocationRequest.Builder(1_000L).setQuality(LocationRequest.QUALITY_HIGH_ACCURACY).build()
             for (provider in providers) {
                 runCatching { manager.requestLocationUpdates(provider, request, executor, listener) }
             }
         } else {
-            // LocationRequest.Builder is API 31+: on Android 11 use the legacy overload.
+            // LocationRequest.Builder is API 31+: earlier versions use the legacy overload.
             for (provider in providers) {
                 runCatching { manager.requestLocationUpdates(provider, 1_000L, 0f, listener, Looper.getMainLooper()) }
             }

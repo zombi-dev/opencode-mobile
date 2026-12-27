@@ -1,5 +1,6 @@
 package ai.opencode.core.tuning
 
+import androidx.core.content.pm.PackageInfoCompat
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
@@ -504,7 +505,7 @@ class TuningStore(
         fun defaultAppBuild(context: Context): String = runCatching {
             val info = context.packageManager.getPackageInfo(context.packageName, 0)
             val version = info.versionName ?: "?"
-            "$version (${info.longVersionCode})"
+            "$version (${PackageInfoCompat.getLongVersionCode(info)})"
         }.getOrDefault("?")
 
         private fun springBase(key: String): String? =

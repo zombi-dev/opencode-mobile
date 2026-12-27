@@ -7,6 +7,7 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
 import android.graphics.Bitmap
 import android.os.storage.StorageManager
+import android.os.Build
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -141,7 +142,8 @@ class AgentImageCache(
         override val liveValue: AgentImageCache by lazy {
             val storage = runCatching { dependency(AppContext).getSystemService(StorageManager::class.java) }.getOrNull()
             AgentImageCache(DecodedImageCache.liveValue, cacheQuota = { directory ->
-                storage?.let { runCatching { it.getCacheQuotaBytes(it.getUuidForPath(directory)) }.getOrNull() }
+                if (Build.VERSION.SDK_INT < 26) null
+                else storage?.let { runCatching { it.getCacheQuotaBytes(it.getUuidForPath(directory)) }.getOrNull() }
             })
         }
 

@@ -2,6 +2,8 @@ package ai.opencode.feature.composer
 
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.files.ImageDownsampling
+import ai.opencode.core.files.posterFrame
 import ai.opencode.feature.media.PromptImageFormat
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import android.content.Context
@@ -10,6 +12,8 @@ import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import android.media.MediaMetadataRetriever
 import android.net.Uri
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -28,7 +32,7 @@ import kotlin.math.roundToInt
 
 /**
  * The downscale and re-encode applied to every imported image: long edge at most [MAX_PIXEL_SIZE],
- * JPEG at [COMPRESSION_QUALITY]. Re-encoding drops EXIF and GPS metadata; `ImageDecoder` applies
+ * JPEG at [COMPRESSION_QUALITY]. Re-encoding drops EXIF and GPS metadata; both decoders apply
  * the EXIF orientation first.
  */
 object SharedImageEncoder {
@@ -39,20 +43,22 @@ object SharedImageEncoder {
 
     fun jpeg(data: ByteArray): ByteArray? {
         if (data.size > MAX_SOURCE_BYTES) return null
-        return jpeg(ImageDecoder.createSource(ByteBuffer.wrap(data)))
+        return jpeg(thumbnail(data, MAX_PIXEL_SIZE))
     }
 
     /** Decodes straight from the file so a large original is never held in memory whole. */
     fun jpeg(file: File): ByteArray? {
         if (!file.isFile || file.length() > MAX_SOURCE_BYTES) return null
-        return jpeg(ImageDecoder.createSource(file))
+        return jpeg(if (Build.VERSION.SDK_INT >= 28) decode(ImageDecoder.createSource(file), MAX_PIXEL_SIZE)
+            else ImageDownsampling.decode(MAX_PIXEL_SIZE) { file.inputStream() })
     }
 
     fun thumbnail(data: ByteArray, maxPixelSize: Int): Bitmap? =
-        decode(ImageDecoder.createSource(ByteBuffer.wrap(data)), maxPixelSize)
+        if (Build.VERSION.SDK_INT >= 28) decode(ImageDecoder.createSource(ByteBuffer.wrap(data)), maxPixelSize)
+        else ImageDownsampling.decode(data, maxPixelSize)
 
-    private fun jpeg(source: ImageDecoder.Source): ByteArray? {
-        val bitmap = decode(source, MAX_PIXEL_SIZE) ?: return null
+    private fun jpeg(bitmap: Bitmap?): ByteArray? {
+        bitmap ?: return null
         return try {
             val out = ByteArrayOutputStream()
             if (!bitmap.compress(Bitmap.CompressFormat.JPEG, (COMPRESSION_QUALITY * 100).roundToInt(), out)) null else out.toByteArray()
@@ -62,6 +68,7 @@ object SharedImageEncoder {
     }
 
     /** Never upscales: only images larger than [maxPixelSize] on their long edge shrink. */
+    @RequiresApi(28)
     private fun decode(source: ImageDecoder.Source, maxPixelSize: Int): Bitmap? = runCatching {
         ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
             decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
@@ -141,7 +148,7 @@ object ComposerItemProviderLoader {
         val retriever = MediaMetadataRetriever()
         return try {
             retriever.setDataSource(context, uri)
-            val frame = retriever.getScaledFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, MOVIE_FRAME_MAX, MOVIE_FRAME_MAX)
+            val frame = retriever.posterFrame(0, MOVIE_FRAME_MAX)
                 ?: return null
             val out = ByteArrayOutputStream()
             try {

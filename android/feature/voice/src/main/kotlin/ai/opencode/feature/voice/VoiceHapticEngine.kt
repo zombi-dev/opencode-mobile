@@ -36,7 +36,7 @@ class VoiceHapticEngine(private val context: Context, private val clock: Clock =
     private data class Scheduled(val kind: Kind, val anchor: Duration, val pattern: VoiceHapticPattern) {
         val end get() = anchor + (pattern.duration + 0.012).seconds
     }
-    // VibratorManager.getDefaultVibrator is API 31+: null on Android 11.
+    // VibratorManager.getDefaultVibrator is API 31+: null on older versions.
     private val vibrator: Vibrator? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         (context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
     } else {
@@ -64,11 +64,13 @@ class VoiceHapticEngine(private val context: Context, private val clock: Clock =
         scheduled.add(Scheduled(kind, maxOf(at, now), timed))
         runCatching { render(now) }.isSuccess
     }
+    @Suppress("DEPRECATION")
     private fun render(now: Duration) {
         val v = vibrator ?: return
         if (scheduled.isEmpty()) { v.cancel(); return }
         val count = max(1, ceil((scheduled.maxOf { it.end } - now).inWholeNanoseconds / 1e6).toInt())
         val amplitudes = IntArray(count)
+        val variable = Build.VERSION.SDK_INT >= 26 && v.hasAmplitudeControl()
         for (i in 0 until count) {
             var level = 0f
             for (s in scheduled) {
@@ -76,10 +78,16 @@ class VoiceHapticEngine(private val context: Context, private val clock: Clock =
                 for (event in s.pattern.events) level = max(level, eventLevel(event, t))
                 for (event in s.pattern.shaped) level = max(level, eventLevel(event, t) * curve(s.pattern.intensity, t))
             }
-            amplitudes[i] = if (v.hasAmplitudeControl()) (level.coerceIn(0f, 1f) * 255).roundToInt() else if (level > 0.1f) VibrationEffect.DEFAULT_AMPLITUDE else 0
+            amplitudes[i] = if (variable) (level.coerceIn(0f, 1f) * 255).roundToInt() else if (level > 0.1f) 255 else 0
         }
         if (amplitudes.all { it == 0 }) { v.cancel(); return }
         val (timings, levels) = waveformSteps(amplitudes)
+        if (Build.VERSION.SDK_INT < 26) {
+            // Adjacent equal levels have coalesced; legacy timings start with silence.
+            v.vibrate(if (levels.first() == 0) timings else longArrayOf(0) + timings, -1)
+            return
+        }
+        if (!variable) levels.indices.forEach { if (levels[it] > 0) levels[it] = VibrationEffect.DEFAULT_AMPLITUDE }
         val effect = VibrationEffect.createWaveform(timings, levels, -1)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             v.vibrate(effect, VibrationAttributes.Builder().setUsage(VibrationAttributes.USAGE_TOUCH).build())

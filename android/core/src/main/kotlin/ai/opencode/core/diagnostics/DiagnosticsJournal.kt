@@ -1,5 +1,6 @@
 package ai.opencode.core.diagnostics
 
+import androidx.core.content.pm.PackageInfoCompat
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -220,7 +221,7 @@ class DiagnosticsJournal(
             val info = runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
             val journal = DiagnosticsJournal(
                 directory = File(context.noBackupFilesDir, "Diagnostics"),
-                build = "${info?.versionName ?: "?"} (${info?.longVersionCode ?: "?"})",
+                build = "${info?.versionName ?: "?"} (${info?.let(PackageInfoCompat::getLongVersionCode) ?: "?"})",
             )
             journal.followApplicationState()
             return journal

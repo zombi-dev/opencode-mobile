@@ -55,6 +55,7 @@ class AppActionActivity : Activity() {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM &&
                 isVerifiedAssistant(activity.launchedFromPackage, activity.launchedFromUid, activity.packageManager)
 
+        @androidx.annotation.RequiresApi(35)
         internal fun isVerifiedAssistant(launchedFromPackage: String?, launchedFromUid: Int, packages: PackageManager): Boolean {
             val certificate = assistants[launchedFromPackage ?: return false] ?: return false
             if (launchedFromUid == Process.INVALID_UID) return false

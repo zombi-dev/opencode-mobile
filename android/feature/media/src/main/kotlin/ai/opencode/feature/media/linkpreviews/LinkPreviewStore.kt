@@ -5,6 +5,8 @@ import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.server.retry.NetworkPathMonitor
 import android.icu.number.Notation
+import android.icu.text.CompactDecimalFormat
+import android.os.Build
 import android.icu.number.NumberFormatter
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -122,7 +124,11 @@ data class LinkPreview(
         /** A repository's stars and language, as its facts read. */
         fun repositoryFacts(details: GitHubPreview): String? {
             val stars = details.stars?.let {
-                "★ " + NumberFormatter.withLocale(appFormattingLocale()).notation(Notation.compactShort()).format(it).toString()
+                val locale = appFormattingLocale()
+                val count = if (Build.VERSION.SDK_INT >= 30) {
+                    NumberFormatter.withLocale(locale).notation(Notation.compactShort()).format(it).toString()
+                } else CompactDecimalFormat.getInstance(locale, CompactDecimalFormat.CompactStyle.SHORT).format(it)
+                "★ $count"
             }
             val parts = listOfNotNull(stars, details.language)
             return if (parts.isEmpty()) null else parts.joinToString(" · ")

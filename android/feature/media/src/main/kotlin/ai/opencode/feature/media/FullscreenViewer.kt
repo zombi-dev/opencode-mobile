@@ -44,6 +44,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Environment
+import android.os.Build
 import android.provider.MediaStore
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.AnimatedVisibility
@@ -117,9 +118,9 @@ sealed class PhotoSaveClientError : Exception() {
 }
 
 /**
- * Saves an image to the photo library. Android: a MediaStore insert into Pictures, which needs no
- * permission at this app's minimum SDK (35; `WRITE_EXTERNAL_STORAGE` only mattered on Android 9 and
- * earlier).
+ * Android 10+ inserts into Pictures with MediaStore. On Android 7–9 the user selects a document
+ * in the system picker, which grants access to that destination only. Neither path needs broad
+ * storage permission.
  */
 class PhotoSaveClient(
     val saveImage: suspend (Bitmap) -> Unit = {},
@@ -134,9 +135,16 @@ class PhotoSaveClient(
             val resolver = context.contentResolver
             val png = image.hasAlpha()
             val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
+            val name = "IMG_$stamp.${if (png) "png" else "jpg"}"
+            val mime = if (png) "image/png" else "image/jpeg"
+            val format = if (png) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG
+            if (Build.VERSION.SDK_INT < 29) {
+                dependency(SaveDocumentClient).save(resolver, name, mime) { check(image.compress(format, 95, it)) }
+                return@withContext
+            }
             val values = ContentValues().apply {
-                put(MediaStore.Images.Media.DISPLAY_NAME, "IMG_$stamp.${if (png) "png" else "jpg"}")
-                put(MediaStore.Images.Media.MIME_TYPE, if (png) "image/png" else "image/jpeg")
+                put(MediaStore.Images.Media.DISPLAY_NAME, name)
+                put(MediaStore.Images.Media.MIME_TYPE, mime)
                 put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES)
                 put(MediaStore.Images.Media.IS_PENDING, 1)
             }
@@ -148,7 +156,7 @@ class PhotoSaveClient(
             } ?: throw PhotoSaveClientError.Denied
             try {
                 resolver.openOutputStream(uri)?.use { stream ->
-                    val written = image.compress(if (png) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 95, stream)
+                    val written = image.compress(format, 95, stream)
                     check(written) { "compress failed" }
                 } ?: error("no output stream")
                 resolver.update(uri, ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
@@ -286,6 +294,7 @@ class FullscreenViewerFeature(
         data object ImageTapped : Action
         data object CloseTapped : Action
         data object SaveTapped : Action
+        data object SaveCancelled : Action
         data class SaveFinished(val saved: Boolean) : Action
         data class ShareTapped(val file: AgentFileViewerModel? = null) : Action
         data class ShareFailed(val error: AgentFileError) : Action
@@ -379,6 +388,7 @@ class FullscreenViewerFeature(
                 reference == null || state.documentStatus == DocumentStatus.Saving -> Reduced(state)
                 reference.isApk -> Reduced(state.copy(documentStatus = DocumentStatus.Saving),
                     Effect.run<Action>(onError = { error, send ->
+                        if (error is SaveDocumentClient.Cancelled) return@run send(Action.SaveCancelled)
                         AppLog.app.error { "File save failed: ${error::class.java.simpleName}" }
                         send(Action.DownloadFinished(false))
                     }) { send ->
@@ -455,6 +465,8 @@ class FullscreenViewerFeature(
                         val saved = try {
                             photoSave.saveImage(checkNotNull(export()))
                             true
+                        } catch (_: SaveDocumentClient.Cancelled) {
+                            return@run send(Action.SaveCancelled)
                         } catch (cancellation: kotlinx.coroutines.CancellationException) {
                             throw cancellation
                         } catch (error: Throwable) {
@@ -468,6 +480,7 @@ class FullscreenViewerFeature(
             }
         }
 
+        Action.SaveCancelled -> Reduced(state.copy(isSaving = false, documentStatus = null))
         is Action.SaveFinished -> {
             dependency(HapticsClient).play(if (action.saved) Haptic.success else Haptic.error)
             Reduced(state.copy(isSaving = false))
@@ -1029,7 +1042,8 @@ private fun ViewerActions(
             style = OpenCodeIconButtonStyle.Standard, enabled = if (page.isVideo) canCapture else page.image != null && !page.originalPending && !page.originalFailed && !page.loadFailed)
     }
     if (file == null && !page.isVideo) {
-        OpenCodeIconButton(SFSymbol.SquareAndArrowDown, stringResource(R.string.media_viewer_save_to_photos_description), { send(Action.SaveTapped) }, Modifier.testTag("image-gallery-save"),
+        val saveLabel = if (Build.VERSION.SDK_INT < 29) CoreR.string.common_save else R.string.media_viewer_save_to_photos_description
+        OpenCodeIconButton(SFSymbol.SquareAndArrowDown, stringResource(saveLabel), { send(Action.SaveTapped) }, Modifier.testTag("image-gallery-save"),
             style = OpenCodeIconButtonStyle.Standard, enabled = !state.isSaving && page.image != null)
     }
     val progress = file?.shareProgress

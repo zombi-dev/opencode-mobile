@@ -2,6 +2,7 @@ package ai.opencode.feature.system.share
 
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.files.moveInAppStorage
 import ai.opencode.core.files.ComposerStagedFile
 import ai.opencode.core.sharing.InstantSerializer
 import java.io.File
@@ -74,7 +75,7 @@ data class ShareTargets(
         file.parentFile?.mkdirs()
         val temporary = File(file.parentFile, ".${file.name}.tmp")
         temporary.writeText(ShareJson.encodeToString(serializer(), this))
-        Files.move(temporary.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+        temporary.moveInAppStorage(file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
     }.isSuccess
 
     companion object {
@@ -197,7 +198,7 @@ class ShareHandoffStore(val root: File) {
                 Files.copy(source.toPath(), File(staging, file.fileName).toPath())
             }
             File(staging, MANIFEST_NAME).writeText(ShareJson.encodeToString(ShareHandoff.serializer(), handoff))
-            Files.move(staging.toPath(), File(root, name).toPath(), StandardCopyOption.ATOMIC_MOVE)
+            staging.moveInAppStorage(File(root, name), StandardCopyOption.ATOMIC_MOVE)
         } catch (error: Exception) {
             staging.deleteRecursively()
             throw if (error is IOException) error else IOException(error)
@@ -223,7 +224,7 @@ class ShareHandoffStore(val root: File) {
             if (runCatching { UUID.fromString(name) }.isFailure) continue
             val claimed = File(root, CLAIMED_PREFIX + name)
             val moved = runCatching {
-                Files.move(entry.toPath(), claimed.toPath(), StandardCopyOption.ATOMIC_MOVE)
+                entry.moveInAppStorage(claimed, StandardCopyOption.ATOMIC_MOVE)
             }.isSuccess
             if (!moved) continue
             try {
@@ -262,7 +263,7 @@ class ShareHandoffStore(val root: File) {
                 val destination = File(folder, name)
                 val moved = runCatching {
                     if (!folder.mkdirs() && !folder.isDirectory) throw IOException("mkdir")
-                    Files.move(source.toPath(), destination.toPath())
+                    source.moveInAppStorage(destination)
                 }.isSuccess
                 if (!moved) {
                     folder.deleteRecursively()

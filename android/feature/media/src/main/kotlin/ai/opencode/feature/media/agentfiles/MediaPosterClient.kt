@@ -1,5 +1,6 @@
 package ai.opencode.feature.media
 
+import ai.opencode.core.files.posterFrame
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
@@ -85,7 +86,7 @@ class MediaPosterClient(
                 val duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
                 val frame = if (video) {
                     val at = ((duration ?: 0L) / 3).coerceAtMost(2_000L) * 1000
-                    retriever.getScaledFrameAtTime(at, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, FRAME_SIDE, FRAME_SIDE)
+                    retriever.posterFrame(at, FRAME_SIDE)
                 } else null
                 MediaPoster(frame, duration)
             } catch (error: Exception) {

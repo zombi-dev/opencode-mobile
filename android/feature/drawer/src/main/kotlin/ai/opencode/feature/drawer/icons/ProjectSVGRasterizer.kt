@@ -1,5 +1,7 @@
 package ai.opencode.feature.drawer.icons
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -95,7 +97,7 @@ object ProjectSVGRasterizer {
     internal data class RGBA(val r: Float, val g: Float, val b: Float, val a: Float) {
         /** As an sRGB colour int, with the command's group [opacity] applied. */
         fun argb(opacity: Float): Int =
-            android.graphics.Color.argb((a * opacity).coerceIn(0f, 1f), r.coerceIn(0f, 1f), g.coerceIn(0f, 1f), b.coerceIn(0f, 1f))
+            Color(r.coerceIn(0f, 1f), g.coerceIn(0f, 1f), b.coerceIn(0f, 1f), (a * opacity).coerceIn(0f, 1f)).toArgb()
     }
 
     internal class DrawCommand(

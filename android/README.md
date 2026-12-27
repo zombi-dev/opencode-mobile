@@ -1,20 +1,20 @@
 # OpenCode Custom for Android
 
 An unofficial [OpenCode Mobile](https://github.com/anomalyco/opencode-mobile) build for
-Android 11+ in Kotlin, Jetpack Compose and Material 3 Expressive.
+Android 7.0+ in Kotlin, Jetpack Compose and Material 3 Expressive.
 
-[Screenshots](../README.md) · [Releases](https://github.com/zombi-dev/opencode-mobile/releases) · [Compatibility](docs/android-12-support.md)
+[Screenshots](../README.md) · [Releases](https://github.com/zombi-dev/opencode-mobile/releases) · [Compatibility](docs/compatibility.md)
 
 ## Install or update
 
-The signed APK supports Android 11 (API 30) and newer. It includes ARM64 for phones such as the
+The signed APK supports Android 7.0 (API 24) and newer. It includes ARM64 for phones such as the
 Galaxy S10+ on Android 12. OpenCode Custom has its own package (`ai.opencode.mobilecode.custom`),
 signing key and app storage. The official app can stay installed. Pair the custom app separately.
 
 1. Download [opencode-android.apk](https://github.com/zombi-dev/opencode-mobile/releases/latest/download/opencode-android.apk)
    from the [latest release](https://github.com/zombi-dev/opencode-mobile/releases/latest).
-2. Open the file. If prompted, go to **Settings → Allow from this source**, return to the
-   installer and tap **Install**. You can turn the permission off again afterward.
+2. Open the file. If prompted on Android 8+, allow installs from this source. On Android 7,
+   use **Settings → Security → Unknown sources**. Tap **Install**, then turn that permission back off.
 3. Open **OpenCode Custom** and [pair with your computer](#pair-with-your-computer).
 
 For updates, install the newer custom APK over the current one. Uninstalling clears local data.
@@ -64,20 +64,22 @@ Keep pairing codes, links and passwords out of screenshots and issue reports.
 - **Settings → Experimental** includes Terminal and Media Carousel. With Terminal enabled,
   type `/terminal` in a session on a compatible server. The shell runs on the paired computer.
 
-## Android 11 and 12
+## Android 7.0 through 12L
 
 - Change the app language under **Settings → Language**. Add OpenCode tiles from the phone's
   Quick Settings editor. Session search is available inside the app.
 - Dictation uses the phone's speech recognition service. Language availability and offline
   support depend on the installed service. Sending the dictation recording as audio requires
   Android 13 or newer. Voice calls remain available.
-- [Compatibility notes](docs/android-12-support.md) cover rendering, attachments, notifications
+- On Android 7–9, the system asks where to save pictures and downloaded APKs. On Android 7,
+  use the launcher’s widget picker. Video picture-in-picture needs Android 8+ and device support.
+- [Compatibility notes](docs/compatibility.md) cover rendering, attachments, notifications
   and differences from upstream. Remote push delivery depends on Google Play services and
   Firebase accepting this package and signing certificate.
 
 ## Build
 
-Run these commands from `android/` with JDK 17, Android SDK platform 37.1 and Build Tools 37.0.0:
+The app targets API 37. Run these commands from `android/` with JDK 17, Android SDK platform 37.1 and Build Tools 37.0.0:
 
 ```sh
 scripts/check.sh                 # translations, assembly, lint and unit tests
@@ -90,7 +92,7 @@ The debug build installs separately. See [AGENTS.md](AGENTS.md) for development 
 ### Release signing
 
 To build an unsigned APK, set `OC_VERSION_NAME`, increase `OC_VERSION_CODE` from the previous
-release and run `./gradlew :app:assembleRelease`. The first custom release uses `0.9.15-s10.1` (91501).
+release and run `./gradlew :app:assembleRelease`. The Android 7.0+ release uses `0.9.15-s10.2` (91502).
 
 Maintainers sign releases locally with `scripts/sign-custom.sh`. It requires `ANDROID_HOME` and
 the original private `opencode-mobile.p12` and `store.pass` files in `$OC_SIGNING_DIR`
