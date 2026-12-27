@@ -219,6 +219,8 @@ class MarkdownStreamTests {
             "**Bold heading:** details" to "**Bold heading:** details",
             "***both" to "***both***",
             "~~gone" to "~~gone~~",
+            "~10 minutes" to "~10 minutes",
+            "Use ~/work and ~/docs" to "Use ~/work and ~/docs",
             "snake_case_name" to "snake_case_name",
             "costs \$5 and **x" to "costs \$5 and **x**",
             "`a` and `b" to "`a` and `b`",
@@ -228,6 +230,10 @@ class MarkdownStreamTests {
         )) {
             assertEquals(raw, healed, MarkdownTailHeal.heal(raw))
         }
+    }
+
+    @Test fun onlyDoubleTildesMarkStrikethrough() {
+        assertEquals("~10 to ~15, ~value~ and gone", InlineMarkdownParser.parse("~10 to ~15, ~value~ and ~~gone~~").text)
     }
 
     @Test fun healsOnlyTheLastBlock() {
