@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sign an already-built private release with the same key as the first APK.
+# Sign an already-built custom release with the same key as the first APK.
 set -euo pipefail
 cd "$(dirname "$0")/../app/build/outputs/apk/release"
 tools="${ANDROID_HOME:?Set ANDROID_HOME}/build-tools/37.0.0"

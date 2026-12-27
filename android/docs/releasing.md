@@ -1,4 +1,9 @@
-# Releasing
+# Upstream Google Play releases
+
+> [!NOTE]
+> This document describes the release process at [anomalyco/opencode-mobile](https://github.com/anomalyco/opencode-mobile).
+> OpenCode Custom ships signed APKs through [GitHub Releases](https://github.com/zombi-dev/opencode-mobile/releases).
+> See [Release signing](../README.md#release-signing) for this repository’s process.
 
 Releases ship `dev` to Google Play. `.github/workflows/android-release.yml` and `.github/release/android/` are
 the release boundary: changes there need Dax's review (`.github/CODEOWNERS` and a ruleset).

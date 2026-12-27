@@ -1,27 +1,60 @@
 # OpenCode Custom for Android
 
-The OpenCode app for Android, in Kotlin with Jetpack Compose and Material 3
-Expressive. The iOS app is the spec: same features, flows, copy and server contract, with
-Android-native visuals. Contributor and agent rules are in [AGENTS.md](AGENTS.md); parity with
-iOS is tracked file by file in [docs/parity](docs/parity/README.md).
+An unofficial [OpenCode Mobile](https://github.com/anomalyco/opencode-mobile) build for
+Android 11+ in Kotlin, Jetpack Compose and Material 3 Expressive.
+
+[Screenshots](../README.md) · [Releases](https://github.com/zombi-dev/opencode-mobile/releases) · [Compatibility](docs/android-12-support.md)
 
 ## Install or update
 
-This private build supports Android 11 (API 30) and newer, including the Galaxy S10+ on
-Android 12. It uses its own package (`ai.opencode.mobilecode.custom`), signing key and app
-storage. The official app can stay installed. Pair the custom app separately.
+The signed APK supports Android 11 (API 30) and newer. It includes ARM64 for phones such as the
+Galaxy S10+ on Android 12. OpenCode Custom has its own package (`ai.opencode.mobilecode.custom`),
+signing key and app storage. The official app can stay installed. Pair the custom app separately.
 
-1. Sign in to GitHub on the phone and download `opencode-android.apk` from the
-   [latest private release](https://github.com/zombi-dev/opencode-mobile/releases/latest).
+1. Download [opencode-android.apk](https://github.com/zombi-dev/opencode-mobile/releases/latest/download/opencode-android.apk)
+   from the [latest release](https://github.com/zombi-dev/opencode-mobile/releases/latest).
 2. Open the file. If prompted, go to **Settings → Allow from this source**, return to the
    installer and tap **Install**. You can turn the permission off again afterward.
-3. Open **OpenCode Custom**. On the computer, use **Settings → Pairing** in OpenCode Desktop
-   or run `opencode pair --remote` in the CLI and scan the QR code. You can also enter the
-   server address manually.
+3. Open **OpenCode Custom** and [pair with your computer](#pair-with-your-computer).
 
 For updates, install the newer custom APK over the current one. Uninstalling clears local data.
 
 To install from a computer instead: `adb install -r opencode-android.apk`.
+
+## Verify the APK
+
+Save [opencode-android.apk.sha256](https://github.com/zombi-dev/opencode-mobile/releases/latest/download/opencode-android.apk.sha256)
+beside the APK from the same release. From that directory, run:
+
+```sh
+sha256sum -c opencode-android.apk.sha256
+```
+
+Expect `opencode-android.apk: OK`. On macOS, use `shasum -a 256 -c opencode-android.apk.sha256`.
+If the checksum fails, discard the file and download both assets again.
+
+To check who signed the APK, use `apksigner` from Android SDK Build Tools:
+
+```sh
+apksigner verify --print-certs opencode-android.apk
+```
+
+The **signing certificate SHA-256** for OpenCode Custom is
+`a8ffa71dc65f3632e2e399dd745acec498f61bca3774c75054a26ba53c1d3dcd`.
+The APK checksum changes with each release. The signing certificate stays the same across updates.
+
+## Pair with your computer
+
+On the computer, open **Settings → Pairing → Pair device** in OpenCode Desktop or run:
+
+```sh
+opencode pair --remote
+```
+
+On the [pairing screen](docs/images/pair.webp), tap **Scan Code** and scan the QR code.
+Alternatively, tap **Add Server Manually** and paste the pairing link. To connect using a known
+server URL, choose **Enter a Server Address** and enter the server details.
+Keep pairing codes, links and passwords out of screenshots and issue reports.
 
 ## What to try
 
@@ -44,19 +77,27 @@ To install from a computer instead: `adb install -r opencode-android.apk`.
 
 ## Build
 
+Run these commands from `android/` with JDK 17, Android SDK platform 37.1 and Build Tools 37.0.0:
+
 ```sh
-scripts/check.sh                 # assemble, lint and unit tests for every module (what CI runs)
+scripts/check.sh                 # translations, assembly, lint and unit tests
 ./gradlew :app:assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Use JDK 17, the Android SDK platform 37.1 and build tools 37.0.0. To make an unsigned release
-from `android/`, set `OC_VERSION_NAME` and increase `OC_VERSION_CODE` from the previous build,
-then run `./gradlew :app:assembleRelease`. The first custom release uses `0.9.15-s10.1` (91501).
-Run `scripts/sign-custom.sh` with `ANDROID_HOME` set and the private `opencode-mobile.p12` and
-`store.pass` files in `$OC_SIGNING_DIR` (default: `~/.local/share/opencode-mobile-build/signing`).
-It aligns the APK, signs it, verifies the original custom certificate and writes `opencode-android.apk`
-and its SHA-256 checksum alongside the unsigned APK. Keep the signing directory backed up securely
-outside Git. The upstream Play and sideload workflows use separate keys.
+The debug build installs separately. See [AGENTS.md](AGENTS.md) for development conventions and
+[docs/parity](docs/parity/README.md) for the mapping to the iOS reference app.
+
+### Release signing
+
+To build an unsigned APK, set `OC_VERSION_NAME`, increase `OC_VERSION_CODE` from the previous
+release and run `./gradlew :app:assembleRelease`. The first custom release uses `0.9.15-s10.1` (91501).
+
+Maintainers sign releases locally with `scripts/sign-custom.sh`. It requires `ANDROID_HOME` and
+the original private `opencode-mobile.p12` and `store.pass` files in `$OC_SIGNING_DIR`
+(default: `~/.local/share/opencode-mobile-build/signing`). The script aligns the APK, signs it,
+verifies the pinned certificate and writes `opencode-android.apk` and its SHA-256 checksum
+alongside the unsigned APK. Keep signing files outside Git and back them up securely.
+The inherited upstream GitHub Actions workflows are disabled in this repository.
 
 ## License
 
