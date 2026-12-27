@@ -79,7 +79,7 @@ Wire models the client decodes or encodes, needed below the feature modules: `Op
 
 ## Diagnostics hooks (shared edit from `:devtools`)
 
-`server/.../DiagnosticsInstrumentation.kt` adds an OkHttp interceptor + `EventListener` to the request pools in `OpenCodeTransport.liveValue` (iOS `OpenCodeClient+Transport` calling `DiagnosticsRecorder.requestStarted/requestEnded/networkMetrics`); `LiveEvents.subscribeEvents` records `sse_connect_start/connected/resumed/disconnected` (iOS `DiagnosticsRecorder.stream`). Only method, redacted path, status, sizes and timings are kept. See devtools.md.
+`server/.../DiagnosticsInstrumentation.kt` adds an OkHttp interceptor + `EventListener` to the request pools in `OpenCodeTransport.liveValue` (iOS `OpenCodeClient+Transport` calling `DiagnosticsRecorder.requestStarted/requestEnded/networkMetrics`); `LiveEvents.subscribeEvents` records `sse_connect_start/connected/resumed/disconnected` (iOS `DiagnosticsRecorder.stream`). Transfer diagnostics use the network response’s encoding and count bytes after OkHttp decompression. Only method, redacted path, status, encoding, sizes and timings are kept. See devtools.md.
 
 ## Tests
 
