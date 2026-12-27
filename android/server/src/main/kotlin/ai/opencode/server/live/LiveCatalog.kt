@@ -68,16 +68,6 @@ internal suspend fun requestSwitchAgent(server: OpenCodeServer, sessionID: Strin
 internal suspend fun requestCommands(server: OpenCodeServer, directory: String?): List<OpenCodeAutocompleteCommand> =
     request<DataPayload<List<OpenCodeAutocompleteCommand>>>("/api/command", query = locationQuery(directory), timeout = 20.seconds, server = server).data
 
-@Serializable
-private data class DefaultLocationPayload(val directory: String = "")
-
-/** The folder the server opens when none is chosen (`GET /api/location`), or null when it can't say. */
-internal suspend fun requestDefaultDirectory(server: OpenCodeServer): String? = try {
-    request<DefaultLocationPayload>("/api/location", retry = RetryPolicy.once, server = server).directory.ifEmpty { null }
-} catch (error: OpenCodeClientError) {
-    null
-}
-
 internal suspend fun requestFindFiles(
     server: OpenCodeServer,
     directory: String,
@@ -159,7 +149,7 @@ internal suspend fun requestModelCatalog(server: OpenCodeServer, directory: Stri
             } catch (_: OpenCodeClientError) { emptyMap() }
         }
         val payload = request<DataPayload<List<ModelInfoPayload>>>("/api/model", query = query, timeout = LOCATION_BOOT_TIMEOUT, server = server)
-        val active = payload.data.filter { it.enabled && it.status == "active" }
+        val active = payload.data.filter { it.enabled && (it.status == "active" || it.status == "beta") }
         var version = OpenCodeReadCache.shared.serverVersion(server.persistenceID)
         if (version == null && active.any { it.capabilities?.input?.contains("audio") == true }) {
             try {

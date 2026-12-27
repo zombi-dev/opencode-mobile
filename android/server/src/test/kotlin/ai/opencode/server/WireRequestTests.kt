@@ -668,6 +668,21 @@ class WireRequestTests {
         }
     }
 
+    @Test fun modelCatalogIncludesEnabledBetaModels() = runTest {
+        val fixture = WireFixture { request ->
+            if (request.route != "GET /api/model") Reply.Json(404, "{}")
+            else Reply.Json(200, """{"data":[
+                {"modelID":"early","providerID":"test","name":"Early","enabled":true,"status":"beta"},
+                {"modelID":"disabled","providerID":"test","name":"Disabled","enabled":false,"status":"beta"},
+                {"modelID":"old","providerID":"test","name":"Old","enabled":true,"status":"deprecated"}
+            ]}""")
+        }
+        withFixture(fixture) {
+            val catalog = OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/early")
+            assertEquals(listOf("early"), catalog.models.map { it.modelID })
+        }
+    }
+
     @Test fun modelCatalogReadsTheListAndDefaultTogether() = runBlocking {
         val fixture = WireFixture { request -> if (request.route == "GET /api/model") Reply.Open(200, "") else Reply.Json(200, "{}") }
         withFixture(fixture) {
