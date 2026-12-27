@@ -1,12 +1,11 @@
 package ai.opencode.feature.settings.onboarding
 
+import android.os.Build
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.haptics.FieldHapticEvent
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeTheme
-import android.graphics.RuntimeShader
-import android.os.Build
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Spacer
@@ -296,6 +295,7 @@ fun ResonanceFieldView(scene: ResonanceFieldScene, input: ResonanceFieldInput, m
     val reduceMotion = rememberReduceMotion()
     val isDark = OpenCodeTheme.colors.isDark
     val renderer = remember { ResonanceFieldRenderer() }
+    val layer = remember { ResonanceFieldLayer() }
     val currentScene by rememberUpdatedState(scene)
     val currentDark by rememberUpdatedState(isDark)
     // The latest frame's time (ns), written by the loop and read only while drawing.
@@ -311,11 +311,15 @@ fun ResonanceFieldView(scene: ResonanceFieldScene, input: ResonanceFieldInput, m
         if (input.wake == null) input.wake = { wake.trySend(Unit) }
     }
     LaunchedEffect(scene, isDark, reduceMotion) { wake.trySend(Unit) }
-    DisposableEffect(renderer) { onDispose { renderer.release() } }
+    DisposableEffect(renderer, layer) { onDispose { layer.close(); renderer.release() } }
     LaunchedEffect(resumed) {
         if (!resumed) return@LaunchedEffect
         renderer.resetClock()
-        val onFrame: (Long) -> Unit = { nanos -> frameNanos.longValue = nanos }
+        val onFrame: (Long) -> Unit = { nanos ->
+            if (Build.VERSION.SDK_INT >= 33 || nanos - frameNanos.longValue >= 30_000_000L || renderer.isSettled) {
+                frameNanos.longValue = nanos
+            }
+        }
         while (true) {
             if (renderer.isSettled) {
                 wake.receive()
@@ -330,26 +334,12 @@ fun ResonanceFieldView(scene: ResonanceFieldScene, input: ResonanceFieldInput, m
             .fillMaxSize()
             .clearAndSetSemantics { }
             .drawWithCache {
-                // RuntimeShader (API 33): on Android 11-12 draw nothing.
-                val ground = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    RuntimeShader(ResonanceGroundShaderSource)
-                } else {
-                    null
-                }
-                val mark = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    RuntimeShader(ResonanceMarkShaderSource)
-                } else {
-                    null
-                }
                 onDrawBehind {
-                    val g = ground ?: return@onDrawBehind
-                    val m = mark ?: return@onDrawBehind
                     val nanos = frameNanos.longValue
                     renderer.isDark = currentDark
                     renderer.draw(
                         drawContext.canvas.nativeCanvas,
-                        g,
-                        m,
+                        layer,
                         currentScene,
                         if (nanos == 0L) System.nanoTime() / 1e9 else nanos / 1e9,
                         size.width,
