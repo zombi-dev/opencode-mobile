@@ -185,4 +185,6 @@
     <string name="drawer_appearance_preview_change_scroll">متن آؤن دے نال سکرول دی تھاں برقرار رکھو۔</string>
     <string name="drawer_appearance_preview_change_tools">**ٹول دی پیش رفت** نوں اک نظر وچ ویکھنا سوکھا کرو۔</string>
     <string name="drawer_notifications_change_error">نوٹیفکیشن نئیں بدلے جا سکے۔ فیر کوشش کرو۔</string>
+    <string name="drawer_show_call_description">کال وکھاؤ</string>
+    <string name="drawer_rename_session_error">”%1$s“ دا ناں نئیں بدلیا جا سکیا</string>
 </resources>

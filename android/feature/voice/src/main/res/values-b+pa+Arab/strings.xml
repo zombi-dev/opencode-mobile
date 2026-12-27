@@ -192,4 +192,6 @@
     <string name="voice_replay_track_voice">آواز</string>
     <string name="voice_replay_track_delegator">ڈیلیگیٹر</string>
     <string name="voice_replay_track_tools">ٹول</string>
+    <string name="voice_error_call_start_failed">وائس کال شروع نئیں ہو سکی</string>
+    <string name="voice_error_call_continue_failed">وائس کال جاری نئیں رکھی جا سکی</string>
 </resources>

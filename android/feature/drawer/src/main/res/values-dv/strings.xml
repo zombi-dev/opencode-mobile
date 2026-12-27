@@ -185,4 +185,6 @@
     <string name="drawer_appearance_preview_change_scroll">ލިޔުން އަންނަ ވަރަކަށް ސްކްރޯލް ހުރި ތަނުގައި ހިފެހެއްޓުން.</string>
     <string name="drawer_appearance_preview_change_tools">**ޓޫލްގެ ކުރިއެރުން** ފަސޭހައިން ބަލައިލެވޭ ގޮތް ހެދުން.</string>
     <string name="drawer_notifications_change_error">ނޮޓިފިކޭޝަންތައް ބަދަލު ނުކުރެވުނު. އަލުން ޖައްސަވާ.</string>
+    <string name="drawer_show_call_description">ކޯލު ދައްކާ</string>
+    <string name="drawer_rename_session_error">“%1$s” ގެ ނަން ނުބަދަލުވި</string>
 </resources>

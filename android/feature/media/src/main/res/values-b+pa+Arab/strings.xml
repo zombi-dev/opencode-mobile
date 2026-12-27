@@ -204,4 +204,6 @@
     <string name="media_mcp_app_title">%1$s ایپ</string>
     <string name="media_mcp_app_loading">ایپ لوڈ ہو رہی اے</string>
     <string name="media_mcp_app_failed">%1$s ایپ نئیں وکھائی جا سکی</string>
+    <string name="media_inline_audio_error">آڈیو نئیں چل سکی</string>
+    <string name="media_inline_audio_format">آڈیو</string>
 </resources>

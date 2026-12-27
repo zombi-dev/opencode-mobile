@@ -194,4 +194,6 @@
     <string name="voice_replay_track_voice">קול</string>
     <string name="voice_replay_track_delegator">מנתב משימות</string>
     <string name="voice_replay_track_tools">כלים</string>
+    <string name="voice_error_call_start_failed">לא ניתן להתחיל שיחה קולית</string>
+    <string name="voice_error_call_continue_failed">לא ניתן להמשיך בשיחה הקולית</string>
 </resources>

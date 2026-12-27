@@ -239,4 +239,5 @@
         <item quantity="one">%1$s ކޮމެންޓް</item>
         <item quantity="other">%1$s ކޮމެންޓް</item>
     </plurals>
+    <string name="transcript_task_in_progress_description">ހިނގަމުންދަނީ</string>
 </resources>

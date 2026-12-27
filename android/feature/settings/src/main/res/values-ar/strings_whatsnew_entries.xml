@@ -921,4 +921,5 @@
     <string name="settings_whatsnew_entry_connect_providers_detail_2">سجّل الدخول في المتصفح، أو احفظ مفتاح API، أو استخدم تسجيل دخول موجودًا بالفعل على خادم OpenCode.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">ابدأ من /connect لاختيار أحد النماذج الجديدة مباشرةً بعد الربط. ويمكنك تبديل الحسابات أو إعادة تسميتها أو إزالتها في أي وقت.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">اكتب /connect في المحرّر واختر موفرًا</string>
+    <string name="settings_whatsnew_entry_open_at_launch_summary">يفتح آخر جلسة كنت فيها. اختر جلسة جديدة أو جلسة محددة من الإعدادات › الجلسات.</string>
 </resources>

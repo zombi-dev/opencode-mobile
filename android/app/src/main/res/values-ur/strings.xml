@@ -103,4 +103,5 @@
     <string name="app_server_form_hint_new">جوڑنے کے لیے `opencode pair --remote` سے ملنے والا لنک چسپاں کریں، یا وہ پتہ اور پاس ورڈ استعمال کریں جس کے ساتھ آپ کا OpenCode سرور چلتا ہے۔ صارف نام عام طور پر opencode ہوتا ہے۔</string>
     <string name="app_server_form_hint_edit_paired">اس سرور کے منسلک ہونے پر تبدیلیاں محفوظ ہو جاتی ہیں۔ اس سرور کو جوڑا گیا تھا، اس لیے اس کا پاس ورڈ ایک سیشن ٹوکن ہے؛ اسے تبدیل کرنے کے بجائے جوڑنے کا نیا کوڈ اسکین کریں۔</string>
     <string name="app_server_form_hint_edit">اس سرور کے منسلک ہونے پر تبدیلیاں محفوظ ہو جاتی ہیں۔</string>
+    <string name="app_error_technical_details">تکنیکی تفصیلات</string>
 </resources>

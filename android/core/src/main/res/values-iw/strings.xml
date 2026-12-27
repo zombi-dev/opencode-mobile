@@ -71,4 +71,6 @@
     <string name="core_this_device_name_tablet">טאבלט</string>
     <string name="core_this_device_casual_name_phone">טלפון</string>
     <string name="core_this_device_casual_name_tablet">טאבלט</string>
+    <string name="core_experiment_terminal_title">מסוף</string>
+    <string name="core_experiment_media_carousel_title">קרוסלת מדיה</string>
 </resources>

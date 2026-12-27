@@ -200,4 +200,6 @@
     <string name="voice_replay_track_voice">الصوت</string>
     <string name="voice_replay_track_delegator">المفوّض</string>
     <string name="voice_replay_track_tools">الأدوات</string>
+    <string name="voice_error_call_start_failed">تعذّر بدء المكالمة الصوتية</string>
+    <string name="voice_error_call_continue_failed">تعذّرت متابعة المكالمة الصوتية</string>
 </resources>

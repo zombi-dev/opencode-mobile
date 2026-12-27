@@ -185,4 +185,6 @@
     <string name="drawer_appearance_preview_change_scroll">متن آنے پر اسکرول کی پوزیشن برقرار رکھیں۔</string>
     <string name="drawer_appearance_preview_change_tools">**ٹول کی پیش رفت** کو ایک نظر میں دیکھنا آسان بنائیں۔</string>
     <string name="drawer_notifications_change_error">اطلاعات تبدیل نہیں کی جا سکیں۔ دوبارہ کوشش کریں۔</string>
+    <string name="drawer_show_call_description">کال دکھائیں</string>
+    <string name="drawer_rename_session_error">”%1$s“ کا نام تبدیل نہیں ہو سکا</string>
 </resources>
