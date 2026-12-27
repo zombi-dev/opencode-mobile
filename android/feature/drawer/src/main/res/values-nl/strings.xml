@@ -21,6 +21,7 @@
     <string name="drawer_delete_session_message">Dit verwijdert de sessie van de server voor alle clients.</string>
     <string name="drawer_new_session">Nieuwe sessie</string>
     <string name="drawer_start_voice_call_description">Spraakoproep starten</string>
+    <string name="drawer_show_call_description">Oproep tonen</string>
 
     <!-- Keyboard shortcuts -->
     <string name="drawer_shortcuts_title">Sessies</string>
@@ -147,6 +148,7 @@
         <item quantity="one">%1$d sessie verwijderen mislukt</item>
         <item quantity="other">%1$d sessies verwijderen mislukt</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s” hernoemen mislukt</string>
     <string name="drawer_archive_error">“%1$s” archiveren mislukt</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d sessie archiveren mislukt</item>

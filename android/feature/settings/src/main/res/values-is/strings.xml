@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Útlit</string>
     <string name="settings_appearance_mode_header">Hamur</string>
     <string name="settings_appearance_theme">Þema</string>
+    <string name="settings_appearance_widgets_header">Widgets</string>
+    <string name="settings_appearance_widgets_transparent_background">Gegnsæur widget-bakgrunnur</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Þemu</string>
@@ -86,6 +88,10 @@
     <string name="settings_sessions_list_header">Setulisti</string>
     <string name="settings_sessions_group_by">Flokka eftir</string>
     <string name="settings_sessions_open_sessions">Opnar setur</string>
+    <string name="settings_sessions_open_at_launch">Opna við ræsingu</string>
+    <string name="settings_sessions_open_at_launch_new_session">Ný seta</string>
+    <string name="settings_sessions_open_at_launch_last_session">Síðasta seta</string>
+    <string name="settings_sessions_open_at_launch_footer">Það sem forritið sýnir þegar þú opnar það eða kemur aftur eftir nokkurn tíma. Veldu setu með „Opna við ræsingu“ í valmynd hennar.</string>
     <string name="settings_sessions_open_sessions_footer">„Opnar setur“ heldur setunum sem þú opnar efst á listanum þar til þú lokar þeim.</string>
     <string name="settings_sessions_servers_header">Sýna setur frá</string>
     <string name="settings_sessions_servers_footer">Setulistinn sýnir líka setur frá öðrum netþjónum þínum. Ef þú opnar eina er skipt yfir á netþjón hennar.</string>
@@ -238,6 +244,8 @@
     <string name="settings_voice_call_voice">Rödd</string>
     <string name="settings_voice_raise_to_talk">Lyfta til að tala</string>
     <string name="settings_voice_call_sounds">Símtalshljóð</string>
+    <string name="settings_voice_reply_language">Svarmál</string>
+    <string name="settings_voice_reply_language_automatic">Sjálfvirkt</string>
     <string name="settings_voice_call_history">Símtalaferill</string>
     <string name="settings_voice_edit_key_label">Breyta API lyklinum þínum fyrir %1$s</string>
     <string name="settings_voice_key_verified">Staðfestur</string>
@@ -256,6 +264,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Hvað er nýtt</string>
+    <string name="settings_controls_title">Stýringar og flýtileiðir</string>
+    <string name="settings_controls_add">Bæta við</string>
+    <string name="settings_controls_quick_settings_header">Flýtistillingar</string>
+    <string name="settings_controls_quick_settings_footer">Pikkaðu á flýtihnapp til að bæta honum við flýtistillingar.</string>
+    <string name="settings_controls_new_session_summary">Hefur nýja setu.</string>
+    <string name="settings_controls_open_session_summary">Opnar setuna sem þú skoðaðir síðast.</string>
+    <string name="settings_controls_start_call_summary">Hefur símtal í setunni sem þú skoðaðir síðast.</string>
+    <string name="settings_controls_widgets_header">Græjur</string>
+    <string name="settings_controls_widgets_footer">Pikkaðu á græju til að bæta henni við heimaskjáinn.</string>
+    <string name="settings_controls_shortcuts_header">Flýtileiðir</string>
+    <string name="settings_controls_app_shortcuts_title">Flýtileiðir forrits</string>
+    <string name="settings_controls_app_shortcuts_summary">Snertu og haltu inni OpenCode-tákninu til að opna Nýja setu og nýlegar setur.</string>
+    <string name="settings_controls_share_title">Deila</string>
+    <string name="settings_controls_share_summary">Deildu úr Ljósmyndum, Chrome eða Skrám og veldu síðan OpenCode til að senda það í setu.</string>
+    <string name="settings_controls_notification_settings">Tilkynningastillingar</string>
+    <string name="settings_controls_notifications_footer">Opnar tilkynningar OpenCode í stillingum Android.</string>
     <string name="settings_developer_title">Þróun</string>
     <string name="settings_app_version">Útgáfa %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Útgáfa %1$s (%2$s) · %3$s</string>
@@ -319,4 +343,15 @@
     <string name="settings_pairing_point_camera">Beindu myndavélinni að QR kóðanum</string>
     <string name="settings_pairing_paste_link">Líma pörunartengil</string>
     <string name="settings_pairing_computer_hint">Opnaðu Stillingar → Pörun í OpenCode á tölvunni þinni eða keyrðu %1$s í skel.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Greining tengingar</string>
+    <string name="settings_diagnosis_footer">Athugar netkerfi, DNS og gátt (%1$s) til að finna út hvað hindrar tenginguna.</string>
+    <string name="settings_diagnosis_test_connection">Prófa tengingu</string>
+    <string name="settings_diagnosis_testing">Prófar tengingu…</string>
+    <string name="settings_diagnosis_test_again">Prófa aftur</string>
+    <string name="settings_diagnosis_scan_new_code">Skanna nýjan QR-kóða</string>
+    <string name="settings_diagnosis_retry">Reyna tengingu aftur</string>
+    <string name="settings_diagnosis_check_passed">Tókst</string>
+    <string name="settings_diagnosis_check_warning">Viðvörun</string>
+    <string name="settings_diagnosis_check_failed">Mistókst</string>
 </resources>

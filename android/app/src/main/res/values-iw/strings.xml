@@ -103,4 +103,5 @@
     <string name="app_server_form_hint_new">הדבק את הקישור שהפקודה `opencode pair --remote` מדפיסה כדי לבצע צימוד, או השתמש בכתובת ובסיסמה ששרת OpenCode שלך פועל איתן. שם המשתמש הוא בדרך כלל opencode.</string>
     <string name="app_server_form_hint_edit_paired">השינויים נשמרים ברגע שהשרת הזה מתחבר. השרת הזה צומד, ולכן הסיסמה שלו היא אסימון הפעלה; סרוק קוד צימוד חדש במקום לשנות אותה.</string>
     <string name="app_server_form_hint_edit">השינויים נשמרים ברגע שהשרת הזה מתחבר.</string>
+    <string name="app_error_technical_details">פרטים טכניים</string>
 </resources>

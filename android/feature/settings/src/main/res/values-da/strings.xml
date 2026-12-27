@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Udseende</string>
     <string name="settings_appearance_mode_header">Tilstand</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_widgets_header">Widgets</string>
+    <string name="settings_appearance_widgets_transparent_background">Transparent widgetbaggrund</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temaer</string>
@@ -86,6 +88,10 @@
     <string name="settings_sessions_list_header">Sessionsliste</string>
     <string name="settings_sessions_group_by">Gruppér efter</string>
     <string name="settings_sessions_open_sessions">Åbne sessioner</string>
+    <string name="settings_sessions_open_at_launch">Åbn ved opstart</string>
+    <string name="settings_sessions_open_at_launch_new_session">Ny session</string>
+    <string name="settings_sessions_open_at_launch_last_session">Seneste session</string>
+    <string name="settings_sessions_open_at_launch_footer">Hvad appen viser, når du åbner den eller vender tilbage efter noget tid. Vælg en session med Åbn ved opstart i dens menu.</string>
     <string name="settings_sessions_open_sessions_footer">Åbne sessioner holder de sessioner, du åbner, øverst på listen, indtil du lukker dem.</string>
     <string name="settings_sessions_servers_header">Vis sessioner fra</string>
     <string name="settings_sessions_servers_footer">Sessionslisten viser også sessioner fra dine andre servere. Når du åbner en, skifter du til dens server.</string>
@@ -238,6 +244,8 @@
     <string name="settings_voice_call_voice">Stemme</string>
     <string name="settings_voice_raise_to_talk">Løft for at tale</string>
     <string name="settings_voice_call_sounds">Opkaldslyde</string>
+    <string name="settings_voice_reply_language">Svarsprog</string>
+    <string name="settings_voice_reply_language_automatic">Automatisk</string>
     <string name="settings_voice_call_history">Opkaldshistorik</string>
     <string name="settings_voice_edit_key_label">Rediger din API-nøgle til %1$s</string>
     <string name="settings_voice_key_verified">Bekræftet</string>
@@ -256,6 +264,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Nyheder</string>
+    <string name="settings_controls_title">Betjening og genveje</string>
+    <string name="settings_controls_add">Tilføj</string>
+    <string name="settings_controls_quick_settings_header">Kvikindstillinger</string>
+    <string name="settings_controls_quick_settings_footer">Tryk på et felt for at føje det til Kvikindstillinger.</string>
+    <string name="settings_controls_new_session_summary">Starter en ny session.</string>
+    <string name="settings_controls_open_session_summary">Åbner den session, du sidst så.</string>
+    <string name="settings_controls_start_call_summary">Starter et opkald i den session, du sidst så.</string>
+    <string name="settings_controls_widgets_header">Widgets</string>
+    <string name="settings_controls_widgets_footer">Tryk på en widget for at føje den til din startskærm.</string>
+    <string name="settings_controls_shortcuts_header">Genveje</string>
+    <string name="settings_controls_app_shortcuts_title">Appgenveje</string>
+    <string name="settings_controls_app_shortcuts_summary">Tryk og hold på OpenCode-ikonet for Ny session og seneste sessioner.</string>
+    <string name="settings_controls_share_title">Del</string>
+    <string name="settings_controls_share_summary">Del fra Fotos, Chrome eller Filer, og vælg derefter OpenCode for at sende det til en session.</string>
+    <string name="settings_controls_notification_settings">Meddelelsesindstillinger</string>
+    <string name="settings_controls_notifications_footer">Åbner OpenCodes meddelelser i Android-indstillinger.</string>
     <string name="settings_developer_title">Udvikler</string>
     <string name="settings_app_version">Version %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Version %1$s (%2$s) · %3$s</string>
@@ -319,4 +343,15 @@
     <string name="settings_pairing_point_camera">Ret kameraet mod QR-koden</string>
     <string name="settings_pairing_paste_link">Indsæt parringslink</string>
     <string name="settings_pairing_computer_hint">Åbn Indstillinger → Parring i OpenCode på din computer, eller kør %1$s i en terminal.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Forbindelsesdiagnostik</string>
+    <string name="settings_diagnosis_footer">Tjekker netværk, DNS og port på denne %1$s for at finde ud af, hvad der blokerer forbindelsen.</string>
+    <string name="settings_diagnosis_test_connection">Test forbindelse</string>
+    <string name="settings_diagnosis_testing">Tester forbindelse…</string>
+    <string name="settings_diagnosis_test_again">Kør test igen</string>
+    <string name="settings_diagnosis_scan_new_code">Scan en ny QR-kode</string>
+    <string name="settings_diagnosis_retry">Prøv at forbinde igen</string>
+    <string name="settings_diagnosis_check_passed">Bestået</string>
+    <string name="settings_diagnosis_check_warning">Advarsel</string>
+    <string name="settings_diagnosis_check_failed">Mislykkedes</string>
 </resources>

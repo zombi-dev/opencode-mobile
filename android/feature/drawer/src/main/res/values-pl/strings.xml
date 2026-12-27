@@ -23,6 +23,7 @@
     <string name="drawer_delete_session_message">Sesja zostanie usunięta z serwera dla wszystkich klientów.</string>
     <string name="drawer_new_session">Nowa sesja</string>
     <string name="drawer_start_voice_call_description">Rozpocznij rozmowę głosową</string>
+    <string name="drawer_show_call_description">Pokaż rozmowę</string>
 
     <!-- Keyboard shortcuts -->
     <string name="drawer_shortcuts_title">Sesje</string>
@@ -157,6 +158,7 @@
         <item quantity="many">Nie udało się usunąć %1$d sesji</item>
         <item quantity="other">Nie udało się usunąć %1$d sesji</item>
     </plurals>
+    <string name="drawer_rename_session_error">Nie udało się zmienić nazwy „%1$s”</string>
     <string name="drawer_archive_error">Nie udało się zarchiwizować „%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Nie udało się zarchiwizować %1$d sesji</item>

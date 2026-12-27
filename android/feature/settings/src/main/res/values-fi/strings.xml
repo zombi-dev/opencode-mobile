@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Ulkonäkö</string>
     <string name="settings_appearance_mode_header">Tila</string>
     <string name="settings_appearance_theme">Teema</string>
+    <string name="settings_appearance_widgets_header">Widgetit</string>
+    <string name="settings_appearance_widgets_transparent_background">Läpinäkyvä widget-tausta</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teemat</string>
@@ -86,6 +88,10 @@
     <string name="settings_sessions_list_header">Istuntoluettelo</string>
     <string name="settings_sessions_group_by">Ryhmittele</string>
     <string name="settings_sessions_open_sessions">Avoimet istunnot</string>
+    <string name="settings_sessions_open_at_launch">Avaa käynnistettäessä</string>
+    <string name="settings_sessions_open_at_launch_new_session">Uusi istunto</string>
+    <string name="settings_sessions_open_at_launch_last_session">Viimeisin istunto</string>
+    <string name="settings_sessions_open_at_launch_footer">Mitä sovellus näyttää, kun avaat sen tai palaat tauon jälkeen. Valitse istunto sen valikosta kohdasta Avaa käynnistettäessä.</string>
     <string name="settings_sessions_open_sessions_footer">Avoimet istunnot -asetus pitää avaamasi istunnot luettelon yläosassa, kunnes suljet ne.</string>
     <string name="settings_sessions_servers_header">Näytä istunnot palvelimilta</string>
     <string name="settings_sessions_servers_footer">Istuntoluettelossa näkyvät myös muiden palvelintesi istunnot. Istunnon avaaminen vaihtaa sen palvelimelle.</string>
@@ -238,6 +244,8 @@
     <string name="settings_voice_call_voice">Ääni</string>
     <string name="settings_voice_raise_to_talk">Nosta ja puhu</string>
     <string name="settings_voice_call_sounds">Puheluäänet</string>
+    <string name="settings_voice_reply_language">Vastauksen kieli</string>
+    <string name="settings_voice_reply_language_automatic">Automaattinen</string>
     <string name="settings_voice_call_history">Puheluhistoria</string>
     <string name="settings_voice_edit_key_label">Muokkaa %1$s-API-avaintasi</string>
     <string name="settings_voice_key_verified">Vahvistettu</string>
@@ -256,6 +264,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Uutta</string>
+    <string name="settings_controls_title">Säätimet ja pikakuvakkeet</string>
+    <string name="settings_controls_add">Lisää</string>
+    <string name="settings_controls_quick_settings_header">Pika-asetukset</string>
+    <string name="settings_controls_quick_settings_footer">Lisää ruutu pika-asetuksiin napauttamalla sitä.</string>
+    <string name="settings_controls_new_session_summary">Aloittaa uuden istunnon.</string>
+    <string name="settings_controls_open_session_summary">Avaa viimeksi katsomasi istunnon.</string>
+    <string name="settings_controls_start_call_summary">Aloittaa puhelun viimeksi katsomassasi istunnossa.</string>
+    <string name="settings_controls_widgets_header">Widgetit</string>
+    <string name="settings_controls_widgets_footer">Lisää widget aloitusnäytölle napauttamalla sitä.</string>
+    <string name="settings_controls_shortcuts_header">Pikakuvakkeet</string>
+    <string name="settings_controls_app_shortcuts_title">Sovelluksen pikakuvakkeet</string>
+    <string name="settings_controls_app_shortcuts_summary">Avaa uusi istunto tai viimeaikaisia istuntoja koskettamalla OpenCode-kuvaketta pitkään.</string>
+    <string name="settings_controls_share_title">Jaa</string>
+    <string name="settings_controls_share_summary">Jaa Valokuvista, Chromesta tai Tiedostoista ja lähetä sisältö istuntoon valitsemalla OpenCode.</string>
+    <string name="settings_controls_notification_settings">Ilmoitusasetukset</string>
+    <string name="settings_controls_notifications_footer">Avaa OpenCoden ilmoitukset Androidin asetuksissa.</string>
     <string name="settings_developer_title">Kehittäjä</string>
     <string name="settings_app_version">Versio %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versio %1$s (%2$s) · %3$s</string>
@@ -319,4 +343,15 @@
     <string name="settings_pairing_point_camera">Suuntaa kamera QR-koodiin</string>
     <string name="settings_pairing_paste_link">Liitä pariliitoslinkki</string>
     <string name="settings_pairing_computer_hint">Avaa tietokoneella OpenCode ja valitse Asetukset → Laiteparin muodostus tai suorita %1$s terminaalissa.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Yhteyden vianmääritys</string>
+    <string name="settings_diagnosis_footer">Tarkistaa verkon, DNS:n ja portin selvittääkseen, miksi tämä %1$s ei saa yhteyttä.</string>
+    <string name="settings_diagnosis_test_connection">Testaa yhteys</string>
+    <string name="settings_diagnosis_testing">Testataan yhteyttä…</string>
+    <string name="settings_diagnosis_test_again">Testaa uudelleen</string>
+    <string name="settings_diagnosis_scan_new_code">Skannaa uusi QR-koodi</string>
+    <string name="settings_diagnosis_retry">Yritä yhdistää uudelleen</string>
+    <string name="settings_diagnosis_check_passed">Onnistui</string>
+    <string name="settings_diagnosis_check_warning">Varoitus</string>
+    <string name="settings_diagnosis_check_failed">Epäonnistui</string>
 </resources>

@@ -204,4 +204,6 @@
     <string name="media_mcp_app_title">%1$s އެޕް</string>
     <string name="media_mcp_app_loading">އެޕް ލޯޑްކުރަމުން</string>
     <string name="media_mcp_app_failed">%1$s އެޕް ނުދެއްކުނު</string>
+    <string name="media_inline_audio_error">އަޑު ނުކުޅުނު</string>
+    <string name="media_inline_audio_format">އޯޑިއޯ</string>
 </resources>

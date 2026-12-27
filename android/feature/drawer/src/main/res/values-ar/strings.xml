@@ -225,4 +225,6 @@
     <string name="drawer_appearance_preview_change_scroll">الحفاظ على موضع التمرير أثناء وصول النص.</string>
     <string name="drawer_appearance_preview_change_tools">جعل **تقدّم الأدوات** سهل التصفح.</string>
     <string name="drawer_notifications_change_error">تعذّر تغيير الإشعارات. حاول مرة أخرى.</string>
+    <string name="drawer_show_call_description">إظهار المكالمة</string>
+    <string name="drawer_rename_session_error">تعذّرت إعادة تسمية «%1$s»</string>
 </resources>

@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">ຮູບລັກສະນະ</string>
     <string name="settings_appearance_mode_header">ໂໝດ</string>
     <string name="settings_appearance_theme">ຫົວຂໍ້</string>
+    <string name="settings_appearance_widgets_header">ວິດເຈັດ</string>
+    <string name="settings_appearance_widgets_transparent_background">ພື້ນຫລັງວິດເຈັດໃສ່ຜ່ານ</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">ຫົວຂໍ້</string>
@@ -85,6 +87,10 @@
     <string name="settings_sessions_list_header">ລາຍການເຊດຊັນ</string>
     <string name="settings_sessions_group_by">ຈັດກຸ່ມຕາມ</string>
     <string name="settings_sessions_open_sessions">ເຊດຊັນທີ່ເປີດຢູ່</string>
+    <string name="settings_sessions_open_at_launch">ເປີດຕອນເປີດແອັບ</string>
+    <string name="settings_sessions_open_at_launch_new_session">ເຊດຊັນໃໝ່</string>
+    <string name="settings_sessions_open_at_launch_last_session">ເຊດຊັນຫຼ້າສຸດ</string>
+    <string name="settings_sessions_open_at_launch_footer">ສິ່ງທີ່ແອັບສະແດງຕອນເຈົ້າເປີດແອັບ ຫຼືກັບມາຫຼັງຈາກອອກໄປໄລຍະໜຶ່ງ. ເລືອກເຊດຊັນໄດ້ດ້ວຍ “ເປີດຕອນເປີດແອັບ” ໃນເມນູຂອງເຊດຊັນນັ້ນ.</string>
     <string name="settings_sessions_open_sessions_footer">ເຊດຊັນທີ່ເປີດຢູ່ ຈະເກັບເຊດຊັນທີ່ເຈົ້າເປີດໄວ້ຢູ່ເທິງສຸດຂອງລາຍການ ຈົນກວ່າເຈົ້າຈະປິດມັນ.</string>
     <string name="settings_sessions_servers_header">ສະແດງເຊດຊັນຈາກ</string>
     <string name="settings_sessions_servers_footer">ລາຍການເຊດຊັນຍັງສະແດງເຊດຊັນຈາກເຊີບເວີອື່ນໆຂອງເຈົ້າ. ການເປີດເຊດຊັນໃດໜຶ່ງຈະສະຫຼັບໄປທີ່ເຊີບເວີຂອງມັນ.</string>
@@ -234,6 +240,8 @@
     <string name="settings_voice_call_voice">ສຽງ</string>
     <string name="settings_voice_raise_to_talk">ຍົກຂຶ້ນເພື່ອເວົ້າ</string>
     <string name="settings_voice_call_sounds">ສຽງການໂທ</string>
+    <string name="settings_voice_reply_language">ພາສາຄຳຕອບ</string>
+    <string name="settings_voice_reply_language_automatic">ອັດຕະໂນມັດ</string>
     <string name="settings_voice_call_history">ປະຫວັດການໂທ</string>
     <string name="settings_voice_edit_key_label">ແກ້ໄຂລະຫັດ API ຂອງ %1$s</string>
     <string name="settings_voice_key_verified">ກວດສອບແລ້ວ</string>
@@ -252,6 +260,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">ມີຫຍັງໃໝ່</string>
+    <string name="settings_controls_title">ການຄວບຄຸມ ແລະ ທາງລັດ</string>
+    <string name="settings_controls_add">ເພີ່ມ</string>
+    <string name="settings_controls_quick_settings_header">ການຕັ້ງຄ່າດ່ວນ</string>
+    <string name="settings_controls_quick_settings_footer">ແຕະປຸ່ມລັດເພື່ອເພີ່ມໃສ່ການຕັ້ງຄ່າດ່ວນ</string>
+    <string name="settings_controls_new_session_summary">ເລີ່ມເຊດຊັນໃໝ່</string>
+    <string name="settings_controls_open_session_summary">ເປີດເຊດຊັນທີ່ເຈົ້າເບິ່ງຫຼ້າສຸດ</string>
+    <string name="settings_controls_start_call_summary">ເລີ່ມການໂທໃນເຊດຊັນທີ່ເຈົ້າເບິ່ງຫຼ້າສຸດ</string>
+    <string name="settings_controls_widgets_header">ວິດເຈັດ</string>
+    <string name="settings_controls_widgets_footer">ແຕະວິດເຈັດເພື່ອເພີ່ມໃສ່ໜ້າຈໍຫຼັກຂອງເຈົ້າ</string>
+    <string name="settings_controls_shortcuts_header">ທາງລັດ</string>
+    <string name="settings_controls_app_shortcuts_title">ທາງລັດແອັບ</string>
+    <string name="settings_controls_app_shortcuts_summary">ແຕະໄອຄອນ OpenCode ຄ້າງໄວ້ສຳລັບເຊດຊັນໃໝ່ ແລະ ເຊດຊັນຫຼ້າສຸດ</string>
+    <string name="settings_controls_share_title">ແບ່ງປັນ</string>
+    <string name="settings_controls_share_summary">ແບ່ງປັນຈາກຮູບຖ່າຍ, Chrome ຫຼື ໄຟລ໌ ແລ້ວເລືອກ OpenCode ເພື່ອສົ່ງໄປຍັງເຊດຊັນ</string>
+    <string name="settings_controls_notification_settings">ການຕັ້ງຄ່າການແຈ້ງເຕືອນ</string>
+    <string name="settings_controls_notifications_footer">ເປີດການແຈ້ງເຕືອນຂອງ OpenCode ໃນການຕັ້ງຄ່າ Android</string>
     <string name="settings_developer_title">ນັກພັດທະນາ</string>
     <string name="settings_app_version">ເວີຊັນ %1$s (%2$s)</string>
     <string name="settings_app_version_commit">ເວີຊັນ %1$s (%2$s) · %3$s</string>
@@ -314,4 +338,15 @@
     <string name="settings_pairing_point_camera">ເລັງກ້ອງໄປທີ່ QR code</string>
     <string name="settings_pairing_paste_link">ວາງລິ້ງຈັບຄູ່</string>
     <string name="settings_pairing_computer_hint">ໃນຄອມພິວເຕີ ເປີດການຕັ້ງຄ່າຂອງ OpenCode → ການຈັບຄູ່ ຫຼື ແລ່ນ %1$s ໃນສະຖານີ.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">ການວິນິດໄສການເຊື່ອມຕໍ່</string>
+    <string name="settings_diagnosis_footer">ກວດສອບເຄືອຂ່າຍ, DNS ແລະພອດຂອງ%1$sນີ້ ເພື່ອຊອກຫາສິ່ງທີ່ຂັດຂວາງການເຊື່ອມຕໍ່.</string>
+    <string name="settings_diagnosis_test_connection">ທົດສອບການເຊື່ອມຕໍ່</string>
+    <string name="settings_diagnosis_testing">ກຳລັງທົດສອບການເຊື່ອມຕໍ່…</string>
+    <string name="settings_diagnosis_test_again">ທົດສອບອີກຄັ້ງ</string>
+    <string name="settings_diagnosis_scan_new_code">ສະແກນລະຫັດ QR ໃໝ່</string>
+    <string name="settings_diagnosis_retry">ລອງເຊື່ອມຕໍ່ໃໝ່</string>
+    <string name="settings_diagnosis_check_passed">ຜ່ານ</string>
+    <string name="settings_diagnosis_check_warning">ຄຳເຕືອນ</string>
+    <string name="settings_diagnosis_check_failed">ລົ້ມເຫລວ</string>
 </resources>

@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">المظهر</string>
     <string name="settings_appearance_mode_header">الوضع</string>
     <string name="settings_appearance_theme">السمة</string>
+    <string name="settings_appearance_widgets_header">الودجات</string>
+    <string name="settings_appearance_widgets_transparent_background">خلفية الودجات الشفافة</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">السمات</string>
@@ -254,6 +256,8 @@
     <string name="settings_voice_call_voice">الصوت</string>
     <string name="settings_voice_raise_to_talk">الرفع للتحدث</string>
     <string name="settings_voice_call_sounds">أصوات المكالمات</string>
+    <string name="settings_voice_reply_language">لغة الرد</string>
+    <string name="settings_voice_reply_language_automatic">تلقائي</string>
     <string name="settings_voice_call_history">سجل المكالمات</string>
     <string name="settings_voice_edit_key_label">تعديل مفتاح API الخاص بك لـ %1$s</string>
     <string name="settings_voice_key_verified">تم التحقق</string>
@@ -339,4 +343,34 @@
     <string name="settings_pairing_point_camera">وجّه الكاميرا نحو رمز QR</string>
     <string name="settings_pairing_paste_link">لصق رابط الإقران</string>
     <string name="settings_pairing_computer_hint">على جهاز الكمبيوتر، افتح الإعدادات ← الإقران في OpenCode، أو شغّل %1$s في محطة طرفية.</string>
+    <string name="settings_sessions_open_at_launch">الفتح عند التشغيل</string>
+    <string name="settings_sessions_open_at_launch_new_session">جلسة جديدة</string>
+    <string name="settings_sessions_open_at_launch_last_session">آخر جلسة</string>
+    <string name="settings_sessions_open_at_launch_footer">ما يظهر عند فتح التطبيق أو العودة إليه بعد فترة. لاختيار جلسة، حدّد «الفتح عند التشغيل» من قائمتها.</string>
+    <string name="settings_controls_title">عناصر التحكم والاختصارات</string>
+    <string name="settings_controls_add">إضافة</string>
+    <string name="settings_controls_quick_settings_header">الإعدادات السريعة</string>
+    <string name="settings_controls_quick_settings_footer">انقر على مربّع لإضافته إلى الإعدادات السريعة.</string>
+    <string name="settings_controls_new_session_summary">يبدأ جلسة جديدة.</string>
+    <string name="settings_controls_open_session_summary">يفتح آخر جلسة عرضتها.</string>
+    <string name="settings_controls_start_call_summary">يبدأ مكالمة في آخر جلسة عرضتها.</string>
+    <string name="settings_controls_widgets_header">الودجات</string>
+    <string name="settings_controls_widgets_footer">انقر على أداة لإضافتها إلى الشاشة الرئيسية.</string>
+    <string name="settings_controls_shortcuts_header">الاختصارات</string>
+    <string name="settings_controls_app_shortcuts_title">اختصارات التطبيق</string>
+    <string name="settings_controls_app_shortcuts_summary">اضغط مطولًا على أيقونة OpenCode لبدء جلسة أو عرض الجلسات الأخيرة.</string>
+    <string name="settings_controls_share_title">مشاركة</string>
+    <string name="settings_controls_share_summary">شارك من الصور أو Chrome أو الملفات، ثم اختر OpenCode للإرسال إلى جلسة.</string>
+    <string name="settings_controls_notification_settings">إعدادات الإشعارات</string>
+    <string name="settings_controls_notifications_footer">يفتح إشعارات OpenCode في إعدادات Android.</string>
+    <string name="settings_diagnosis_header">تشخيص الاتصال</string>
+    <string name="settings_diagnosis_footer">يفحص الشبكة وDNS والمنفذ على هذا الجهاز (%1$s) لتحديد سبب تعذّر الاتصال.</string>
+    <string name="settings_diagnosis_test_connection">اختبار الاتصال</string>
+    <string name="settings_diagnosis_testing">جارٍ اختبار الاتصال…</string>
+    <string name="settings_diagnosis_test_again">إعادة الاختبار</string>
+    <string name="settings_diagnosis_scan_new_code">مسح رمز QR جديد</string>
+    <string name="settings_diagnosis_retry">إعادة محاولة الاتصال</string>
+    <string name="settings_diagnosis_check_passed">نجح</string>
+    <string name="settings_diagnosis_check_warning">تحذير</string>
+    <string name="settings_diagnosis_check_failed">فشل</string>
 </resources>

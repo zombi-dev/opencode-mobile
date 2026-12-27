@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">OpenCode</string>
+    <string name="app_name" translatable="false">OpenCode Custom</string>
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Couldn’t Add Shared Items</string>
@@ -28,6 +28,7 @@
     <string name="app_error_phase">Phase: %1$s</string>
     <string name="app_error_server">Server: %1$s</string>
     <string name="app_error_attempt">Attempt: %1$d</string>
+    <string name="app_error_technical_details">Technical Details</string>
     <string name="app_error_copy_report">Copy Error Report</string>
 
     <!-- New Server / Edit Server sheet -->

@@ -21,6 +21,7 @@
     <string name="drawer_delete_session_message">Bu sessiyani barcha mijozlar uchun serverdan o‘chiradi.</string>
     <string name="drawer_new_session">Yangi sessiya</string>
     <string name="drawer_start_voice_call_description">Ovozli qo‘ng‘iroqni boshlash</string>
+    <string name="drawer_show_call_description">Qo‘ng‘iroqni ko‘rsatish</string>
 
     <!-- Keyboard shortcuts -->
     <string name="drawer_shortcuts_title">Sessiyalar</string>
@@ -147,6 +148,7 @@
         <item quantity="one">%1$d ta sessiyani o‘chirib bo‘lmadi</item>
         <item quantity="other">%1$d ta sessiyani o‘chirib bo‘lmadi</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s” nomini o‘zgartirib bo‘lmadi</string>
     <string name="drawer_archive_error">“%1$s”ni arxivlab bo‘lmadi</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d ta sessiyani arxivlab bo‘lmadi</item>

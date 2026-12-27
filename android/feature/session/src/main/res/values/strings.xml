@@ -78,6 +78,7 @@
     <string name="session_unread">Unread</string>
     <string name="session_mute">Mute</string>
     <string name="session_muted">Muted</string>
+    <string name="session_open_at_launch">Open at Launch</string>
     <string name="session_compact">Compact</string>
     <string name="session_fork">Fork</string>
     <string name="session_toggle_on_description">On</string>
@@ -92,6 +93,7 @@
     <string name="session_sheet_cost">Cost</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Files and Links</string>
+    <string name="session_archive">Archive</string>
     <string name="session_delete_session">Delete Session</string>
     <string name="session_rename_placeholder">Title</string>
     <string name="session_auto_rename">Auto Rename</string>
@@ -241,6 +243,7 @@
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">Reconnecting to %1$s…</string>
+    <string name="session_call_reconnecting">Reconnecting…</string>
     <string name="session_server_connect_failed">Couldn’t connect to %1$s</string>
     <string name="session_server_sign_in_failed">Couldn’t sign in to %1$s</string>
     <string name="session_server_pair_again">Pair Again</string>
@@ -270,6 +273,7 @@
     <string name="session_undo_message_failed">Couldn’t undo the message: %1$s</string>
     <string name="session_revert_failed">Couldn’t revert</string>
     <string name="session_revert_failed_details">Couldn’t revert: %1$s</string>
+    <string name="session_request_reply_refused">The server refused this reply</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Couldn’t Rename Session</string>
@@ -339,4 +343,28 @@
     <string name="session_media_loading_earlier">Loading…</string>
     <string name="session_media_earlier_failed">Couldn’t load earlier messages. Check your connection and try again.</string>
     <string name="session_media_earlier_nothing_new">Nothing new here in the messages just loaded. Earlier ones may have more.</string>
+    <!-- Session terminal -->
+    <string name="session_terminal_list">Terminals</string>
+    <string name="session_terminal_new">New terminal</string>
+    <string name="session_terminal_end">End terminal</string>
+    <string name="session_terminal_confirm">End %1$s?</string>
+    <string name="session_terminal_warning">This stops the shell and any running commands.</string>
+    <string name="session_terminal_keyboard">Show keyboard</string>
+    <string name="session_terminal_hide_keyboard">Hide keyboard</string>
+    <string name="session_terminal_left">Left arrow</string>
+    <string name="session_terminal_right">Right arrow</string>
+    <string name="session_terminal_up">Up arrow</string>
+    <string name="session_terminal_down">Down arrow</string>
+    <string name="session_terminal_esc" translatable="false">Esc</string>
+    <string name="session_terminal_ctrl" translatable="false">Ctrl</string>
+    <string name="session_terminal_tab" translatable="false">Tab</string>
+    <string name="session_terminal_expand">Expand terminal</string>
+    <string name="session_terminal_hide">Hide terminal</string>
+    <string name="session_terminal_lost">Connection lost</string>
+    <string name="session_terminal_connecting">Connecting…</string>
+    <string name="session_terminal_unsupported">This server doesn’t support terminals.</string>
+    <string name="session_terminal_empty">No terminals in this session</string>
+    <string name="session_terminal_failed">Couldn’t load terminals</string>
+    <string name="session_terminal_end_failed">Couldn’t end terminal</string>
+    <string name="session_terminal_create_failed">Couldn’t start terminal</string>
 </resources>

@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getAllSemanticsNodes
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -141,7 +142,9 @@ class ComposerKeyboardProgressTests {
                 }
             }
         }
-        shadowOf(Looper.getMainLooper()).idle()
+        // ComposerTextInput waits for the next frame before requesting focus.
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(32))
+        assertTrue("The focused field requested the keyboard before IME control arrived", shows > 0)
         val controller = view.windowInsetsController!!
         val listeners = controller.javaClass.getDeclaredField("mControllableInsetsChangedListeners")
         listeners.isAccessible = true
@@ -223,7 +226,7 @@ class ComposerKeyboardProgressTests {
                 ComposerTextInput(text = "", onTextChange = {}, isFocused = true, onFocusedChange = {}, expanded = false, onImagePaste = {})
             }
         }
-        shadowOf(Looper.getMainLooper()).idle()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(32))
         val root = view.getChildAt(0)
         val field = (root as RootForTest).semanticsOwner
             .getAllSemanticsNodes(mergingEnabled = false)

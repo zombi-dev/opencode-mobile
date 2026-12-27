@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Tashqi ko\'rinish</string>
     <string name="settings_appearance_mode_header">Rejim</string>
     <string name="settings_appearance_theme">Mavzu</string>
+    <string name="settings_appearance_widgets_header">Vidjetlar</string>
+    <string name="settings_appearance_widgets_transparent_background">Shaffof vidjet fonu</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Mavzular</string>
@@ -86,6 +88,10 @@
     <string name="settings_sessions_list_header">Sessiyalar ro‘yxati</string>
     <string name="settings_sessions_group_by">Guruhlash</string>
     <string name="settings_sessions_open_sessions">Ochiq sessiyalar</string>
+    <string name="settings_sessions_open_at_launch">Ishga tushganda ochish</string>
+    <string name="settings_sessions_open_at_launch_new_session">Yangi sessiya</string>
+    <string name="settings_sessions_open_at_launch_last_session">Oxirgi sessiya</string>
+    <string name="settings_sessions_open_at_launch_footer">Ilovani ochganingizda yoki bir muddatdan so‘ng qaytganingizda nima ko‘rsatilishi. Sessiyani menyusidagi «Ishga tushganda ochish» orqali tanlang.</string>
     <string name="settings_sessions_open_sessions_footer">“Ochiq sessiyalar” siz ochgan sessiyalarni yopmaguningizcha ro‘yxat yuqorisida saqlab turadi.</string>
     <string name="settings_sessions_servers_header">Sessiyalar ko‘rsatiladigan serverlar</string>
     <string name="settings_sessions_servers_footer">Sessiyalar ro‘yxatida boshqa serverlaringizdagi sessiyalar ham ko‘rsatiladi. Ulardan birini ochsangiz, uning serveriga o‘tiladi.</string>
@@ -238,6 +244,8 @@
     <string name="settings_voice_call_voice">Ovoz</string>
     <string name="settings_voice_raise_to_talk">Quloqqa tutib gaplashish</string>
     <string name="settings_voice_call_sounds">Qo‘ng‘iroq ovozlari</string>
+    <string name="settings_voice_reply_language">Javob tili</string>
+    <string name="settings_voice_reply_language_automatic">Avtomatik</string>
     <string name="settings_voice_call_history">Qo‘ng‘iroqlar tarixi</string>
     <string name="settings_voice_edit_key_label">%1$s API kalitingizni tahrirlash</string>
     <string name="settings_voice_key_verified">Tekshirildi</string>
@@ -256,6 +264,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Nima yangilik?</string>
+    <string name="settings_controls_title">Boshqaruv va yorliqlar</string>
+    <string name="settings_controls_add">Qo\'shish</string>
+    <string name="settings_controls_quick_settings_header">Tezkor sozlamalar</string>
+    <string name="settings_controls_quick_settings_footer">Tezkor sozlamalarga qo‘shish uchun plitkani bosing.</string>
+    <string name="settings_controls_new_session_summary">Yangi sessiya boshlaydi.</string>
+    <string name="settings_controls_open_session_summary">Oxirgi ko‘rgan sessiyangizni ochadi.</string>
+    <string name="settings_controls_start_call_summary">Oxirgi ko‘rgan sessiyangizda qo‘ng‘iroq boshlaydi.</string>
+    <string name="settings_controls_widgets_header">Vidjetlar</string>
+    <string name="settings_controls_widgets_footer">Bosh ekranga qo‘shish uchun vidjetni bosing.</string>
+    <string name="settings_controls_shortcuts_header">Yorliqlar</string>
+    <string name="settings_controls_app_shortcuts_title">Ilova yorliqlari</string>
+    <string name="settings_controls_app_shortcuts_summary">Yangi sessiya va oxirgi sessiyalar uchun OpenCode belgisini bosib turing.</string>
+    <string name="settings_controls_share_title">Ulashish</string>
+    <string name="settings_controls_share_summary">Suratlar, Chrome yoki Fayllardan ulashing, so‘ng sessiyaga yuborish uchun OpenCode’ni tanlang.</string>
+    <string name="settings_controls_notification_settings">Bildirishnoma sozlamalari</string>
+    <string name="settings_controls_notifications_footer">Android sozlamalarida OpenCode bildirishnomalarini ochadi.</string>
     <string name="settings_developer_title">Dasturchi</string>
     <string name="settings_app_version">Versiya %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versiya %1$s (%2$s) · %3$s</string>
@@ -319,4 +343,15 @@
     <string name="settings_pairing_point_camera">Kamerani QR kodiga qarating</string>
     <string name="settings_pairing_paste_link">Juftlash havolasini joylashtirish</string>
     <string name="settings_pairing_computer_hint">Kompyuteringizda OpenCode ichida Sozlamalar → Juftlash bo‘limini oching yoki terminalda %1$s buyrug‘ini bajaring.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Ulanish diagnostikasi</string>
+    <string name="settings_diagnosis_footer">Ulanishga nima to‘sqinlik qilayotganini aniqlash uchun bu %1$sning tarmog‘i, DNS va portini tekshiradi.</string>
+    <string name="settings_diagnosis_test_connection">Ulanishni tekshirish</string>
+    <string name="settings_diagnosis_testing">Ulanish tekshirilmoqda…</string>
+    <string name="settings_diagnosis_test_again">Qayta tekshirish</string>
+    <string name="settings_diagnosis_scan_new_code">Yangi QR kodni skanerlash</string>
+    <string name="settings_diagnosis_retry">Ulanishga qayta urinish</string>
+    <string name="settings_diagnosis_check_passed">Muvaffaqiyatli</string>
+    <string name="settings_diagnosis_check_warning">Ogohlantirish</string>
+    <string name="settings_diagnosis_check_failed">Muvaffaqiyatsiz</string>
 </resources>

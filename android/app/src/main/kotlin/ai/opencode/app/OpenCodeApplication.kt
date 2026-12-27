@@ -5,6 +5,7 @@ import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.haptics.AudioSessionHaptics
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.scene.ActiveScene
+import ai.opencode.core.strings.StringsClient
 import ai.opencode.devtools.DevTools
 import ai.opencode.feature.media.AgentImageSizeCache
 import ai.opencode.feature.media.MediaReferenceClient
@@ -19,6 +20,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.res.Resources
+import android.os.Build
 import android.os.Bundle
 import android.os.Process
 import androidx.core.content.ContextCompat
@@ -45,6 +48,9 @@ import android.util.Log
  */
 class OpenCodeApplication : Application(), Configuration.Provider {
     private val launchScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
+    // Before API 33, AppCompat applies per-app locales to the activity only.
+    @Volatile internal var languageResources: Resources? = null
 
     // Some devices report a locked user while storage is readable (issuetracker.google.com/578572401).
     override val workManagerConfiguration: Configuration
@@ -98,7 +104,13 @@ class OpenCodeApplication : Application(), Configuration.Provider {
         started = true
         // Compose Foundation 1.12.1 crashes on mouse presses after the last of multiple selectable texts.
         ComposeFoundationFlags.isMouseSelectionBetweenTextEnabled = false
-        DependencyValues.installRoot { this[AppContext] = applicationContext }
+        DependencyValues.installRoot {
+            this[AppContext] = applicationContext
+            if (Build.VERSION.SDK_INT < 33) {
+                val background by lazy { ContextCompat.getContextForLanguage(applicationContext).resources }
+                this[StringsClient] = StringsClient.fromResources { languageResources ?: background }
+            }
+        }
         // The batcher prepares streaming Markdown and records every event into the agent activity
         // ledger.
         DependencyValues.installRoot {

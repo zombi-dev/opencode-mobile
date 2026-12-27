@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Megjelenés</string>
     <string name="settings_appearance_mode_header">Mód</string>
     <string name="settings_appearance_theme">Téma</string>
+    <string name="settings_appearance_widgets_header">Widgetek</string>
+    <string name="settings_appearance_widgets_transparent_background">Átlátszó widget háttér</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Témák</string>
@@ -86,6 +88,10 @@
     <string name="settings_sessions_list_header">Munkamenetlista</string>
     <string name="settings_sessions_group_by">Csoportosítás</string>
     <string name="settings_sessions_open_sessions">Nyitott munkamenetek</string>
+    <string name="settings_sessions_open_at_launch">Megnyitás indításkor</string>
+    <string name="settings_sessions_open_at_launch_new_session">Új munkamenet</string>
+    <string name="settings_sessions_open_at_launch_last_session">Legutóbbi munkamenet</string>
+    <string name="settings_sessions_open_at_launch_footer">Ezt mutatja az alkalmazás megnyitáskor, vagy ha egy idő után visszatér. Egy adott munkamenetet a menüjében a Megnyitás indításkor lehetőséggel választhat ki.</string>
     <string name="settings_sessions_open_sessions_footer">A Nyitott munkamenetek a lista tetején tartja a megnyitott munkameneteket, amíg be nem zárja őket.</string>
     <string name="settings_sessions_servers_header">Munkamenetek megjelenítése innen</string>
     <string name="settings_sessions_servers_footer">A munkamenetlista a többi szerver munkameneteit is megjeleníti. Ha megnyit egyet, átvált a hozzá tartozó szerverre.</string>
@@ -238,6 +244,8 @@
     <string name="settings_voice_call_voice">Hang</string>
     <string name="settings_voice_raise_to_talk">Beszéd felemeléskor</string>
     <string name="settings_voice_call_sounds">Híváshangok</string>
+    <string name="settings_voice_reply_language">Válasz nyelve</string>
+    <string name="settings_voice_reply_language_automatic">Automatikus</string>
     <string name="settings_voice_call_history">Híváselőzmények</string>
     <string name="settings_voice_edit_key_label">%1$s API kulcs szerkesztése</string>
     <string name="settings_voice_key_verified">Ellenőrizve</string>
@@ -256,6 +264,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Újdonságok</string>
+    <string name="settings_controls_title">Vezérlők és parancsikonok</string>
+    <string name="settings_controls_add">Hozzáadás</string>
+    <string name="settings_controls_quick_settings_header">Gyorsbeállítások</string>
+    <string name="settings_controls_quick_settings_footer">Koppintson egy csempére, hogy hozzáadja a Gyorsbeállításokhoz.</string>
+    <string name="settings_controls_new_session_summary">Új munkamenetet indít.</string>
+    <string name="settings_controls_open_session_summary">Megnyitja a legutóbb megtekintett munkamenetet.</string>
+    <string name="settings_controls_start_call_summary">Hívást indít a legutóbb megtekintett munkamenetben.</string>
+    <string name="settings_controls_widgets_header">Widgetek</string>
+    <string name="settings_controls_widgets_footer">Koppintson egy widgetre, hogy hozzáadja a kezdőképernyőhöz.</string>
+    <string name="settings_controls_shortcuts_header">Parancsikonok</string>
+    <string name="settings_controls_app_shortcuts_title">Alkalmazás-parancsikonok</string>
+    <string name="settings_controls_app_shortcuts_summary">Tartsa lenyomva az OpenCode ikont az Új munkamenet és a legutóbbi munkamenetek eléréséhez.</string>
+    <string name="settings_controls_share_title">Megosztás</string>
+    <string name="settings_controls_share_summary">Osszon meg tartalmat a Fotók, a Chrome vagy a Fájlok alkalmazásból, majd válassza az OpenCode-ot, hogy elküldje egy munkamenetbe.</string>
+    <string name="settings_controls_notification_settings">Értesítési beállítások</string>
+    <string name="settings_controls_notifications_footer">Megnyitja az OpenCode értesítéseit az Android-beállításokban.</string>
     <string name="settings_developer_title">Fejlesztő</string>
     <string name="settings_app_version">%1$s verzió (%2$s)</string>
     <string name="settings_app_version_commit">%1$s verzió (%2$s) · %3$s</string>
@@ -319,4 +343,15 @@
     <string name="settings_pairing_point_camera">Irányítsa a kamerát a QR-kódra</string>
     <string name="settings_pairing_paste_link">Párosítási link beillesztése</string>
     <string name="settings_pairing_computer_hint">A számítógépen nyissa meg az OpenCode Beállítások → Párosítás menüjét, vagy futtassa a terminálban: %1$s.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Kapcsolatdiagnosztika</string>
+    <string name="settings_diagnosis_footer">Ellenőrzi ezen %1$s hálózatát, DNS-ét és portját, hogy kiderüljön, mi akadályozza a csatlakozást.</string>
+    <string name="settings_diagnosis_test_connection">Kapcsolat tesztelése</string>
+    <string name="settings_diagnosis_testing">Kapcsolat tesztelése…</string>
+    <string name="settings_diagnosis_test_again">Teszt újrafuttatása</string>
+    <string name="settings_diagnosis_scan_new_code">Új QR-kód beolvasása</string>
+    <string name="settings_diagnosis_retry">Csatlakozás újrapróbálása</string>
+    <string name="settings_diagnosis_check_passed">Sikeres</string>
+    <string name="settings_diagnosis_check_warning">Figyelmeztetés</string>
+    <string name="settings_diagnosis_check_failed">Sikertelen</string>
 </resources>

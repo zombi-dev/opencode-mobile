@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Giao diện</string>
     <string name="settings_appearance_mode_header">Chế độ</string>
     <string name="settings_appearance_theme">Chủ đề</string>
+    <string name="settings_appearance_widgets_header">Widget</string>
+    <string name="settings_appearance_widgets_transparent_background">Nền widget trong suốt</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Chủ đề</string>
@@ -85,6 +87,10 @@
     <string name="settings_sessions_list_header">Danh sách phiên</string>
     <string name="settings_sessions_group_by">Nhóm theo</string>
     <string name="settings_sessions_open_sessions">Phiên đang mở</string>
+    <string name="settings_sessions_open_at_launch">Mở khi khởi động</string>
+    <string name="settings_sessions_open_at_launch_new_session">Phiên mới</string>
+    <string name="settings_sessions_open_at_launch_last_session">Phiên gần nhất</string>
+    <string name="settings_sessions_open_at_launch_footer">Nội dung hiển thị khi bạn mở ứng dụng hoặc quay lại sau một lúc. Chọn một phiên bằng mục Mở khi khởi động trong menu của phiên đó.</string>
     <string name="settings_sessions_open_sessions_footer">Phiên đang mở giữ các phiên bạn mở ở đầu danh sách cho đến khi bạn đóng chúng.</string>
     <string name="settings_sessions_servers_header">Hiển thị phiên từ</string>
     <string name="settings_sessions_servers_footer">Danh sách phiên cũng hiển thị phiên từ các máy chủ khác của bạn. Mở một phiên sẽ chuyển sang máy chủ của phiên đó.</string>
@@ -234,6 +240,8 @@
     <string name="settings_voice_call_voice">Giọng nói</string>
     <string name="settings_voice_raise_to_talk">Đưa lên tai để nói</string>
     <string name="settings_voice_call_sounds">Âm thanh cuộc gọi</string>
+    <string name="settings_voice_reply_language">Ngôn ngữ phản hồi</string>
+    <string name="settings_voice_reply_language_automatic">Tự động</string>
     <string name="settings_voice_call_history">Lịch sử cuộc gọi</string>
     <string name="settings_voice_edit_key_label">Chỉnh sửa khóa API %1$s của bạn</string>
     <string name="settings_voice_key_verified">Đã xác minh</string>
@@ -252,6 +260,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Có gì mới</string>
+    <string name="settings_controls_title">Điều khiển &amp; lối tắt</string>
+    <string name="settings_controls_add">Thêm</string>
+    <string name="settings_controls_quick_settings_header">Cài đặt nhanh</string>
+    <string name="settings_controls_quick_settings_footer">Chạm vào một ô để thêm vào Cài đặt nhanh.</string>
+    <string name="settings_controls_new_session_summary">Bắt đầu phiên mới.</string>
+    <string name="settings_controls_open_session_summary">Mở phiên bạn xem gần nhất.</string>
+    <string name="settings_controls_start_call_summary">Bắt đầu cuộc gọi trong phiên bạn xem gần nhất.</string>
+    <string name="settings_controls_widgets_header">Tiện ích</string>
+    <string name="settings_controls_widgets_footer">Chạm vào một tiện ích để thêm vào màn hình chính.</string>
+    <string name="settings_controls_shortcuts_header">Lối tắt</string>
+    <string name="settings_controls_app_shortcuts_title">Lối tắt ứng dụng</string>
+    <string name="settings_controls_app_shortcuts_summary">Chạm và giữ biểu tượng OpenCode để mở Phiên mới và các phiên gần đây.</string>
+    <string name="settings_controls_share_title">Chia sẻ</string>
+    <string name="settings_controls_share_summary">Chia sẻ từ Ảnh, Chrome hoặc Tệp, sau đó chọn OpenCode để gửi vào một phiên.</string>
+    <string name="settings_controls_notification_settings">Cài đặt thông báo</string>
+    <string name="settings_controls_notifications_footer">Mở thông báo của OpenCode trong Cài đặt Android.</string>
     <string name="settings_developer_title">Nhà phát triển</string>
     <string name="settings_app_version">Phiên bản %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Phiên bản %1$s (%2$s) · %3$s</string>
@@ -314,4 +338,15 @@
     <string name="settings_pairing_point_camera">Hướng camera vào mã QR</string>
     <string name="settings_pairing_paste_link">Dán liên kết ghép cặp</string>
     <string name="settings_pairing_computer_hint">Trên máy tính, mở Cài đặt → Ghép cặp trong OpenCode, hoặc chạy %1$s trong terminal.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Chẩn đoán kết nối</string>
+    <string name="settings_diagnosis_footer">Kiểm tra mạng, DNS và cổng của %1$s này để tìm nguyên nhân cản trở kết nối.</string>
+    <string name="settings_diagnosis_test_connection">Kiểm tra kết nối</string>
+    <string name="settings_diagnosis_testing">Đang kiểm tra kết nối…</string>
+    <string name="settings_diagnosis_test_again">Kiểm tra lại</string>
+    <string name="settings_diagnosis_scan_new_code">Quét mã QR mới</string>
+    <string name="settings_diagnosis_retry">Thử kết nối lại</string>
+    <string name="settings_diagnosis_check_passed">Đạt</string>
+    <string name="settings_diagnosis_check_warning">Cảnh báo</string>
+    <string name="settings_diagnosis_check_failed">Thất bại</string>
 </resources>

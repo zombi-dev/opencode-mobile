@@ -74,4 +74,6 @@
     <string name="core_this_device_name_tablet">الجهاز اللوحي</string>
     <string name="core_this_device_casual_name_phone">الهاتف</string>
     <string name="core_this_device_casual_name_tablet">الجهاز اللوحي</string>
+    <string name="core_experiment_terminal_title">الطرفية</string>
+    <string name="core_experiment_media_carousel_title">شريط الوسائط</string>
 </resources>

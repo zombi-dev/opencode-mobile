@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Izgled</string>
     <string name="settings_appearance_mode_header">Način rada</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_widgets_header">Vidžeti</string>
+    <string name="settings_appearance_widgets_transparent_background">Prozirna pozadina vidžeta</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teme</string>
@@ -87,6 +89,10 @@
     <string name="settings_sessions_list_header">Lista sesija</string>
     <string name="settings_sessions_group_by">Grupiši po</string>
     <string name="settings_sessions_open_sessions">Otvorene sesije</string>
+    <string name="settings_sessions_open_at_launch">Otvori pri pokretanju</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nova sesija</string>
+    <string name="settings_sessions_open_at_launch_last_session">Posljednja sesija</string>
+    <string name="settings_sessions_open_at_launch_footer">Šta aplikacija prikazuje kad je otvoriš ili se vratiš nakon nekog vremena. Odaberi sesiju opcijom Otvori pri pokretanju u njenom meniju.</string>
     <string name="settings_sessions_open_sessions_footer">Opcija Otvorene sesije drži sesije koje otvoriš na vrhu liste dok ih ne zatvoriš.</string>
     <string name="settings_sessions_servers_header">Prikaži sesije sa</string>
     <string name="settings_sessions_servers_footer">Lista sesija prikazuje i sesije s tvojih ostalih servera. Otvaranjem neke od njih prebacuješ se na njen server.</string>
@@ -242,6 +248,8 @@
     <string name="settings_voice_call_voice">Glas</string>
     <string name="settings_voice_raise_to_talk">Podigni za razgovor</string>
     <string name="settings_voice_call_sounds">Zvukovi poziva</string>
+    <string name="settings_voice_reply_language">Jezik odgovora</string>
+    <string name="settings_voice_reply_language_automatic">Automatski</string>
     <string name="settings_voice_call_history">Historija poziva</string>
     <string name="settings_voice_edit_key_label">Uredi svoj API ključ za %1$s</string>
     <string name="settings_voice_key_verified">Provjeren</string>
@@ -260,6 +268,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Šta je novo</string>
+    <string name="settings_controls_title">Kontrole i prečice</string>
+    <string name="settings_controls_add">Dodaj</string>
+    <string name="settings_controls_quick_settings_header">Brze postavke</string>
+    <string name="settings_controls_quick_settings_footer">Dodirni pločicu da je dodaš u brze postavke.</string>
+    <string name="settings_controls_new_session_summary">Pokreće novu sesiju.</string>
+    <string name="settings_controls_open_session_summary">Otvara posljednju pregledanu sesiju.</string>
+    <string name="settings_controls_start_call_summary">Pokreće poziv u posljednjoj pregledanoj sesiji.</string>
+    <string name="settings_controls_widgets_header">Vidžeti</string>
+    <string name="settings_controls_widgets_footer">Dodirni vidžet da ga dodaš na početni ekran.</string>
+    <string name="settings_controls_shortcuts_header">Prečice</string>
+    <string name="settings_controls_app_shortcuts_title">Prečice aplikacije</string>
+    <string name="settings_controls_app_shortcuts_summary">Dodirni i zadrži ikonu OpenCode za novu sesiju i nedavne sesije.</string>
+    <string name="settings_controls_share_title">Podijeli</string>
+    <string name="settings_controls_share_summary">Podijeli iz aplikacija Fotografije, Chrome ili Datoteke, pa odaberi OpenCode za slanje u sesiju.</string>
+    <string name="settings_controls_notification_settings">Postavke obavještenja</string>
+    <string name="settings_controls_notifications_footer">Otvara obavještenja za OpenCode u postavkama Androida.</string>
     <string name="settings_developer_title">Za programere</string>
     <string name="settings_app_version">Verzija %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Verzija %1$s (%2$s) · %3$s</string>
@@ -324,4 +348,15 @@
     <string name="settings_pairing_point_camera">Usmjeri kameru prema QR kodu</string>
     <string name="settings_pairing_paste_link">Zalijepi link za uparivanje</string>
     <string name="settings_pairing_computer_hint">Na računaru otvori Postavke → Uparivanje u aplikaciji OpenCode ili pokreni %1$s u terminalu.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Dijagnostika veze</string>
+    <string name="settings_diagnosis_footer">Provjerava mrežu, DNS i port za ovaj %1$s da otkrije šta blokira vezu.</string>
+    <string name="settings_diagnosis_test_connection">Testiraj vezu</string>
+    <string name="settings_diagnosis_testing">Testiranje veze…</string>
+    <string name="settings_diagnosis_test_again">Pokreni test ponovo</string>
+    <string name="settings_diagnosis_scan_new_code">Skeniraj novi QR kod</string>
+    <string name="settings_diagnosis_retry">Pokušaj se ponovo povezati</string>
+    <string name="settings_diagnosis_check_passed">Uspješno</string>
+    <string name="settings_diagnosis_check_warning">Upozorenje</string>
+    <string name="settings_diagnosis_check_failed">Neuspješno</string>
 </resources>

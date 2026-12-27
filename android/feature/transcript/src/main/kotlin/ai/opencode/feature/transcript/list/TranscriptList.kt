@@ -10,9 +10,12 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.drawerPanSelectionHandles
+import ai.opencode.feature.media.AgentFileChecks
 import ai.opencode.feature.media.AgentImageViewport
 import ai.opencode.feature.media.AgentImageVisibility
+import ai.opencode.feature.media.InlineAudioPlayer
 import ai.opencode.feature.media.LinkPreviewStore
+import ai.opencode.feature.media.LocalAgentFileToolPaths
 import ai.opencode.feature.media.LocalAgentImageRow
 import ai.opencode.feature.media.LocalAgentImageViewport
 import ai.opencode.feature.media.LocalLinkPreviewRevision
@@ -26,9 +29,11 @@ import ai.opencode.feature.transcript.NewMessagesPlacement
 import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.feature.transcript.TranscriptConfiguration
 import ai.opencode.feature.transcript.TranscriptDisclosureState
+import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.feature.transcript.TranscriptLayoutTuning
 import ai.opencode.feature.transcript.TranscriptRowContext
 import ai.opencode.feature.transcript.TranscriptTunables
+import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.feature.transcript.links.LinkPreviewArrivals
 import ai.opencode.feature.transcript.markdown.ui.LocalInlineLinkStyle
 import ai.opencode.feature.transcript.markdown.ui.LocalLinkPreviewRow
@@ -108,6 +113,7 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -130,6 +136,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -171,8 +178,7 @@ private class TranscriptListPosition(val state: LazyListState, anchor: Pair<Stri
 @Composable
 private fun ReplySelectionBackHandler(selection: TranscriptReplySelection) {
     if (!selection.isSelected || WindowInsets.isImeVisible) return
-    // Predictive back is API 33+: on Android 11-12 the selection can't intercept back.
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    if (Build.VERSION.SDK_INT < 33) return androidx.activity.compose.BackHandler { selection.clear(byReader = true) }
     val activity = LocalContext.current.findActivity() ?: return
     DisposableEffect(activity, selection) {
         val callback = OnBackInvokedCallback { selection.clear(byReader = true) }
@@ -249,6 +255,9 @@ fun TranscriptList(
     borrowedDrag: TranscriptBorrowedDrag? = null,
     onHidesChanged: (Boolean) -> Unit = {},
 ) {
+    val inlineAudio = remember { dependency(InlineAudioPlayer) }
+    // Audio playing in the transcript stops with the app in the background or another session.
+    LifecycleStartEffect(configuration.sessionID) { onStopOrDispose { inlineAudio.pause() } }
     // A new session is a new list (iOS resets the controller; the draft becoming its session keeps it).
     key(configuration.sessionID ?: "draft", configuration.historyGeneration) {
         TranscriptListContent(configuration, send, modifier, contentPadding, jumpRequest, onShowsJumpButtonChanged, slots, layoutTuning, onScrolledUnderHeader, borrowedDrag, onHidesChanged)
@@ -297,19 +306,25 @@ private fun TranscriptListContent(
     val builder = remember { TranscriptSnapshotBuilder() }
     val dividerDecision = if (mark != null && newDivider.decidedGeneration != mark.generation) mark.entryID to false else null
     val snapshot = builder.build(configuration, newDivider.fitGeneration, dividerDecision)
-    val items = snapshot.items.asReversed()
+    val items = remember(snapshot) { snapshot.items.asReversed() }
 
     val agentReveal = remember { TranscriptAgentMessageReveal() }
     val seenKeys = remember { HashSet<Any>() }
     val arrivingKeys = remember { HashSet<Any>() }
-    val firstBuild = seenKeys.isEmpty()
-    val newKeys = ArrayList<Any>()
-    var showsWorking = false
-    for (item in items) {
-        if (item == TranscriptItemID.Working) showsWorking = true
-        if (item == TranscriptItemID.NewDivider) continue
-        if (seenKeys.add(item.key)) newKeys.add(item.key)
+    val snapshotDelta = remember(snapshot) {
+        val first = seenKeys.isEmpty()
+        val addedKeys = ArrayList<Any>()
+        var working = false
+        for (item in items) {
+            if (item == TranscriptItemID.Working) working = true
+            if (item == TranscriptItemID.NewDivider) continue
+            if (seenKeys.add(item.key)) addedKeys.add(item.key)
+        }
+        SnapshotDelta(firstBuild = first, newKeys = addedKeys, showsWorking = working)
     }
+    val firstBuild = snapshotDelta.firstBuild
+    val newKeys = snapshotDelta.newKeys
+    val showsWorking = snapshotDelta.showsWorking
     // Rows replacing the Working line appear at full height, or the list dips as it leaves.
     val previousBuild = remember { PreviousBuild() }
     val workingLeft = previousBuild.showedWorking && !showsWorking
@@ -566,16 +581,67 @@ private fun TranscriptListContent(
     LaunchedEffect(listState) {
         snapshotFlow {
             val info = listState.layoutInfo
-            val last = info.visibleItemsInfo.lastOrNull()?.index ?: -1
-            val nearTop = info.totalItemsCount > 0 && last >= info.totalItemsCount - EARLIER_HISTORY_ROWS
             val c = currentConfiguration
+            val visibleHeight = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
+            val visible = info.visibleItemsInfo
+            val averageHeight = if (visible.isEmpty()) 1f else visible.sumOf { it.size }.toFloat() / visible.size
+            val nearOlder = earlierHistoryPrefetchDue(
+                totalItemsCount = info.totalItemsCount,
+                lastVisibleIndex = visible.lastOrNull()?.index ?: -1,
+                visibleAverageHeight = averageHeight,
+                visibleHeight = visibleHeight,
+            )
             val anchorKey = position.anchor?.first
             val restoring = anchorKey != null && c.entries.isNotEmpty() && currentItems(builder).none { it.key == anchorKey }
-            val wants = (nearTop && !scroller.holdsEarlierHistory) || restoring
-            hasLaidOutContent && wants && c.hasEarlierItems && !c.isLoadingEarlier && c.earlierHistoryError == null
-        }.collect { wantsEarlier ->
-            if (wantsEarlier) currentSend(TranscriptAction.ShowEarlierTapped)
+            val canAsk = hasLaidOutContent && c.hasEarlierItems && !c.isLoadingEarlier && c.earlierHistoryError == null
+            when {
+                canAsk && restoring -> EarlierHistoryTrigger.Restore
+                canAsk && nearOlder && !scroller.holdsEarlierHistory -> EarlierHistoryTrigger.Prefetch
+                else -> EarlierHistoryTrigger.None
+            }
+        }.collect { trigger ->
+            when (trigger) {
+                EarlierHistoryTrigger.Restore -> currentSend(TranscriptAction.ShowEarlierTapped)
+                EarlierHistoryTrigger.Prefetch -> currentSend(TranscriptAction.PrefetchEarlierHistory)
+                EarlierHistoryTrigger.None -> Unit
+            }
         }
+    }
+    LaunchedEffect(listState) {
+        snapshotFlow {
+            val info = listState.layoutInfo
+            val c = currentConfiguration
+            val visibleHeight = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
+            val visible = info.visibleItemsInfo
+            val averageHeight = if (visible.isEmpty()) 1f else visible.sumOf { it.size }.toFloat() / visible.size
+            val nearNewer = newerHistoryPrefetchDue(
+                firstVisibleIndex = visible.firstOrNull()?.index ?: -1,
+                visibleAverageHeight = averageHeight,
+                visibleHeight = visibleHeight,
+            )
+            hasLaidOutContent && c.hasLaterItems && nearNewer && !scroller.holdsEarlierHistory
+        }.collect { wantsLater ->
+            if (wantsLater) currentSend(TranscriptAction.ShowLaterTapped)
+        }
+    }
+    LaunchedEffect(configuration.isLoadingEarlier, configuration.earlierHistoryError) {
+        if (!configuration.isLoadingEarlier && configuration.earlierHistoryError == null) return@LaunchedEffect
+        withFrameNanos { }
+        val info = listState.layoutInfo
+        if (info.totalItemsCount == 0) return@LaunchedEffect
+        if (info.visibleItemsInfo.any { it.key == TranscriptItemID.History.key }) return@LaunchedEffect
+        val visibleHeight = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
+        val visible = info.visibleItemsInfo
+        val averageHeight = if (visible.isEmpty()) 1f else visible.sumOf { it.size }.toFloat() / visible.size
+        val nearOldest = earlierHistoryPrefetchDue(
+            totalItemsCount = info.totalItemsCount,
+            lastVisibleIndex = visible.lastOrNull()?.index ?: -1,
+            visibleAverageHeight = averageHeight,
+            visibleHeight = visibleHeight,
+        )
+        if (!nearOldest) return@LaunchedEffect
+        val historyIndex = currentItems(builder).indexOfFirst { it.key == TranscriptItemID.History.key }
+        if (historyIndex >= 0) listState.requestScrollToItem(historyIndex)
     }
 
     val rowContext = remember(disclosure, configuration.server, configuration.sessionID, configuration.directory) {
@@ -615,10 +681,24 @@ private fun TranscriptListContent(
             .collect { imageVisibility.setNeedsUpdate() }
     }
 
+    val toolPaths = remember(configuration.entries, configuration.directory) {
+        val items = mutableListOf<OpenCodeTranscriptItem>()
+        for (entry in configuration.entries) {
+            when (entry) {
+                is TranscriptEntry.Single -> items += entry.item
+                is TranscriptEntry.UserGroup -> items += entry.items
+                is TranscriptEntry.ToolGroup -> items += entry.tools
+                is TranscriptEntry.ReplyEnd -> Unit
+            }
+        }
+        AgentFileChecks.toolPaths(items, configuration.directory)
+    }
+
     val gutter = layoutTuning.contentGutter.dp
     CompositionLocalProvider(
         LocalAgentImageViewport provides imageViewport,
         LocalTranscriptRowContext provides rowContext,
+        LocalAgentFileToolPaths provides toolPaths,
         LocalTranscriptLayoutTuning provides layoutTuning,
         LocalTranscriptTextReveal provides textReveal,
         LocalLinkPreviewStore provides linkPreviews,
@@ -868,7 +948,50 @@ private class PreviousBuild {
     var endKey: Any? = null
 }
 
-private const val EARLIER_HISTORY_ROWS = 3
+private class SnapshotDelta(
+    val firstBuild: Boolean,
+    val newKeys: List<Any>,
+    val showsWorking: Boolean,
+)
+
+private const val EARLIER_HISTORY_ROWS = 12
+private const val EARLIER_HISTORY_PREFETCH_SCREENS = 1.5f
+
+private enum class EarlierHistoryTrigger { None, Prefetch, Restore }
+
+/**
+ * Whether the reader is close enough to the oldest edge to prefetch: about one and a half screens
+ * (estimated from the visible rows' average height) or a row-count fallback for short rows. A
+ * single tall row at the oldest index also qualifies.
+ */
+internal fun earlierHistoryPrefetchDue(
+    totalItemsCount: Int,
+    lastVisibleIndex: Int,
+    visibleAverageHeight: Float,
+    visibleHeight: Int,
+): Boolean {
+    if (totalItemsCount <= 0 || lastVisibleIndex < 0) return false
+    val remainingRows = totalItemsCount - 1 - lastVisibleIndex
+    if (remainingRows <= 0) return true
+    if (remainingRows < EARLIER_HISTORY_ROWS) return true
+    val average = visibleAverageHeight.coerceAtLeast(1f)
+    val viewport = visibleHeight.coerceAtLeast(1)
+    return remainingRows.toFloat() * average <= viewport * EARLIER_HISTORY_PREFETCH_SCREENS
+}
+
+/** Whether the reader is close enough to the newest edge of the bounded window to shift newer. */
+internal fun newerHistoryPrefetchDue(
+    firstVisibleIndex: Int,
+    visibleAverageHeight: Float,
+    visibleHeight: Int,
+): Boolean {
+    if (firstVisibleIndex < 0) return false
+    if (firstVisibleIndex <= 2) return true
+    if (firstVisibleIndex < EARLIER_HISTORY_ROWS) return true
+    val average = visibleAverageHeight.coerceAtLeast(1f)
+    val viewport = visibleHeight.coerceAtLeast(1)
+    return firstVisibleIndex.toFloat() * average <= viewport * EARLIER_HISTORY_PREFETCH_SCREENS
+}
 
 private const val JUMP_BUTTON_DISTANCE = 120
 

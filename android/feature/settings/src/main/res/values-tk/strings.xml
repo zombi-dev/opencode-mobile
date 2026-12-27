@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Daş görnüşi</string>
     <string name="settings_appearance_mode_header">Režim</string>
     <string name="settings_appearance_theme">Mowzuk</string>
+    <string name="settings_appearance_widgets_header">Widžetler</string>
+    <string name="settings_appearance_widgets_transparent_background">Üýtgeýsiz widget fony</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Mowzuklar</string>
@@ -86,6 +88,10 @@
     <string name="settings_sessions_list_header">Sessiýa sanawy</string>
     <string name="settings_sessions_group_by">Toparlamak</string>
     <string name="settings_sessions_open_sessions">Açyk sessiýalar</string>
+    <string name="settings_sessions_open_at_launch">Açylyşda aç</string>
+    <string name="settings_sessions_open_at_launch_new_session">Täze sessiýa</string>
+    <string name="settings_sessions_open_at_launch_last_session">Soňky sessiýa</string>
+    <string name="settings_sessions_open_at_launch_footer">Programmany açanyňyzda ýa-da biraz wagtdan soň dolananyňyzda näme görkezilýändigi. Sessiýany menýusyndaky «Açylyşda aç» arkaly saýlaň.</string>
     <string name="settings_sessions_open_sessions_footer">«Açyk sessiýalar» açan sessiýalaryňyzy olary ýapýançaňyz sanawyň ýokarsynda saklaýar.</string>
     <string name="settings_sessions_servers_header">Sessiýalary görkeziljek serwerler</string>
     <string name="settings_sessions_servers_footer">Sessiýa sanawy beýleki serwerleriňizdäki sessiýalary hem görkezýär. Birini açsaňyz, onuň serwerine geçilýär.</string>
@@ -238,6 +244,8 @@
     <string name="settings_voice_call_voice">Ses</string>
     <string name="settings_voice_raise_to_talk">Geplemek üçin galdyr</string>
     <string name="settings_voice_call_sounds">Jaň sesleri</string>
+    <string name="settings_voice_reply_language">Jogap dili</string>
+    <string name="settings_voice_reply_language_automatic">Awtomatik</string>
     <string name="settings_voice_call_history">Jaň taryhy</string>
     <string name="settings_voice_edit_key_label">%1$s API açaryňyzy redaktirläň</string>
     <string name="settings_voice_key_verified">Barlandy</string>
@@ -256,6 +264,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Täzelikler</string>
+    <string name="settings_controls_title">Dolandyryş we gysga ýollar</string>
+    <string name="settings_controls_add">Goş</string>
+    <string name="settings_controls_quick_settings_header">Çalt sazlamalar</string>
+    <string name="settings_controls_quick_settings_footer">Çalt sazlamalara goşmak üçin düwmä basyň.</string>
+    <string name="settings_controls_new_session_summary">Täze sessiýa başladýar.</string>
+    <string name="settings_controls_open_session_summary">Soňky gören sessiýaňyzy açýar.</string>
+    <string name="settings_controls_start_call_summary">Soňky gören sessiýaňyzda jaň başladýar.</string>
+    <string name="settings_controls_widgets_header">Wijetler</string>
+    <string name="settings_controls_widgets_footer">Baş ekranyňyza goşmak üçin wijete basyň.</string>
+    <string name="settings_controls_shortcuts_header">Gysga ýollar</string>
+    <string name="settings_controls_app_shortcuts_title">Programma gysga ýollary</string>
+    <string name="settings_controls_app_shortcuts_summary">Täze sessiýa we soňky sessiýalar üçin OpenCode nyşanyny basyp saklaň.</string>
+    <string name="settings_controls_share_title">Paýlaş</string>
+    <string name="settings_controls_share_summary">Suratlar, Chrome ýa-da Faýllardan paýlaşyň, soňra sessiýa ibermek üçin OpenCode-y saýlaň.</string>
+    <string name="settings_controls_notification_settings">Bildiriş sazlamalary</string>
+    <string name="settings_controls_notifications_footer">Android sazlamalarynda OpenCode-yň bildirişlerini açýar.</string>
     <string name="settings_developer_title">Işläp düzüji</string>
     <string name="settings_app_version">Wersiýa %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Wersiýa %1$s (%2$s) · %3$s</string>
@@ -319,4 +343,15 @@
     <string name="settings_pairing_point_camera">Kamerany QR koduna gönükdiriň</string>
     <string name="settings_pairing_paste_link">Jübütleşdiriş baglanyşygyny goý</string>
     <string name="settings_pairing_computer_hint">Kompýuteriňizde OpenCode programmasynyň Sazlamalar → Jübütleşdiriş bölümini açyň ýa-da terminalda %1$s işlediň.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Baglanyşyk diagnostikasy</string>
+    <string name="settings_diagnosis_footer">Bu %1$s üçin tory, DNS-i we porty barlap, baglanyşyga nämäniň päsgel berýändigini tapýar.</string>
+    <string name="settings_diagnosis_test_connection">Baglanyşygy barlaň</string>
+    <string name="settings_diagnosis_testing">Baglanyşyk barlanýar…</string>
+    <string name="settings_diagnosis_test_again">Täzeden barlaň</string>
+    <string name="settings_diagnosis_scan_new_code">Täze QR kody skanirläň</string>
+    <string name="settings_diagnosis_retry">Täzeden birikmäge synanyşyň</string>
+    <string name="settings_diagnosis_check_passed">Geçdi</string>
+    <string name="settings_diagnosis_check_warning">Duýduryş</string>
+    <string name="settings_diagnosis_check_failed">Şowsuz</string>
 </resources>

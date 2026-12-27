@@ -77,6 +77,7 @@
     <string name="session_unread">Neprebrano</string>
     <string name="session_mute">Utišaj</string>
     <string name="session_muted">Utišano</string>
+    <string name="session_open_at_launch">Odpri ob zagonu</string>
     <string name="session_compact">Kompakten</string>
     <string name="session_fork">Odcepi</string>
     <string name="session_toggle_on_description">Vklopljeno</string>
@@ -91,6 +92,7 @@
     <string name="session_sheet_cost">Strošek</string>
     <string name="session_sheet_media">Predstavnost</string>
     <string name="session_sheet_media_value">Datoteke in povezave</string>
+    <string name="session_archive">Arhiviraj</string>
     <string name="session_delete_session">Izbriši sejo</string>
     <string name="session_rename_placeholder">Naslov</string>
     <string name="session_auto_rename">Samodejno preimenuj</string>
@@ -257,6 +259,7 @@
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">Ponovno povezovanje s strežnikom %1$s…</string>
+    <string name="session_call_reconnecting">Ponovno povezovanje…</string>
     <string name="session_server_connect_failed">Povezava s strežnikom %1$s ni uspela</string>
     <string name="session_server_sign_in_failed">Prijava v strežnik %1$s ni uspela</string>
     <string name="session_server_pair_again">Ponovno seznanjanje</string>
@@ -286,6 +289,7 @@
     <string name="session_undo_message_failed">Sporočila ni bilo mogoče razveljaviti: %1$s</string>
     <string name="session_revert_failed">Razveljavitev ni uspela</string>
     <string name="session_revert_failed_details">Razveljavitev ni uspela: %1$s</string>
+    <string name="session_request_reply_refused">Strežnik je zavrnil ta odgovor</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Preimenovanje seje ni uspelo</string>
@@ -359,4 +363,25 @@
     <string name="session_media_loading_earlier">Nalaganje…</string>
     <string name="session_media_earlier_failed">Prejšnjih sporočil ni bilo mogoče naložiti. Preverite povezavo in poskusite znova.</string>
     <string name="session_media_earlier_nothing_new">V pravkar naloženih sporočilih ni nič novega. Morda je več v prejšnjih.</string>
+    <!-- Session terminal -->
+    <string name="session_terminal_list">Terminali</string>
+    <string name="session_terminal_new">Nov terminal</string>
+    <string name="session_terminal_end">Končaj terminal</string>
+    <string name="session_terminal_confirm">Želite končati %1$s?</string>
+    <string name="session_terminal_warning">To ustavi lupino in vse ukaze v teku.</string>
+    <string name="session_terminal_keyboard">Pokaži tipkovnico</string>
+    <string name="session_terminal_hide_keyboard">Skrij tipkovnico</string>
+    <string name="session_terminal_left">Puščica levo</string>
+    <string name="session_terminal_right">Puščica desno</string>
+    <string name="session_terminal_up">Puščica gor</string>
+    <string name="session_terminal_down">Puščica dol</string>
+    <string name="session_terminal_expand">Razširi terminal</string>
+    <string name="session_terminal_hide">Skrij terminal</string>
+    <string name="session_terminal_lost">Povezava prekinjena</string>
+    <string name="session_terminal_connecting">Povezovanje…</string>
+    <string name="session_terminal_unsupported">Ta strežnik ne podpira terminalov.</string>
+    <string name="session_terminal_empty">V tej seji ni terminalov</string>
+    <string name="session_terminal_failed">Nalaganje terminalov ni uspelo</string>
+    <string name="session_terminal_end_failed">Terminala ni bilo mogoče končati</string>
+    <string name="session_terminal_create_failed">Zagon terminala ni uspel</string>
 </resources>

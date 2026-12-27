@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Aparença</string>
     <string name="settings_appearance_mode_header">Mode</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_widgets_header">Ginys</string>
+    <string name="settings_appearance_widgets_transparent_background">Fons de giny transparent</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temes</string>
@@ -87,6 +89,10 @@
     <string name="settings_sessions_list_header">Llista de sessions</string>
     <string name="settings_sessions_group_by">Agrupa per</string>
     <string name="settings_sessions_open_sessions">Sessions obertes</string>
+    <string name="settings_sessions_open_at_launch">Obre a l\'inici</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nova sessió</string>
+    <string name="settings_sessions_open_at_launch_last_session">Última sessió</string>
+    <string name="settings_sessions_open_at_launch_footer">El que mostra l\'aplicació quan l\'obres o hi tornes després d\'una estona. Tria una sessió amb Obre a l\'inici al seu menú.</string>
     <string name="settings_sessions_open_sessions_footer">«Sessions obertes» manté les sessions que obres a dalt de la llista fins que les tanquis.</string>
     <string name="settings_sessions_servers_header">Mostra les sessions de</string>
     <string name="settings_sessions_servers_footer">La llista de sessions també mostra sessions dels teus altres servidors. Si n\'obres una, es canvia al seu servidor.</string>
@@ -242,6 +248,8 @@
     <string name="settings_voice_call_voice">Veu</string>
     <string name="settings_voice_raise_to_talk">Apropa\'l per parlar</string>
     <string name="settings_voice_call_sounds">Sons de trucada</string>
+    <string name="settings_voice_reply_language">Llengua de resposta</string>
+    <string name="settings_voice_reply_language_automatic">Automàtic</string>
     <string name="settings_voice_call_history">Historial de trucades</string>
     <string name="settings_voice_edit_key_label">Edita la teva tecla API de %1$s</string>
     <string name="settings_voice_key_verified">Verificada</string>
@@ -260,6 +268,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Novetats</string>
+    <string name="settings_controls_title">Controls i dreceres</string>
+    <string name="settings_controls_add">Afegeix</string>
+    <string name="settings_controls_quick_settings_header">Configuració ràpida</string>
+    <string name="settings_controls_quick_settings_footer">Toca un mosaic per afegir-lo a la configuració ràpida.</string>
+    <string name="settings_controls_new_session_summary">Inicia una nova sessió.</string>
+    <string name="settings_controls_open_session_summary">Obre l\'última sessió que has vist.</string>
+    <string name="settings_controls_start_call_summary">Inicia una trucada a l\'última sessió que has vist.</string>
+    <string name="settings_controls_widgets_header">Widgets</string>
+    <string name="settings_controls_widgets_footer">Toca un widget per afegir-lo a la pantalla d\'inici.</string>
+    <string name="settings_controls_shortcuts_header">Dreceres</string>
+    <string name="settings_controls_app_shortcuts_title">Dreceres de l\'aplicació</string>
+    <string name="settings_controls_app_shortcuts_summary">Mantén premuda la icona d\'OpenCode per accedir a Nova sessió i a les sessions recents.</string>
+    <string name="settings_controls_share_title">Comparteix</string>
+    <string name="settings_controls_share_summary">Comparteix des de Fotos, Chrome o Fitxers i tria OpenCode per enviar-ho a una sessió.</string>
+    <string name="settings_controls_notification_settings">Configuració de notificacions</string>
+    <string name="settings_controls_notifications_footer">Obre les notificacions d\'OpenCode a la configuració d\'Android.</string>
     <string name="settings_developer_title">Desenvolupador</string>
     <string name="settings_app_version">Versió %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versió %1$s (%2$s) · %3$s</string>
@@ -324,4 +348,15 @@
     <string name="settings_pairing_point_camera">Apunta la càmera al codi QR</string>
     <string name="settings_pairing_paste_link">Enganxa l\'enllaç d\'aparellament</string>
     <string name="settings_pairing_computer_hint">A l\'ordinador, obre Configuració → Aparellament d\'OpenCode, o executa %1$s en un terminal.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Diagnòstic de connexió</string>
+    <string name="settings_diagnosis_footer">Comprova la xarxa, el DNS i el port d\'aquest %1$s per veure què impedeix la connexió.</string>
+    <string name="settings_diagnosis_test_connection">Prova la connexió</string>
+    <string name="settings_diagnosis_testing">S\'està provant la connexió…</string>
+    <string name="settings_diagnosis_test_again">Torna a fer la prova</string>
+    <string name="settings_diagnosis_scan_new_code">Escaneja un codi QR nou</string>
+    <string name="settings_diagnosis_retry">Torna a provar de connectar</string>
+    <string name="settings_diagnosis_check_passed">Correcte</string>
+    <string name="settings_diagnosis_check_warning">Avís</string>
+    <string name="settings_diagnosis_check_failed">Ha fallat</string>
 </resources>

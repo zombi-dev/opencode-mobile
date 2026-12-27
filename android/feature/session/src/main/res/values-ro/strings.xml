@@ -77,6 +77,7 @@
     <string name="session_unread">Necitită</string>
     <string name="session_mute">Dezactivează notificările</string>
     <string name="session_muted">Cu notificările oprite</string>
+    <string name="session_open_at_launch">Deschide la pornire</string>
     <string name="session_compact">Compactează</string>
     <string name="session_fork">Derivează</string>
     <string name="session_toggle_on_description">Activat</string>
@@ -91,6 +92,7 @@
     <string name="session_sheet_cost">Cost</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Fișiere și linkuri</string>
+    <string name="session_archive">Arhivează</string>
     <string name="session_delete_session">Șterge sesiunea</string>
     <string name="session_rename_placeholder">Titlu</string>
     <string name="session_auto_rename">Redenumește automat</string>
@@ -249,6 +251,7 @@
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">Se reconectează la %1$s…</string>
+    <string name="session_call_reconnecting">Se reconectează…</string>
     <string name="session_server_connect_failed">Conectarea la %1$s nu a reușit</string>
     <string name="session_server_sign_in_failed">Autentificarea la %1$s nu a reușit</string>
     <string name="session_server_pair_again">Asociază din nou</string>
@@ -278,6 +281,7 @@
     <string name="session_undo_message_failed">Nu s-a putut anula mesajul: %1$s</string>
     <string name="session_revert_failed">Nu s-a putut reveni</string>
     <string name="session_revert_failed_details">Nu s-a putut reveni: %1$s</string>
+    <string name="session_request_reply_refused">Serverul a refuzat acest răspuns</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Nu s-a putut redenumi sesiunea</string>
@@ -349,4 +353,25 @@
     <string name="session_media_loading_earlier">Se încarcă…</string>
     <string name="session_media_earlier_failed">Mesajele anterioare nu s-au putut încărca. Verifică conexiunea și încearcă din nou.</string>
     <string name="session_media_earlier_nothing_new">Nimic nou în mesajele tocmai încărcate. Cele anterioare ar putea avea mai mult.</string>
+    <!-- Session terminal -->
+    <string name="session_terminal_list">Terminale</string>
+    <string name="session_terminal_new">Terminal nou</string>
+    <string name="session_terminal_end">Încheie terminalul</string>
+    <string name="session_terminal_confirm">Închei %1$s?</string>
+    <string name="session_terminal_warning">Aceasta oprește shell-ul și orice comenzi care rulează.</string>
+    <string name="session_terminal_keyboard">Arată tastatura</string>
+    <string name="session_terminal_hide_keyboard">Ascunde tastatura</string>
+    <string name="session_terminal_left">Săgeată stânga</string>
+    <string name="session_terminal_right">Săgeată dreapta</string>
+    <string name="session_terminal_up">Săgeată sus</string>
+    <string name="session_terminal_down">Săgeată jos</string>
+    <string name="session_terminal_expand">Extinde terminalul</string>
+    <string name="session_terminal_hide">Ascunde terminalul</string>
+    <string name="session_terminal_lost">Conexiune pierdută</string>
+    <string name="session_terminal_connecting">Se conectează…</string>
+    <string name="session_terminal_unsupported">Acest server nu acceptă terminale.</string>
+    <string name="session_terminal_empty">Niciun terminal în această sesiune</string>
+    <string name="session_terminal_failed">Nu s-au putut încărca terminalele</string>
+    <string name="session_terminal_end_failed">Nu s-a putut încheia terminalul</string>
+    <string name="session_terminal_create_failed">Nu s-a putut porni terminalul</string>
 </resources>

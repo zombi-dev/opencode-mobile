@@ -92,6 +92,9 @@ the OpenCode desktop design system (`packages/ui`, theme `oc-2`), not iOS's SF /
   content fits doesn't move on a drag. `rememberOpenCodeLargeTopBarScrollBehavior(listState)`
   collapses the large title only while the list can scroll (or the bar is already collapsed),
   and `rememberOverscrollIfContentScrolls(state)` drops the stretch overscroll while it can't.
+- On Android 11 and 12, `ui/gl/GlPixelRenderer.kt` runs GLSL ES 3.0 effects on a shared EGL
+  thread. Each `GlPass` caps its pixel count and reuses its buffers. Callers can skip a failed
+  pass or draw with Canvas. Android 13+ uses `RuntimeShader`.
 - Camera screens (pairing scanner, composer camera) are always dark and keep the phone-camera
   conventions where the desktop's shapes look worse over a live photo: round translucent
   controls with a faint white hairline, and four bold round-capped viewfinder corners (5 dp,
@@ -244,6 +247,7 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `doc.text.magnifyingglass` | `plagiarism` | `ms_plagiarism` | `SFSymbol.DocTextMagnifyingglass` | TranscriptEntryView |
 | `doc.zipper` | `folder_zip` | `ms_folder_zip` | `SFSymbol.DocZipper` | AttachmentFileType |
 | `dot.radiowaves.left.and.right` | `sensors` | `ms_sensors` | `SFSymbol.DotRadiowavesLeftAndRight` | SettingsView |
+| `dot.square` | `square_dot` | `ms_square_dot` | `SFSymbol.DotSquare` | MarkdownBlockView |
 | `ellipsis` | `more_vert` | `ms_more_vert` | `SFSymbol.Ellipsis` | OnboardingPlaygroundView, SessionSwitcher, SessionView+Header, SettingsView, TuningPanelView, VoiceCallLiveActivity, VoiceCallLogView |
 | `ellipsis.circle` | `pending` | `ms_pending` | `SFSymbol.EllipsisCircle` | SettingsServers |
 | `ellipsis.circle.fill` | `pending` (fill) | `ms_pending_fill` | `SFSymbol.EllipsisCircleFill` | SessionRunLiveActivity |

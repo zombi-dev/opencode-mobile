@@ -208,4 +208,6 @@
     <string name="media_mcp_app_title">تطبيق %1$s</string>
     <string name="media_mcp_app_loading">جارٍ تحميل التطبيق</string>
     <string name="media_mcp_app_failed">تعذّر عرض تطبيق %1$s</string>
+    <string name="media_inline_audio_error">تعذّر تشغيل الصوت</string>
+    <string name="media_inline_audio_format">صوت</string>
 </resources>

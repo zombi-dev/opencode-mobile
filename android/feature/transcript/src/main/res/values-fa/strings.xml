@@ -239,4 +239,5 @@
         <item quantity="one">%1$s نظر</item>
         <item quantity="other">%1$s نظر</item>
     </plurals>
+    <string name="transcript_task_in_progress_description">در حال انجام</string>
 </resources>

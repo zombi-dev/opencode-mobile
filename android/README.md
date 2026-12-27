@@ -1,45 +1,46 @@
-# OpenCode for Android
+# OpenCode Custom for Android
 
 The OpenCode app for Android, in Kotlin with Jetpack Compose and Material 3
 Expressive. The iOS app is the spec: same features, flows, copy and server contract, with
 Android-native visuals. Contributor and agent rules are in [AGENTS.md](AGENTS.md); parity with
 iOS is tracked file by file in [docs/parity](docs/parity/README.md).
 
-## Contributing
+## Install or update
 
-We don't accept pull requests from outside contributors. Open an
-[issue](https://github.com/anomalyco/opencode-mobile/issues) instead: our agent triages every
-issue automatically and the team picks up the work.
+This private build supports Android 11 (API 30) and newer, including the Galaxy S10+ on
+Android 12. It uses its own package (`ai.opencode.mobilecode.custom`), signing key and app
+storage. The official app can stay installed. Pair the custom app separately.
 
-## Try it on Android
+1. Sign in to GitHub on the phone and download `opencode-android.apk` from the
+   [latest private release](https://github.com/zombi-dev/opencode-mobile/releases/latest).
+2. Open the file. If prompted, go to **Settings → Allow from this source**, return to the
+   installer and tap **Install**. You can turn the permission off again afterward.
+3. Open **OpenCode Custom**. On the computer, use **Settings → Pairing** in OpenCode Desktop
+   or run `opencode pair --remote` in the CLI and scan the QR code. You can also enter the
+   server address manually.
 
-**From Google Play (Anomaly team):** open
-https://play.google.com/apps/internaltest/4698009188042349382 with your @anoma.ly Google
-account, tap **Become a tester**, then install OpenCode from Play. Every release (an `android/v*` GitHub
-Release) arrives as a Play update. Details in [docs/releasing.md](docs/releasing.md).
-
-**Sideload instead:** every release has an APK on its
-[GitHub release](https://github.com/anomalyco/opencode-mobile/releases/latest). It runs on
-Android 11 or newer.
-
-1. On your phone, open
-   [opencode-android.apk](https://github.com/anomalyco/opencode-mobile/releases/latest/download/opencode-android.apk).
-2. Open the downloaded file. Android asks to allow installing apps from your browser: tap
-   **Settings**, turn on **Allow from this source**, then go back and tap **Install**.
-3. Open **OpenCode** and pair with your computer: run `opencode pair --remote` there (works from
-   any network) or type `/pair` in OpenCode, then scan the code. **Enter a Server Manually**
-   works too.
-
-To update, install a newer release's APK over it. The APK and the Google Play build are signed
-with different keys, so to switch from one to the other, uninstall first.
+For updates, install the newer custom APK over the current one. Uninstalling clears local data.
 
 To install from a computer instead: `adb install -r opencode-android.apk`.
 
-Every push to `dev` that changes `android/` also publishes a debug build as the rolling
-[`android/dev-latest` pre-release](https://github.com/anomalyco/opencode-mobile/releases/tag/android/dev-latest).
-It installs beside the release app, and its version (Settings, at the bottom) ends with the
-commit it was built from (for example `0.1.0-6be3053`). Each one is signed with a new debug key,
-so uninstall the previous debug build before installing the next.
+## What to try
+
+- Tap the server card at the top of **Settings** and choose **Test Connection** to diagnose connection failures.
+- Long-press a single session and choose **Rename** from the overflow menu. Open the session sheet to archive it.
+- Expand a permission request to review the command, file changes or available tool arguments.
+- **Settings → Experimental** includes Terminal and Media Carousel. With Terminal enabled,
+  type `/terminal` in a session on a compatible server. The shell runs on the paired computer.
+
+## Android 11 and 12
+
+- Change the app language under **Settings → Language**. Add OpenCode tiles from the phone's
+  Quick Settings editor. Session search is available inside the app.
+- Dictation uses the phone's speech recognition service. Language availability and offline
+  support depend on the installed service. Sending the dictation recording as audio requires
+  Android 13 or newer. Voice calls remain available.
+- [Compatibility notes](docs/android-12-support.md) cover rendering, attachments, notifications
+  and differences from upstream. Remote push delivery depends on Google Play services and
+  Firebase accepting this package and signing certificate.
 
 ## Build
 
@@ -48,7 +49,14 @@ scripts/check.sh                 # assemble, lint and unit tests for every modul
 ./gradlew :app:assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Needs JDK 17 and the Android SDK with platform 37.
+Use JDK 17, the Android SDK platform 37.1 and build tools 37.0.0. To make an unsigned release
+from `android/`, set `OC_VERSION_NAME` and increase `OC_VERSION_CODE` from the previous build,
+then run `./gradlew :app:assembleRelease`. The first custom release uses `0.9.15-s10.1` (91501).
+Run `scripts/sign-custom.sh` with `ANDROID_HOME` set and the private `opencode-mobile.p12` and
+`store.pass` files in `$OC_SIGNING_DIR` (default: `~/.local/share/opencode-mobile-build/signing`).
+It aligns the APK, signs it, verifies the original custom certificate and writes `opencode-android.apk`
+and its SHA-256 checksum alongside the unsigned APK. Keep the signing directory backed up securely
+outside Git. The upstream Play and sideload workflows use separate keys.
 
 ## License
 

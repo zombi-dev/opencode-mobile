@@ -283,6 +283,7 @@ private fun HomeFeature.reduceSessionDelegate(state: State, delegate: SessionFea
         if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) Reduced(state)
         else Reduced(state.leavingCatchUp().openingDraft(delegate.directory, reason = "the voice agent opened a draft"))
     is SessionFeature.Delegate.ToggleMute -> Reduced(state, Effect.send(Action.ToggleMute(delegate.sessionID)))
+    is SessionFeature.Delegate.ToggleOpenAtLaunch -> Reduced(state, Effect.send(Action.ToggleOpenAtLaunch(delegate.sessionID)))
     is SessionFeature.Delegate.KeepDraft -> {
         val drafts = state.sharedDrafts
         drafts[delegate.target] = drafts.getOrDefault(delegate.target) { SharedComposerDraft() }.appending(delegate.draft)
@@ -292,6 +293,12 @@ private fun HomeFeature.reduceSessionDelegate(state: State, delegate: SessionFea
         val session = state.sessions.firstOrNull { it.id == delegate.sessionID }
         if (session == null) Reduced(state)
         else Reduced(state, Effect.send(if (state.isUnread(session)) Action.MarkRead(delegate.sessionID) else Action.MarkUnread(delegate.sessionID)))
+    }
+    is SessionFeature.Delegate.ArchiveSession -> {
+        // The open session stays open, as one archived from the drawer does.
+        val session = state.sessions.firstOrNull { it.id == delegate.sessionID }
+        if (session == null) Reduced(state)
+        else Reduced(state, Effect.send(Action.InboxSidebar(InboxSidebarFeature.Action.ArchiveTapped(session.id, session.title))))
     }
     is SessionFeature.Delegate.DeleteSession -> {
         // The sheet already confirmed; the drawer's deletion path does the rest.

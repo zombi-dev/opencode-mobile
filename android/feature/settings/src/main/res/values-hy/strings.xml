@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Արտաքին տեսք</string>
     <string name="settings_appearance_mode_header">Ռեժիմ</string>
     <string name="settings_appearance_theme">Թեմա</string>
+    <string name="settings_appearance_widgets_header">Ուիջեթներ</string>
+    <string name="settings_appearance_widgets_transparent_background">Թափանցիկ ուիջեթի ֆոն</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Թեմաներ</string>
@@ -86,6 +88,10 @@
     <string name="settings_sessions_list_header">Նիստերի ցուցակ</string>
     <string name="settings_sessions_group_by">Խմբավորել ըստ</string>
     <string name="settings_sessions_open_sessions">Բաց նիստեր</string>
+    <string name="settings_sessions_open_at_launch">Բացել մեկնարկին</string>
+    <string name="settings_sessions_open_at_launch_new_session">Նոր նիստ</string>
+    <string name="settings_sessions_open_at_launch_last_session">Վերջին նիստը</string>
+    <string name="settings_sessions_open_at_launch_footer">Այն, ինչ հավելվածը ցույց է տալիս, երբ բացում եք այն կամ որոշ ժամանակ անց վերադառնում։ Նիստ ընտրելու համար դրա մենյուում սեղմեք «Բացել մեկնարկին»։</string>
     <string name="settings_sessions_open_sessions_footer">«Բաց նիստեր»-ը ձեր բացած նիստերը պահում է ցուցակի վերևում, մինչև դրանք փակեք։</string>
     <string name="settings_sessions_servers_header">Որտեղից ցույց տալ նիստերը</string>
     <string name="settings_sessions_servers_footer">Նիստերի ցուցակում երևում են նաև ձեր մյուս սերվերների նիստերը։ Որևէ մեկը բացելիս կանցնեք դրա սերվերին։</string>
@@ -238,6 +244,8 @@
     <string name="settings_voice_call_voice">Ձայն</string>
     <string name="settings_voice_raise_to_talk">Մոտեցնել ականջին՝ խոսելու համար</string>
     <string name="settings_voice_call_sounds">Զանգի ձայներ</string>
+    <string name="settings_voice_reply_language">Պատասխանի լեզուն</string>
+    <string name="settings_voice_reply_language_automatic">Ավտոմատ</string>
     <string name="settings_voice_call_history">Զանգերի պատմություն</string>
     <string name="settings_voice_edit_key_label">Խմբագրել ձեր %1$s API բանալին</string>
     <string name="settings_voice_key_verified">Ստուգված</string>
@@ -256,6 +264,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Ի՞նչ նորություն կա</string>
+    <string name="settings_controls_title">Կառավարում և դյուրանցումներ</string>
+    <string name="settings_controls_add">Ավելացնել</string>
+    <string name="settings_controls_quick_settings_header">Արագ կարգավորումներ</string>
+    <string name="settings_controls_quick_settings_footer">Հպեք սալիկին՝ այն Արագ կարգավորումներում ավելացնելու համար։</string>
+    <string name="settings_controls_new_session_summary">Սկսում է նոր նիստ։</string>
+    <string name="settings_controls_open_session_summary">Բացում է ձեր վերջին դիտած նիստը։</string>
+    <string name="settings_controls_start_call_summary">Սկսում է զանգ ձեր վերջին դիտած նիստում։</string>
+    <string name="settings_controls_widgets_header">Վիջեթներ</string>
+    <string name="settings_controls_widgets_footer">Հպեք վիջեթին՝ այն հիմնական էկրանին ավելացնելու համար։</string>
+    <string name="settings_controls_shortcuts_header">Դյուրանցումներ</string>
+    <string name="settings_controls_app_shortcuts_title">Հավելվածի դյուրանցումներ</string>
+    <string name="settings_controls_app_shortcuts_summary">Հպեք և պահեք OpenCode-ի պատկերակը՝ «Նոր նիստ»-ը և վերջին նիստերը բացելու համար։</string>
+    <string name="settings_controls_share_title">Կիսվել</string>
+    <string name="settings_controls_share_summary">Կիսվեք «Լուսանկարներ»-ից, Chrome-ից կամ «Ֆայլեր»-ից, ապա ընտրեք OpenCode-ը՝ նիստ ուղարկելու համար։</string>
+    <string name="settings_controls_notification_settings">Ծանուցումների կարգավորումներ</string>
+    <string name="settings_controls_notifications_footer">Բացում է OpenCode-ի ծանուցումները Android-ի կարգավորումներում։</string>
     <string name="settings_developer_title">Մշակող</string>
     <string name="settings_app_version">Տարբերակ %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Տարբերակ %1$s (%2$s) · %3$s</string>
@@ -319,4 +343,15 @@
     <string name="settings_pairing_point_camera">Տեսախցիկն ուղղեք դեպի QR կոդը</string>
     <string name="settings_pairing_paste_link">Տեղադրել զուգակցման հղումը</string>
     <string name="settings_pairing_computer_hint">Համակարգչում բացեք OpenCode-ի Կարգավորումներ → Զուգակցում բաժինը կամ տերմինալում գործարկեք %1$s։</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Միացման ախտորոշում</string>
+    <string name="settings_diagnosis_footer">Ստուգում է այս %1$sի ցանցը, DNS-ը և պորտը՝ պարզելու, թե ինչն է խանգարում միացմանը։</string>
+    <string name="settings_diagnosis_test_connection">Ստուգել միացումը</string>
+    <string name="settings_diagnosis_testing">Միացումը ստուգվում է…</string>
+    <string name="settings_diagnosis_test_again">Կրկին ստուգել</string>
+    <string name="settings_diagnosis_scan_new_code">Սկանավորել նոր QR կոդ</string>
+    <string name="settings_diagnosis_retry">Կրկին փորձել միանալ</string>
+    <string name="settings_diagnosis_check_passed">Անցել է</string>
+    <string name="settings_diagnosis_check_warning">Զգուշացում</string>
+    <string name="settings_diagnosis_check_failed">Չհաջողվեց</string>
 </resources>

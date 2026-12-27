@@ -5,15 +5,10 @@ import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.files.ComposerStagedFile
-import android.app.Activity
-import android.content.ClipData
 import android.content.Context
-import android.content.Intent
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
 import android.net.Uri
-import android.os.Build
-import android.provider.MediaStore
 import android.provider.OpenableColumns
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -174,12 +169,19 @@ object ComposerUriStaging {
             throw error
         }
         val declared = resolver.getType(source)?.takeIf { it != "application/octet-stream" }
-        // readNBytes is API 33+: on Android 11-12 read into a byte array instead.
-        val head = runCatching { destination.inputStream().use { stream ->
-            val buf = ByteArray(4096)
-            val n = stream.read(buf)
-            buf.copyOfRange(0, if (n < 0) 0 else n)
-        } }.getOrDefault(ByteArray(0))
+        // readNBytes(int) is API 33; this is its loop (blocks to len or EOF).
+        val head = runCatching {
+            destination.inputStream().use { stream ->
+                val buffer = ByteArray(4096)
+                var read = 0
+                while (read < buffer.size) {
+                    val n = stream.read(buffer, read, buffer.size - read)
+                    if (n < 0) break
+                    read += n
+                }
+                buffer.copyOf(read)
+            }
+        }.getOrDefault(ByteArray(0))
         return ComposerStagedFile(
             id = id,
             name = fileName,
@@ -190,30 +192,7 @@ object ComposerUriStaging {
     }
 }
 
-/**
- * The system pickers behind the + menu's Files and Photos. Activity results need an Activity, so
- * the screen launches these intents and routes the result [uris].
- */
 object ComposerPickers {
-    /**
-     * The system photo picker, up to [maxItems]. Videos upload as files, so they appear only
-     * when the server takes uploads ([includesVideos]). Needs no storage permission.
-     */
-    fun photosIntent(maxItems: Int = AttachmentPickerButton.MAX_PHOTO_SELECTION, includesVideos: Boolean): Intent {
-        val intent = Intent(MediaStore.ACTION_PICK_IMAGES)
-        if (maxItems > 1) intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, maxItems)
-        if (!includesVideos) intent.type = "image/*"
-        return intent
-    }
-
-    /** The picked URIs of an `ACTION_OPEN_DOCUMENT` / `ACTION_PICK_IMAGES` result, in order. */
-    fun uris(resultCode: Int, data: Intent?): List<Uri> {
-        if (resultCode != Activity.RESULT_OK || data == null) return emptyList()
-        val clip: ClipData? = data.clipData
-        if (clip != null && clip.itemCount > 0) return (0 until clip.itemCount).mapNotNull { clip.getItemAt(it).uri }
-        return listOfNotNull(data.data)
-    }
-
     /** A picked item whose type is a movie. */
     fun isVideo(uri: Uri, context: Context = dependency(AppContext)): Boolean =
         context.contentResolver.getType(uri)?.startsWith("video/") == true

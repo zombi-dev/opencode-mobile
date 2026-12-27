@@ -192,4 +192,6 @@
     <string name="voice_replay_track_voice">صدا</string>
     <string name="voice_replay_track_delegator">واگذارکننده</string>
     <string name="voice_replay_track_tools">ابزارها</string>
+    <string name="voice_error_call_start_failed">شروع تماس صوتی ممکن نشد</string>
+    <string name="voice_error_call_continue_failed">ادامهٔ تماس صوتی ممکن نشد</string>
 </resources>

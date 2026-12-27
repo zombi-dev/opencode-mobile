@@ -325,6 +325,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         val serverVoiceSupportByServer: Map<String, ServerVoiceSupport>
             get() = shared(VoiceSharedKeys.serverVoiceSupportByServer).value
         val callVoice: CallVoice get() = shared(VoiceSharedKeys.callVoice).value
+        val voiceReplyLanguage: String get() = shared(VoiceSharedKeys.voiceReplyLanguage).value
         val voiceModelsByServer: Map<String, ServerVoiceModelsAnswer> get() = shared(VoiceSharedKeys.voiceModelsByServer).value
         val voiceDelegatorChoice: VoiceDelegatorChoice get() = shared(VoiceSharedKeys.voiceDelegatorChoice).value
         val voiceDelegatorSessionIDs: Map<String, String> get() = shared(VoiceSharedKeys.voiceDelegatorSessionIDs).value
@@ -392,6 +393,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 viewing = viewing,
                 userSeesScreen = screenVisibility.userSeesScreen,
                 recordsLooking = usesDelegator,
+                replyLanguage = voiceReplyLanguage,
             )
 
         val isWorking: Boolean
@@ -571,6 +573,10 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 is Phase.Failed -> voiceFailureDisplayText(phase.message)
             }
 
+        /** The session screen says “Reconnecting…” above the composer; a lost call keeps its card. */
+        val showsReconnecting: Boolean
+            get() = isReconnecting && (phase == Phase.Live || phase is Phase.EndingAfterGoodbye)
+
         companion object {
             /** The title a call names an untitled session by; it also goes to the voice agent, so it stays English. */
             const val newSessionTitle = "New session"
@@ -703,6 +709,9 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
 
         /** The server brokering the call, named as it connects (null on this phone). */
         data class CallPlaceChanged(val place: VoiceCallPlace?) : Action
+
+        /** A starting call asked its broker's voice models, at [VoiceModelsCache.epoch] `asked`. */
+        data class CallModelsLoaded(val serverID: String, val asked: Int, val answer: ServerVoiceModelsAnswer) : Action
 
         /** Automatic moved the call to another server (null: the session's own). */
         data class CallBrokerMoved(val server: OpenCodeServer?, val place: VoiceCallPlace?) : Action
@@ -857,6 +866,11 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
             }
 
             is Action.CallPlaceChanged -> Reduced(state.copy(callPlace = action.place))
+
+            is Action.CallModelsLoaded -> {
+                VoiceModelsCache.record(action.answer, action.serverID, action.asked)
+                Reduced(state)
+            }
 
             is Action.FailureFixTapped -> when (action.fix) {
                 VoiceCallFix.setUpOnIPhone -> Reduced(

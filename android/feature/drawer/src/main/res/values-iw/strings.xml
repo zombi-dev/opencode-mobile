@@ -195,4 +195,6 @@
     <string name="drawer_appearance_preview_change_scroll">לשמור על מיקום הגלילה בזמן שמתקבל טקסט.</string>
     <string name="drawer_appearance_preview_change_tools">להפוך את **התקדמות הכלים** לקלה לסריקה.</string>
     <string name="drawer_notifications_change_error">לא ניתן לשנות את ההתראות. נסה שוב.</string>
+    <string name="drawer_show_call_description">הצגת השיחה</string>
+    <string name="drawer_rename_session_error">לא ניתן לשנות את השם של „%1$s”</string>
 </resources>

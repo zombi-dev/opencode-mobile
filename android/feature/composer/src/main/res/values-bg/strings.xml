@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_command">Команда</string>
     <string name="composer_autocomplete_btw">Задайте страничен въпрос</string>
     <string name="composer_autocomplete_connect">Свързване на доставчик</string>
+    <string name="composer_autocomplete_terminal">Отваряне на терминала</string>
     <string name="composer_autocomplete_no_matches">Няма съвпадения за „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Умение, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Субагент, %1$s</string>
@@ -183,7 +184,7 @@
     <string name="composer_dictation_microphone_denied">Достъпът до микрофона е изключен за OpenCode. Активирайте го в настройките.</string>
     <string name="composer_dictation_locale_unsupported">Диктуването все още не е налично за вашия език.</string>
     <string name="composer_dictation_audio_unavailable">Неуспешно стартиране на аудиосесия за диктуване.</string>
-    <string name="composer_dictation_recognizer_failed">Неуспешно разпознаване на диктувания текст (грешка %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Неуспешно разпознаване на диктувания текст</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Качване, %1$s</string>

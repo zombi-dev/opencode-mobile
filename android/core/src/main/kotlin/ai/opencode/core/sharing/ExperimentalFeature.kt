@@ -70,7 +70,9 @@ enum class ExperimentalFeature(
     serverAddressLinks("server-address-links", R.string.core_experiment_server_address_links_title, ExperimentalGroup.drawer, "link"),
 
     // Transcript
+    terminal("terminal", R.string.core_experiment_terminal_title, ExperimentalGroup.transcript, "terminal"),
     inAppBrowser("in-app-browser", R.string.core_experiment_in_app_browser_title, ExperimentalGroup.transcript, "safari"),
+    mediaCarousel("media-carousel", R.string.core_experiment_media_carousel_title, ExperimentalGroup.transcript, "rectangle.stack"),
 
     // Removed; kept only until the modules that still read them port the removal.
 

@@ -77,6 +77,7 @@
     <string name="session_unread">Belum dibaca</string>
     <string name="session_mute">Senyapkan</string>
     <string name="session_muted">Disenyapkan</string>
+    <string name="session_open_at_launch">Buka semasa dilancarkan</string>
     <string name="session_compact">Padat</string>
     <string name="session_fork">Cabang</string>
     <string name="session_toggle_on_description">Dihidupkan</string>
@@ -91,6 +92,7 @@
     <string name="session_sheet_cost">Kos</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Fail dan pautan</string>
+    <string name="session_archive">Arkib</string>
     <string name="session_delete_session">Padam sesi</string>
     <string name="session_rename_placeholder">Tajuk</string>
     <string name="session_auto_rename">Tukar nama automatik</string>
@@ -233,6 +235,7 @@
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">Menyambung semula ke %1$s…</string>
+    <string name="session_call_reconnecting">Menyambung semula…</string>
     <string name="session_server_connect_failed">Tidak dapat menyambung ke %1$s</string>
     <string name="session_server_sign_in_failed">Tidak dapat log masuk ke %1$s</string>
     <string name="session_server_pair_again">Gandingkan semula</string>
@@ -262,6 +265,7 @@
     <string name="session_undo_message_failed">Tidak dapat mengundur mesej: %1$s</string>
     <string name="session_revert_failed">Tidak dapat mengembalikan</string>
     <string name="session_revert_failed_details">Tidak dapat mengembalikan: %1$s</string>
+    <string name="session_request_reply_refused">Pelayan menolak balasan ini</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Tidak dapat menukar nama sesi</string>
@@ -329,4 +333,25 @@
     <string name="session_media_loading_earlier">Memuatkan…</string>
     <string name="session_media_earlier_failed">Tidak dapat memuatkan mesej terdahulu. Semak sambungan anda dan cuba lagi.</string>
     <string name="session_media_earlier_nothing_new">Tiada yang baharu dalam mesej yang baru dimuatkan. Mesej terdahulu mungkin ada lebih banyak.</string>
+    <!-- Session terminal -->
+    <string name="session_terminal_list">Terminal</string>
+    <string name="session_terminal_new">Terminal baharu</string>
+    <string name="session_terminal_end">Tamatkan terminal</string>
+    <string name="session_terminal_confirm">Tamatkan %1$s?</string>
+    <string name="session_terminal_warning">Ini menghentikan shell dan sebarang arahan yang sedang berjalan.</string>
+    <string name="session_terminal_keyboard">Tunjukkan papan kekunci</string>
+    <string name="session_terminal_hide_keyboard">Sembunyi papan kekunci</string>
+    <string name="session_terminal_left">Anak panah kiri</string>
+    <string name="session_terminal_right">Anak panah kanan</string>
+    <string name="session_terminal_up">Anak panah atas</string>
+    <string name="session_terminal_down">Anak panah bawah</string>
+    <string name="session_terminal_expand">Kembangkan terminal</string>
+    <string name="session_terminal_hide">Sembunyi terminal</string>
+    <string name="session_terminal_lost">Sambungan terputus</string>
+    <string name="session_terminal_connecting">Menyambung…</string>
+    <string name="session_terminal_unsupported">Pelayan ini tidak menyokong terminal.</string>
+    <string name="session_terminal_empty">Tiada terminal dalam sesi ini</string>
+    <string name="session_terminal_failed">Tidak dapat memuatkan terminal</string>
+    <string name="session_terminal_end_failed">Tidak dapat menamatkan terminal</string>
+    <string name="session_terminal_create_failed">Tidak dapat memulakan terminal</string>
 </resources>

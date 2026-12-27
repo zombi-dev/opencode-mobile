@@ -103,4 +103,5 @@
     <string name="app_server_form_hint_new">پیئر کرن لئی اوہ لنک چپکاؤ جہڑا `opencode pair --remote` پرنٹ کردا اے، یا اوہ پتہ تے پاس ورڈ ورتو جس نال تہاڈا OpenCode سرور چلدا اے۔ یوزر نیم عام طور تے opencode ہوندا اے۔</string>
     <string name="app_server_form_hint_edit_paired">اس سرور دے جڑن تے تبدیلیاں محفوظ ہو جاندیاں نیں۔ ایہہ سرور پیئر کیتا گیا سی، اس لئی اس دا پاس ورڈ اک سیشن ٹوکن اے؛ ایہنوں بدلن دی بجائے نواں پیئرنگ کوڈ اسکین کرو۔</string>
     <string name="app_server_form_hint_edit">اس سرور دے جڑن تے تبدیلیاں محفوظ ہو جاندیاں نیں۔</string>
+    <string name="app_error_technical_details">تکنیکی تفصیلاں</string>
 </resources>

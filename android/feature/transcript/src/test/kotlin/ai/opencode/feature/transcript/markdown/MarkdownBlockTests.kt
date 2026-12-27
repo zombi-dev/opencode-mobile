@@ -153,7 +153,7 @@ class MarkdownBlockTests {
             "Before\n\n```swift\nlet value = \"hello\"\n```\n\n| File | State |\n|---|---|\n| [report](reports/one.pdf) | **Ready** |\n\nAfter",
             "[one](reports/one.pdf)\n\n[again](reports/one.pdf)\n\n[scheme](opencode-file://open?path=reports/two.pdf)\n\n![clip](clips/one.mp4)\n\n---\n\nhttps://github.com/example/project/pull/42",
             "Escaped \\*text\\*, &amp; entities, <https://example.com>, ~~removed~~ and `a\\b`.\n\n- _Unfinished",
-            "- [ ] Open **task**\n  - [x] Done `Sources/One.swift`\n- [X] Uppercase\n\nSame **task**",
+            "- [ ] Open **task**\n- [~] Active *task*\n  - [x] Done `Sources/One.swift`\n- [X] Uppercase\n\nSame **task**",
         )
         for (document in documents) {
             val ends = codePointEnds(document)
@@ -293,6 +293,21 @@ class MarkdownBlockTests {
         val code = (blocks[1].kind as? Kind.Code)?.code ?: return fail("expected code")
         assertEquals("let x = 1", code.source)
         assertTrue("expected paragraph", blocks[2].kind is Kind.Paragraph)
+    }
+
+    @Test fun fencedCodePreservesFirstLineIndentation() {
+        val source = "  123\n-  45"
+        val markdown = "```text\n$source\n```"
+        val blocks = OpenCodeMarkdownBlock.blocks(markdown)
+        assertEquals(source, (blocks.single().kind as Kind.Code).code.source)
+        assertEquals(markdown, OpenCodeMarkdownBlock.markdown(blocks))
+
+        val stream = MarkdownStream()
+        val open = "```\r\n\tfirst\r\n\tsecond"
+        val live = stream.update(open, streaming = true)
+        assertEquals("\tfirst\n\tsecond", (live.single().kind as Kind.Code).code.source)
+        assertEquals(live, stream.update("$open\r\n```", streaming = false))
+        assertTrue(OpenCodeMarkdownBlock.blocks("```text\n  \t\n```").isEmpty())
     }
 
     @Test fun standaloneMarkdownImagesBecomeViewableBlocks() {

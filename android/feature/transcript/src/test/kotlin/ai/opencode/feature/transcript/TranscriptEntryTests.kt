@@ -1,6 +1,8 @@
 package ai.opencode.feature.transcript
 
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
+import ai.opencode.feature.transcript.list.TranscriptListSnapshot
+import ai.opencode.feature.transcript.markdown.ui.QuoteSelectionBlockSource
 import ai.opencode.feature.transcript.user.TranscriptUserMessage
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodePendingInput
@@ -11,6 +13,7 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -519,6 +522,103 @@ class TranscriptEntryTests {
             "- [ ] Book dinner\n- [x] Reply to Dmitriy\n  - [x] nested done\n- plain bullet\n1. [ ] numbered stays numbered",
             OpenCodeMarkdownBlock.markdown(blocks),
         )
+    }
+
+    @Test
+    fun activeTaskItemsParseRoundTripAndIgnoreNonTaskSyntax() {
+        val source = """
+            |- [ ] Open item
+            |- [~] Wave 2 PR 3b
+            |* [~] Star active item
+            |  - [~] Nested active subitem
+            |- [x] Done item
+            |- [~]no-space stays bullet
+            |- [~]
+            |1. [~] Numbered stays numbered
+            |
+            |Inline foo[~]bar stays prose.
+            |
+            |[~] inline text stays prose.
+        """.trimMargin()
+        val blocks = OpenCodeMarkdownBlock.blocks(source)
+        val summary = mutableListOf<String>()
+        for (block in blocks) {
+            val kind = block.kind
+            if (kind is OpenCodeMarkdownBlock.Kind.ListItem) {
+                summary.add("list(${kind.level},${kind.marker}):${kind.text.text}")
+            } else if (kind is OpenCodeMarkdownBlock.Kind.NumberedItem) {
+                summary.add("num(${kind.marker}):${kind.text.text}")
+            } else if (kind is OpenCodeMarkdownBlock.Kind.Paragraph) {
+                summary.add("para:${kind.text.text}")
+            } else {
+                summary.add("other")
+            }
+        }
+        assertEquals(
+            listOf(
+                "list(0,[ ]):Open item",
+                "list(0,[~]):Wave 2 PR 3b",
+                "list(0,[~]):Star active item",
+                "list(1,[~]):Nested active subitem",
+                "list(0,[x]):Done item",
+                "list(0,•):[~]no-space stays bullet",
+                "list(0,•):[~]",
+                "num(1.):[~] Numbered stays numbered",
+                "para:Inline foo[~]bar stays prose.",
+                "para:[~] inline text stays prose.",
+            ),
+            summary,
+        )
+        assertEquals(source.replace("* [~] Star", "- [~] Star"), OpenCodeMarkdownBlock.markdown(blocks))
+    }
+
+    @Test
+    fun quoteSelectionPreservesActiveTaskPrefix() {
+        val blocks = OpenCodeMarkdownBlock.blocks(
+            """
+                |- [ ] Open item
+                |- [~] Active item
+                |  - [~] Nested active item
+                |- [x] Done item
+                |- Plain bullet
+            """.trimMargin(),
+        )
+        val quotes = blocks.map { QuoteSelectionBlockSource.of(it.kind)?.fullBlockQuoteText() }
+        assertEquals(
+            listOf("- [ ] Open item", "- [~] Active item", "- [~] Nested active item", "- [x] Done item", "- Plain bullet"),
+            quotes,
+        )
+    }
+
+    @Test
+    fun snapshotBuilderReusesUnchangedRowsAndPropsAcrossAPrepend() {
+        val baseEntries = TranscriptEntry.build(
+            listOf(
+                OpenCodeTranscriptItem.UserText("m1", "One"),
+                reply("a1"),
+            ),
+        )
+        val olderEntries = TranscriptEntry.build(
+            listOf(
+                OpenCodeTranscriptItem.UserText("m0", "Older"),
+                OpenCodeTranscriptItem.UserText("m1", "One"),
+                reply("a1"),
+            ),
+        )
+        fun build(entries: List<TranscriptEntry>, previous: TranscriptListSnapshot) = TranscriptListSnapshot.build(
+            configuration = TranscriptConfiguration(entries = entries),
+            entryStableIDs = entries.associate { it.id to it.id },
+            queuedStableIDs = emptyMap(),
+            supersededQueuedIDs = emptySet(),
+            sessionLinkIDsByStableID = emptyMap(),
+            drawsNewDivider = { false },
+            previous = previous,
+        )
+        val first = build(baseEntries, TranscriptListSnapshot.empty)
+        val second = build(olderEntries, first)
+        assertSame(first.rows["a1"], second.rows["a1"])
+        assertSame(first.rows["reply-end-a1"], second.rows["reply-end-a1"])
+        assertEquals(first.items.size + 1, second.items.size)
     }
 
     private fun reply(id: String): OpenCodeTranscriptItem = OpenCodeTranscriptItem.AssistantMarkdown(id, "Reply $id")

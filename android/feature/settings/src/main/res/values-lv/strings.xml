@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Izskats</string>
     <string name="settings_appearance_mode_header">Režīms</string>
     <string name="settings_appearance_theme">Tēma</string>
+    <string name="settings_appearance_widgets_header">Sīkrīki</string>
+    <string name="settings_appearance_widgets_transparent_background">Caurspīdīgs sīkrīka fons</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Tēmas</string>
@@ -87,6 +89,10 @@
     <string name="settings_sessions_list_header">Sesiju saraksts</string>
     <string name="settings_sessions_group_by">Grupēt pēc</string>
     <string name="settings_sessions_open_sessions">Atvērtās sesijas</string>
+    <string name="settings_sessions_open_at_launch">Atvērt palaižot</string>
+    <string name="settings_sessions_open_at_launch_new_session">Jauna sesija</string>
+    <string name="settings_sessions_open_at_launch_last_session">Pēdējā sesija</string>
+    <string name="settings_sessions_open_at_launch_footer">Ko lietotne rāda, kad to atver vai atgriezies pēc pārtraukuma. Izvēlies sesiju, tās izvēlnē atlasot «Atvērt palaižot».</string>
     <string name="settings_sessions_open_sessions_footer">“Atvērtās sesijas” patur sesijas, kuras atver, saraksta augšpusē, līdz tās aizver.</string>
     <string name="settings_sessions_servers_header">Rādīt sesijas no</string>
     <string name="settings_sessions_servers_footer">Sesiju sarakstā redzamas arī sesijas no citiem taviem serveriem. Atverot kādu no tām, pārslēgsies uz attiecīgo serveri.</string>
@@ -242,6 +248,8 @@
     <string name="settings_voice_call_voice">Balss</string>
     <string name="settings_voice_raise_to_talk">Pacelt, lai runātu</string>
     <string name="settings_voice_call_sounds">Zvanu skaņas</string>
+    <string name="settings_voice_reply_language">Atbildes valoda</string>
+    <string name="settings_voice_reply_language_automatic">Automātiski</string>
     <string name="settings_voice_call_history">Zvanu vēsture</string>
     <string name="settings_voice_edit_key_label">Rediģēt tavu %1$s API atslēgu</string>
     <string name="settings_voice_key_verified">Pārbaudīta</string>
@@ -260,6 +268,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Kas jauns</string>
+    <string name="settings_controls_title">Vadīklas un saīsnes</string>
+    <string name="settings_controls_add">Pievienot</string>
+    <string name="settings_controls_quick_settings_header">Ātrie iestatījumi</string>
+    <string name="settings_controls_quick_settings_footer">Pieskaries elementam, lai pievienotu to ātrajiem iestatījumiem.</string>
+    <string name="settings_controls_new_session_summary">Sāk jaunu sesiju.</string>
+    <string name="settings_controls_open_session_summary">Atver pēdējo skatīto sesiju.</string>
+    <string name="settings_controls_start_call_summary">Sāk zvanu pēdējā skatītajā sesijā.</string>
+    <string name="settings_controls_widgets_header">Logrīki</string>
+    <string name="settings_controls_widgets_footer">Pieskaries logrīkam, lai pievienotu to sākuma ekrānam.</string>
+    <string name="settings_controls_shortcuts_header">Saīsnes</string>
+    <string name="settings_controls_app_shortcuts_title">Lietotnes saīsnes</string>
+    <string name="settings_controls_app_shortcuts_summary">Pieskaries un turi OpenCode ikonu, lai atvērtu jaunu sesiju un nesenās sesijas.</string>
+    <string name="settings_controls_share_title">Kopīgot</string>
+    <string name="settings_controls_share_summary">Kopīgo no Fotoattēliem, Chrome vai Failiem, pēc tam izvēlies OpenCode, lai nosūtītu to uz sesiju.</string>
+    <string name="settings_controls_notification_settings">Paziņojumu iestatījumi</string>
+    <string name="settings_controls_notifications_footer">Atver OpenCode paziņojumus Android iestatījumos.</string>
     <string name="settings_developer_title">Izstrādātājiem</string>
     <string name="settings_app_version">Versija %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versija %1$s (%2$s) · %3$s</string>
@@ -324,4 +348,15 @@
     <string name="settings_pairing_point_camera">Pavērs kameru pret QR kodu</string>
     <string name="settings_pairing_paste_link">Ielīmēt savienošanas saiti</string>
     <string name="settings_pairing_computer_hint">Datorā atver OpenCode sadaļu Iestatījumi → Savienošana pārī vai terminālī palaid %1$s.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Savienojuma diagnostika</string>
+    <string name="settings_diagnosis_footer">Pārbauda tīklu, DNS un portu (%1$s), lai noskaidrotu, kas traucē savienojumam.</string>
+    <string name="settings_diagnosis_test_connection">Pārbaudīt savienojumu</string>
+    <string name="settings_diagnosis_testing">Pārbauda savienojumu…</string>
+    <string name="settings_diagnosis_test_again">Pārbaudīt vēlreiz</string>
+    <string name="settings_diagnosis_scan_new_code">Skenēt jaunu QR kodu</string>
+    <string name="settings_diagnosis_retry">Pievienoties vēlreiz</string>
+    <string name="settings_diagnosis_check_passed">Izdevās</string>
+    <string name="settings_diagnosis_check_warning">Brīdinājums</string>
+    <string name="settings_diagnosis_check_failed">Neizdevās</string>
 </resources>

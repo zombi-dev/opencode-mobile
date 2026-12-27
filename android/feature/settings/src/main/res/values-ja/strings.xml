@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">外観</string>
     <string name="settings_appearance_mode_header">モード</string>
     <string name="settings_appearance_theme">テーマ</string>
+    <string name="settings_appearance_widgets_header">ウィジェット</string>
+    <string name="settings_appearance_widgets_transparent_background">ウィジェットの背景を透明にする</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">テーマ</string>
@@ -85,6 +87,10 @@
     <string name="settings_sessions_list_header">セッション一覧</string>
     <string name="settings_sessions_group_by">グループ化</string>
     <string name="settings_sessions_open_sessions">開いているセッション</string>
+    <string name="settings_sessions_open_at_launch">起動時に開く</string>
+    <string name="settings_sessions_open_at_launch_new_session">新しいセッション</string>
+    <string name="settings_sessions_open_at_launch_last_session">前回のセッション</string>
+    <string name="settings_sessions_open_at_launch_footer">アプリを開いたときや、しばらく離れて戻ったときに表示する画面です。セッションのメニューにある「起動時に開く」から、開くセッションを選べます。</string>
     <string name="settings_sessions_open_sessions_footer">「開いているセッション」は、開いたセッションを閉じるまで一覧の上部に表示し続けます。</string>
     <string name="settings_sessions_servers_header">セッションの表示元</string>
     <string name="settings_sessions_servers_footer">他のサーバーのセッションもセッション一覧に表示されます。開くとそのサーバーに切り替わります。</string>
@@ -234,6 +240,8 @@
     <string name="settings_voice_call_voice">声</string>
     <string name="settings_voice_raise_to_talk">耳に近づけて通話</string>
     <string name="settings_voice_call_sounds">通話音</string>
+    <string name="settings_voice_reply_language">返信の言語</string>
+    <string name="settings_voice_reply_language_automatic">自動</string>
     <string name="settings_voice_call_history">通話履歴</string>
     <string name="settings_voice_edit_key_label">%1$sのAPIキーを編集</string>
     <string name="settings_voice_key_verified">確認済み</string>
@@ -252,6 +260,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">新着情報</string>
+    <string name="settings_controls_title">コントロールとショートカット</string>
+    <string name="settings_controls_add">追加</string>
+    <string name="settings_controls_quick_settings_header">クイック設定</string>
+    <string name="settings_controls_quick_settings_footer">タイルをタップしてクイック設定に追加します。</string>
+    <string name="settings_controls_new_session_summary">新しいセッションを開始します。</string>
+    <string name="settings_controls_open_session_summary">最後に表示したセッションを開きます。</string>
+    <string name="settings_controls_start_call_summary">最後に表示したセッションで通話を開始します。</string>
+    <string name="settings_controls_widgets_header">ウィジェット</string>
+    <string name="settings_controls_widgets_footer">ウィジェットをタップしてホーム画面に追加します。</string>
+    <string name="settings_controls_shortcuts_header">ショートカット</string>
+    <string name="settings_controls_app_shortcuts_title">アプリのショートカット</string>
+    <string name="settings_controls_app_shortcuts_summary">OpenCodeのアイコンを長押しすると、新しいセッションや最近のセッションが表示されます。</string>
+    <string name="settings_controls_share_title">共有</string>
+    <string name="settings_controls_share_summary">写真、Chrome、ファイルから共有してOpenCodeを選ぶと、セッションに送信できます。</string>
+    <string name="settings_controls_notification_settings">通知設定</string>
+    <string name="settings_controls_notifications_footer">Androidの設定でOpenCodeの通知を開きます。</string>
     <string name="settings_developer_title">開発者向け</string>
     <string name="settings_app_version">バージョン %1$s (%2$s)</string>
     <string name="settings_app_version_commit">バージョン %1$s (%2$s) · %3$s</string>
@@ -314,4 +338,15 @@
     <string name="settings_pairing_point_camera">カメラをQRコードに向けてください</string>
     <string name="settings_pairing_paste_link">ペアリングリンクを貼り付け</string>
     <string name="settings_pairing_computer_hint">コンピューターでOpenCodeの設定 → ペアリングを開くか、ターミナルで%1$sを実行してください。</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">接続診断</string>
+    <string name="settings_diagnosis_footer">この%1$sのネットワーク、DNS、ポートを確認して、接続できない原因を調べます。</string>
+    <string name="settings_diagnosis_test_connection">接続をテスト</string>
+    <string name="settings_diagnosis_testing">接続をテスト中…</string>
+    <string name="settings_diagnosis_test_again">もう一度テスト</string>
+    <string name="settings_diagnosis_scan_new_code">新しいQRコードをスキャン</string>
+    <string name="settings_diagnosis_retry">接続を再試行</string>
+    <string name="settings_diagnosis_check_passed">正常</string>
+    <string name="settings_diagnosis_check_warning">警告</string>
+    <string name="settings_diagnosis_check_failed">失敗</string>
 </resources>

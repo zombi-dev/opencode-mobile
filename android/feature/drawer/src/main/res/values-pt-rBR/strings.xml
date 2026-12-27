@@ -22,6 +22,7 @@
     <string name="drawer_delete_session_message">Isso remove a sessão do servidor para todos os clientes.</string>
     <string name="drawer_new_session">Nova sessão</string>
     <string name="drawer_start_voice_call_description">Iniciar chamada de voz</string>
+    <string name="drawer_show_call_description">Mostrar chamada</string>
 
     <!-- Keyboard shortcuts -->
     <string name="drawer_shortcuts_title">Sessões</string>
@@ -152,6 +153,7 @@
         <item quantity="many">Não foi possível excluir %1$d sessões</item>
         <item quantity="other">Não foi possível excluir %1$d sessões</item>
     </plurals>
+    <string name="drawer_rename_session_error">Não foi possível renomear “%1$s”</string>
     <string name="drawer_archive_error">Não foi possível arquivar “%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Não foi possível arquivar %1$d sessão</item>

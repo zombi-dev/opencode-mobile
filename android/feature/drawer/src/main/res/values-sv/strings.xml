@@ -21,6 +21,7 @@
     <string name="drawer_delete_session_message">Sessionen tas bort från servern för alla klienter.</string>
     <string name="drawer_new_session">Ny session</string>
     <string name="drawer_start_voice_call_description">Starta röstsamtal</string>
+    <string name="drawer_show_call_description">Visa samtal</string>
 
     <!-- Keyboard shortcuts -->
     <string name="drawer_shortcuts_title">Sessioner</string>
@@ -147,6 +148,7 @@
         <item quantity="one">Kunde inte radera %1$d session</item>
         <item quantity="other">Kunde inte radera %1$d sessioner</item>
     </plurals>
+    <string name="drawer_rename_session_error">Kunde inte byta namn på ”%1$s”</string>
     <string name="drawer_archive_error">Kunde inte arkivera ”%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Kunde inte arkivera %1$d session</item>

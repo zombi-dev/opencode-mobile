@@ -21,6 +21,7 @@
     <string name="drawer_delete_session_message">Bu işlem oturumu tüm istemciler için sunucudan kaldırır.</string>
     <string name="drawer_new_session">Yeni oturum</string>
     <string name="drawer_start_voice_call_description">Sesli arama başlat</string>
+    <string name="drawer_show_call_description">Aramayı göster</string>
 
     <!-- Keyboard shortcuts -->
     <string name="drawer_shortcuts_title">Oturumlar</string>
@@ -147,6 +148,7 @@
         <item quantity="one">%1$d oturum silinemedi</item>
         <item quantity="other">%1$d oturum silinemedi</item>
     </plurals>
+    <string name="drawer_rename_session_error">“%1$s” yeniden adlandırılamadı</string>
     <string name="drawer_archive_error">“%1$s” arşivlenemedi</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d oturum arşivlenemedi</item>

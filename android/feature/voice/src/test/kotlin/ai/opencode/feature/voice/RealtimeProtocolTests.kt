@@ -29,6 +29,7 @@ import org.junit.Assert.fail
 import org.junit.Test
 import java.io.IOException
 import java.time.Instant
+import java.util.Locale
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.sin
 import kotlin.time.Duration.Companion.minutes
@@ -146,14 +147,48 @@ class RealtimeProtocolTests {
         assertEquals(n(0), truncate["content_index"])
     }
 
-    @Test fun sessionUpdateWaitsForAFinishedThoughtInEnglish() {
+    @Test fun sessionUpdateWaitsForAFinishedThought() {
         val update = RealtimeSessionConfig(instructions = "Be brief.", tools = emptyList()).sessionUpdate
         val input = update["session"]?.get("audio")?.get("input")
         assertEquals(s("semantic_vad"), input?.get("turn_detection")?.get("type"))
         assertEquals(s("low"), input?.get("turn_detection")?.get("eagerness"))
         assertEquals(RealtimeJSONs.bool(true), input?.get("turn_detection")?.get("interrupt_response"))
-        assertEquals(RealtimeJSONs.array(listOf(s("en"))), input?.get("transcription")?.get("languages"))
+        // The default config transcribes in the phone's language, then English.
+        val deviceLanguages = RealtimeSessionConfig.transcriptionLanguages(listOf(Locale.getDefault().toLanguageTag()))
+        assertEquals(RealtimeJSONs.array(deviceLanguages.map { s(it) }), input?.get("transcription")?.get("languages"))
+        val config = RealtimeSessionConfig(instructions = "Be brief.", tools = emptyList(), transcriptionLanguages = listOf("uk", "en"))
+        assertEquals(
+            RealtimeJSONs.array(listOf(s("uk"), s("en"))),
+            config.sessionUpdate["session"]?.get("audio")?.get("input")?.get("transcription")?.get("languages"),
+        )
         assertNull("The device's voice processing already cleans the input", input?.get("noise_reduction"))
+    }
+
+    @Test fun transcriptionLanguagesLeadWithThePhonesLanguageThenEnglish() {
+        assertEquals(listOf("uk", "en"), RealtimeSessionConfig.transcriptionLanguages(listOf("uk-UA", "en-US")))
+        assertEquals(listOf("en"), RealtimeSessionConfig.transcriptionLanguages(listOf("en-GB", "uk-UA")))
+        assertEquals(listOf("zh", "en"), RealtimeSessionConfig.transcriptionLanguages(listOf("zh-Hans-CN")))
+        assertEquals(listOf("pt", "en"), RealtimeSessionConfig.transcriptionLanguages(listOf("pt-BR")))
+        // Android's Locale reports the legacy codes ("iw", "in", "ji"); they map to the current ones.
+        assertEquals(listOf("he", "en"), RealtimeSessionConfig.transcriptionLanguages(listOf("he-IL")))
+        assertEquals(listOf("he", "en"), RealtimeSessionConfig.transcriptionLanguages(listOf("iw-IL")))
+        assertEquals(listOf("id", "en"), RealtimeSessionConfig.transcriptionLanguages(listOf("in-ID")))
+        // No ISO 639-1 code (Filipino is "fil"): English alone rather than a code the API rejects.
+        assertEquals(listOf("en"), RealtimeSessionConfig.transcriptionLanguages(listOf("fil-PH")))
+        assertEquals(listOf("en"), RealtimeSessionConfig.transcriptionLanguages(emptyList()))
+    }
+
+    @Test fun aReplyLanguageLeadsTheTranscriptionLanguages() {
+        assertEquals(listOf("de", "uk", "en"), RealtimeSessionConfig.transcriptionLanguages("de", then = listOf("uk", "en")))
+        assertEquals(listOf("uk", "en"), RealtimeSessionConfig.transcriptionLanguages("uk", then = listOf("uk", "en")))
+        // English replies still transcribe the phone's language.
+        assertEquals(listOf("en", "uk"), RealtimeSessionConfig.transcriptionLanguages("en", then = listOf("uk", "en")))
+        assertEquals(listOf("uk", "en"), RealtimeSessionConfig.transcriptionLanguages("uk", then = listOf("en")))
+        assertEquals(listOf("uk", "en"), RealtimeSessionConfig.transcriptionLanguages("", then = listOf("uk", "en")))
+        // The app's translated languages are tags like pt-BR, zh-TW or Android's legacy iw.
+        assertEquals(listOf("pt", "en"), RealtimeSessionConfig.transcriptionLanguages("pt-BR", then = listOf("en")))
+        assertEquals(listOf("zh", "en"), RealtimeSessionConfig.transcriptionLanguages("zh-TW", then = listOf("en")))
+        assertEquals(listOf("he", "en"), RealtimeSessionConfig.transcriptionLanguages("iw", then = listOf("en")))
     }
 
     @Test fun playbackBufferScalesInt16ToFloat() {

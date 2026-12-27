@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_command">Əmr</string>
     <string name="composer_autocomplete_btw">Əlavə sual ver</string>
     <string name="composer_autocomplete_connect">Provayder qoş</string>
+    <string name="composer_autocomplete_terminal">Terminalı aç</string>
     <string name="composer_autocomplete_no_matches">“%1$s” üçün uyğun nəticə yoxdur</string>
     <string name="composer_autocomplete_skill_description">Bacarıq, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Alt-agent, %1$s</string>
@@ -183,7 +184,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode üçün mikrofona giriş bağlıdır. Tənzimləmələrdə aktivləşdirin.</string>
     <string name="composer_dictation_locale_unsupported">Diliniz üçün diktə hələ əlçatan deyil.</string>
     <string name="composer_dictation_audio_unavailable">Diktə üçün səs sessiyası başladıla bilmədi.</string>
-    <string name="composer_dictation_recognizer_failed">Diktəni mətnə çevirmək mümkün olmadı (xəta %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Diktəni mətnə çevirmək mümkün olmadı</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Yüklənir, %1$s</string>

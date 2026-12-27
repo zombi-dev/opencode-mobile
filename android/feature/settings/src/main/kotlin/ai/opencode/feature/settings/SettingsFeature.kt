@@ -61,6 +61,8 @@ sealed interface SettingsPage {
     data class CallReplay(val log: VoiceCallLog) : SettingsPage
     data object Notifications : SettingsPage
     data object WhatsNew : SettingsPage
+    /** Settings › Controls & Shortcuts: the tiles, widgets and shortcuts the app offers. */
+    data object ControlsAndShortcuts : SettingsPage
     /** One entry's page in What's New. */
     data class WhatsNewDetail(val entryID: String) : SettingsPage
     /** What's New › Smaller Changes. */
@@ -102,6 +104,8 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val root: Root = Root.settings,
         /** Pages pushed above the root, innermost last. */
         val path: List<SettingsPage> = emptyList(),
+        /** The title of the session Open at Launch names on this server, while one is named. Home fills it. */
+        val openAtLaunchTitle: String? = null,
         val whatsNew: WhatsNewFeature.State = WhatsNewFeature.State(),
         val serverDetails: ServerDetailsFeature.State? = null,
         val connections: ConnectionsFeature.State? = null,

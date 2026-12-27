@@ -239,4 +239,5 @@
         <item quantity="one">%1$s تبصرہ</item>
         <item quantity="other">%1$s تبصرے</item>
     </plurals>
+    <string name="transcript_task_in_progress_description">جاری اے</string>
 </resources>

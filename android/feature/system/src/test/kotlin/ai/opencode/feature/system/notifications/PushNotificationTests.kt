@@ -39,6 +39,15 @@ class PushNotificationTests {
         assertEquals(listOf(PushShown.Action.Deny, PushShown.Action.AlwaysAllow, PushShown.Action.Allow), shown.actions)
     }
 
+    @Test fun permissionExplainsTheRequestAndOpensWildcardArgumentsInTheApp() {
+        val shown = shown(
+            """{"v":1,"type":"permission","id":"per_1","title":"Mail","data":{"requestID":"per_1","replySessionID":"ses_a",
+            "action":"mail_send","resources":["*"],"message":"Send the report","decisions":["once","always"]}}""",
+        )!!
+        assertTrue(shown.expandedText!!.contains("Send the report"))
+        assertEquals(listOf(PushShown.Action.Open), shown.actions)
+    }
+
     @Test fun permissionWithoutAlwaysOffersOnlyDenyAndAllow() {
         val shown = shown(
             """{"v":1,"type":"permission","id":"per_1","title":"Edit","data":{"requestID":"per_1","replySessionID":"ses_a",

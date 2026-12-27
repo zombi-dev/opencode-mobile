@@ -21,6 +21,7 @@
     <string name="drawer_delete_session_message">ይህ ክፍለ ጊዜውን ከአገልጋዩ ለሁሉም መተግበሪያዎች ያስወግዳል።</string>
     <string name="drawer_new_session">አዲስ ክፍለ ጊዜ</string>
     <string name="drawer_start_voice_call_description">የድምፅ ጥሪ ጀምር</string>
+    <string name="drawer_show_call_description">ጥሪውን አሳይ</string>
 
     <!-- Keyboard shortcuts -->
     <string name="drawer_shortcuts_title">ክፍለ ጊዜዎች</string>
@@ -147,6 +148,7 @@
         <item quantity="one">%1$d ክፍለ ጊዜን መሰረዝ አልተቻለም</item>
         <item quantity="other">%1$d ክፍለ ጊዜዎችን መሰረዝ አልተቻለም</item>
     </plurals>
+    <string name="drawer_rename_session_error">የ“%1$s”ን ስም መቀየር አልተቻለም</string>
     <string name="drawer_archive_error">“%1$s”ን በማህደር ማስቀመጥ አልተቻለም</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">%1$d ክፍለ ጊዜን በማህደር ማስቀመጥ አልተቻለም</item>

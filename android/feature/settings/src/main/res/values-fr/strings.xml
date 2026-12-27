@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Apparence</string>
     <string name="settings_appearance_mode_header">Mode</string>
     <string name="settings_appearance_theme">Thème</string>
+    <string name="settings_appearance_widgets_header">Widgets</string>
+    <string name="settings_appearance_widgets_transparent_background">Arrière-plan de widget transparent</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Thèmes</string>
@@ -87,6 +89,10 @@
     <string name="settings_sessions_list_header">Liste des sessions</string>
     <string name="settings_sessions_group_by">Regrouper par</string>
     <string name="settings_sessions_open_sessions">Sessions ouvertes</string>
+    <string name="settings_sessions_open_at_launch">Ouvrir au lancement</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nouvelle session</string>
+    <string name="settings_sessions_open_at_launch_last_session">Dernière session</string>
+    <string name="settings_sessions_open_at_launch_footer">Ce que l’application affiche quand vous l’ouvrez ou y revenez après un moment. Choisissez une session avec « Ouvrir au lancement » dans son menu.</string>
     <string name="settings_sessions_open_sessions_footer">« Sessions ouvertes » garde les sessions que vous ouvrez en haut de la liste jusqu’à ce que vous les fermiez.</string>
     <string name="settings_sessions_servers_header">Afficher les sessions de</string>
     <string name="settings_sessions_servers_footer">La liste des sessions affiche aussi celles de vos autres serveurs. En ouvrir une fait basculer vers son serveur.</string>
@@ -242,6 +248,8 @@
     <string name="settings_voice_call_voice">Voix</string>
     <string name="settings_voice_raise_to_talk">Porter à l’oreille pour parler</string>
     <string name="settings_voice_call_sounds">Sons des appels</string>
+    <string name="settings_voice_reply_language">Langue de réponse</string>
+    <string name="settings_voice_reply_language_automatic">Automatique</string>
     <string name="settings_voice_call_history">Historique des appels</string>
     <string name="settings_voice_edit_key_label">Modifier votre clé API %1$s</string>
     <string name="settings_voice_key_verified">Vérifiée</string>
@@ -260,6 +268,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Nouveautés</string>
+    <string name="settings_controls_title">Commandes et raccourcis</string>
+    <string name="settings_controls_add">Ajouter</string>
+    <string name="settings_controls_quick_settings_header">Paramètres rapides</string>
+    <string name="settings_controls_quick_settings_footer">Appuyez sur une tuile pour l’ajouter aux paramètres rapides.</string>
+    <string name="settings_controls_new_session_summary">Démarre une nouvelle session.</string>
+    <string name="settings_controls_open_session_summary">Ouvre la dernière session consultée.</string>
+    <string name="settings_controls_start_call_summary">Démarre un appel dans la dernière session consultée.</string>
+    <string name="settings_controls_widgets_header">Widgets</string>
+    <string name="settings_controls_widgets_footer">Appuyez sur un widget pour l’ajouter à votre écran d’accueil.</string>
+    <string name="settings_controls_shortcuts_header">Raccourcis</string>
+    <string name="settings_controls_app_shortcuts_title">Raccourcis d’application</string>
+    <string name="settings_controls_app_shortcuts_summary">Appuyez longuement sur l’icône OpenCode pour accéder à Nouvelle session et aux sessions récentes.</string>
+    <string name="settings_controls_share_title">Partager</string>
+    <string name="settings_controls_share_summary">Partagez depuis Photos, Chrome ou Fichiers, puis choisissez OpenCode pour l’envoyer dans une session.</string>
+    <string name="settings_controls_notification_settings">Paramètres des notifications</string>
+    <string name="settings_controls_notifications_footer">Ouvre les notifications d’OpenCode dans les paramètres Android.</string>
     <string name="settings_developer_title">Développeur</string>
     <string name="settings_app_version">Version %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Version %1$s (%2$s) · %3$s</string>
@@ -324,4 +348,15 @@
     <string name="settings_pairing_point_camera">Pointez la caméra vers le code QR</string>
     <string name="settings_pairing_paste_link">Coller le lien de couplage</string>
     <string name="settings_pairing_computer_hint">Sur votre ordinateur, ouvrez les paramètres d’OpenCode → Couplage, ou exécutez %1$s dans un terminal.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Diagnostic de connexion</string>
+    <string name="settings_diagnosis_footer">Vérifie le réseau, le DNS et le port de votre %1$s pour trouver ce qui bloque la connexion.</string>
+    <string name="settings_diagnosis_test_connection">Tester la connexion</string>
+    <string name="settings_diagnosis_testing">Test de la connexion…</string>
+    <string name="settings_diagnosis_test_again">Relancer le test</string>
+    <string name="settings_diagnosis_scan_new_code">Scanner un nouveau code QR</string>
+    <string name="settings_diagnosis_retry">Réessayer la connexion</string>
+    <string name="settings_diagnosis_check_passed">Réussi</string>
+    <string name="settings_diagnosis_check_warning">Avertissement</string>
+    <string name="settings_diagnosis_check_failed">Échec</string>
 </resources>

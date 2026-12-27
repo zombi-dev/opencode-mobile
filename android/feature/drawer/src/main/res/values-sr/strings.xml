@@ -22,6 +22,7 @@
     <string name="drawer_delete_session_message">Сесија ће бити уклоњена са сервера за све клијенте.</string>
     <string name="drawer_new_session">Нова сесија</string>
     <string name="drawer_start_voice_call_description">Започни гласовни позив</string>
+    <string name="drawer_show_call_description">Прикажи позив</string>
 
     <!-- Keyboard shortcuts -->
     <string name="drawer_shortcuts_title">Сесије</string>
@@ -152,6 +153,7 @@
         <item quantity="few">Није могуће избрисати %1$d сесије</item>
         <item quantity="other">Није могуће избрисати %1$d сесија</item>
     </plurals>
+    <string name="drawer_rename_session_error">Није могуће преименовати „%1$s“</string>
     <string name="drawer_archive_error">Није могуће архивирати „%1$s“</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Није могуће архивирати %1$d сесију</item>

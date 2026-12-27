@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">መልክ</string>
     <string name="settings_appearance_mode_header">ሁነታ</string>
     <string name="settings_appearance_theme">ገጽታ</string>
+    <string name="settings_appearance_widgets_header">ዊጄቶች</string>
+    <string name="settings_appearance_widgets_transparent_background">ግልጽ የዊጄት ዳራ</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">ገጽታዎች</string>
@@ -86,6 +88,10 @@
     <string name="settings_sessions_list_header">የክፍለ ጊዜ ዝርዝር</string>
     <string name="settings_sessions_group_by">በቡድን አደራጅ</string>
     <string name="settings_sessions_open_sessions">ክፍት ክፍለ ጊዜዎች</string>
+    <string name="settings_sessions_open_at_launch">ሲጀምር ክፈት</string>
+    <string name="settings_sessions_open_at_launch_new_session">አዲስ ክፍለ ጊዜ</string>
+    <string name="settings_sessions_open_at_launch_last_session">የመጨረሻው ክፍለ ጊዜ</string>
+    <string name="settings_sessions_open_at_launch_footer">መተግበሪያውን ሲከፍቱ ወይም ቆይተው ሲመለሱ የሚታየው። በምናሌው ውስጥ ባለው «ሲጀምር ክፈት» አማራጭ ክፍለ ጊዜ ይምረጡ።</string>
     <string name="settings_sessions_open_sessions_footer">ክፍት ክፍለ ጊዜዎች የሚከፍቷቸውን ክፍለ ጊዜዎች እስኪዘጓቸው ድረስ በዝርዝሩ አናት ላይ ያቆያል።</string>
     <string name="settings_sessions_servers_header">ክፍለ ጊዜዎችን ከሚከተሉት አሳይ</string>
     <string name="settings_sessions_servers_footer">የክፍለ ጊዜ ዝርዝሩ የሌሎች አገልጋዮችዎን ክፍለ ጊዜዎችም ያሳያል። አንዱን መክፈት ወደ አገልጋዩ ይቀይራል።</string>
@@ -238,6 +244,8 @@
     <string name="settings_voice_call_voice">ድምፅ</string>
     <string name="settings_voice_raise_to_talk">ለማውራት አንሳ</string>
     <string name="settings_voice_call_sounds">የጥሪ ድምፆች</string>
+    <string name="settings_voice_reply_language">የምላሽ ቋንቋ</string>
+    <string name="settings_voice_reply_language_automatic">ራስ-ሰር</string>
     <string name="settings_voice_call_history">የጥሪ ታሪክ</string>
     <string name="settings_voice_edit_key_label">የእርስዎን %1$s API ቁልፍ አርትዕ</string>
     <string name="settings_voice_key_verified">ተረጋግጧል</string>
@@ -256,6 +264,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">ምን አዲስ ነገር አለ</string>
+    <string name="settings_controls_title">መቆጣጠሪያዎች እና አቋራጮች</string>
+    <string name="settings_controls_add">አክል</string>
+    <string name="settings_controls_quick_settings_header">ፈጣን ቅንብሮች</string>
+    <string name="settings_controls_quick_settings_footer">ወደ ፈጣን ቅንብሮች ለማከል አቋራጭ መታ ያድርጉ።</string>
+    <string name="settings_controls_new_session_summary">አዲስ ክፍለ ጊዜ ይጀምራል።</string>
+    <string name="settings_controls_open_session_summary">ለመጨረሻ ጊዜ የተመለከቱትን ክፍለ ጊዜ ይከፍታል።</string>
+    <string name="settings_controls_start_call_summary">ለመጨረሻ ጊዜ በተመለከቱት ክፍለ ጊዜ ውስጥ ጥሪ ይጀምራል።</string>
+    <string name="settings_controls_widgets_header">መግብሮች</string>
+    <string name="settings_controls_widgets_footer">ወደ መነሻ ማያ ገጽዎ ለማከል መግብር መታ ያድርጉ።</string>
+    <string name="settings_controls_shortcuts_header">አቋራጮች</string>
+    <string name="settings_controls_app_shortcuts_title">የመተግበሪያ አቋራጮች</string>
+    <string name="settings_controls_app_shortcuts_summary">ለአዲስ ክፍለ ጊዜ እና ለቅርብ ጊዜ ክፍለ ጊዜዎች የOpenCode አዶን ነክተው ይያዙ።</string>
+    <string name="settings_controls_share_title">አጋራ</string>
+    <string name="settings_controls_share_summary">ከፎቶዎች፣ ከChrome ወይም ከፋይሎች ያጋሩ፣ ከዚያ ወደ ክፍለ ጊዜ ለመላክ OpenCodeን ይምረጡ።</string>
+    <string name="settings_controls_notification_settings">የማሳወቂያ ቅንብሮች</string>
+    <string name="settings_controls_notifications_footer">በAndroid ቅንብሮች ውስጥ የOpenCode ማሳወቂያዎችን ይከፍታል።</string>
     <string name="settings_developer_title">ገንቢ</string>
     <string name="settings_app_version">ስሪት %1$s (%2$s)</string>
     <string name="settings_app_version_commit">ስሪት %1$s (%2$s) · %3$s</string>
@@ -319,4 +343,15 @@
     <string name="settings_pairing_point_camera">ካሜራዎን ወደ QR ኮዱ ያነጣጥሩ</string>
     <string name="settings_pairing_paste_link">የማጣመሪያ አገናኝ ለጥፍ</string>
     <string name="settings_pairing_computer_hint">በኮምፒውተርዎ ላይ የOpenCode ቅንብሮች → ማጣመር ይክፈቱ፣ ወይም በተርሚናል ውስጥ %1$s ያሂዱ።</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">የግንኙነት ምርመራ</string>
+    <string name="settings_diagnosis_footer">ግንኙነቱን ምን እያገደው እንደሆነ ለማወቅ የዚህን %1$s አውታረ መረብ፣ DNS እና ወደብ ይፈትሻል።</string>
+    <string name="settings_diagnosis_test_connection">ግንኙነት ፈትሽ</string>
+    <string name="settings_diagnosis_testing">ግንኙነት በመፈተሽ ላይ…</string>
+    <string name="settings_diagnosis_test_again">ፍተሻውን እንደገና አሂድ</string>
+    <string name="settings_diagnosis_scan_new_code">አዲስ QR ኮድ ቃኝ</string>
+    <string name="settings_diagnosis_retry">ግንኙነቱን እንደገና ሞክር</string>
+    <string name="settings_diagnosis_check_passed">አልፏል</string>
+    <string name="settings_diagnosis_check_warning">ማስጠንቀቂያ</string>
+    <string name="settings_diagnosis_check_failed">አልተሳካም</string>
 </resources>

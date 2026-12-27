@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Erscheinungsbild</string>
     <string name="settings_appearance_mode_header">Modus</string>
     <string name="settings_appearance_theme">Thema</string>
+    <string name="settings_appearance_widgets_header">Widgets</string>
+    <string name="settings_appearance_widgets_transparent_background">Transparenter Widget-Hintergrund</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Themen</string>
@@ -86,6 +88,10 @@
     <string name="settings_sessions_list_header">Sitzungsliste</string>
     <string name="settings_sessions_group_by">Gruppieren nach</string>
     <string name="settings_sessions_open_sessions">Offene Sitzungen</string>
+    <string name="settings_sessions_open_at_launch">Beim Start öffnen</string>
+    <string name="settings_sessions_open_at_launch_new_session">Neue Sitzung</string>
+    <string name="settings_sessions_open_at_launch_last_session">Letzte Sitzung</string>
+    <string name="settings_sessions_open_at_launch_footer">Was die App anzeigt, wenn du sie öffnest oder nach einiger Zeit zurückkehrst. Wähle eine Sitzung über „Beim Start öffnen“ in ihrem Menü aus.</string>
     <string name="settings_sessions_open_sessions_footer">Mit „Offene Sitzungen“ bleiben Sitzungen, die du öffnest, oben in der Liste, bis du sie schließt.</string>
     <string name="settings_sessions_servers_header">Sitzungen anzeigen von</string>
     <string name="settings_sessions_servers_footer">Die Sitzungsliste zeigt auch Sitzungen deiner anderen Server an. Beim Öffnen wird zum jeweiligen Server gewechselt.</string>
@@ -238,6 +244,8 @@
     <string name="settings_voice_call_voice">Stimme</string>
     <string name="settings_voice_raise_to_talk">Zum Sprechen anheben</string>
     <string name="settings_voice_call_sounds">Anruftöne</string>
+    <string name="settings_voice_reply_language">Sprache der Antworten</string>
+    <string name="settings_voice_reply_language_automatic">Automatisch</string>
     <string name="settings_voice_call_history">Anrufverlauf</string>
     <string name="settings_voice_edit_key_label">Deinen API-Schlüssel für %1$s bearbeiten</string>
     <string name="settings_voice_key_verified">Überprüft</string>
@@ -256,6 +264,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Was ist neu</string>
+    <string name="settings_controls_title">Steuerung &amp; Verknüpfungen</string>
+    <string name="settings_controls_add">Hinzufügen</string>
+    <string name="settings_controls_quick_settings_header">Schnelleinstellungen</string>
+    <string name="settings_controls_quick_settings_footer">Tippe auf eine Kachel, um sie zu den Schnelleinstellungen hinzuzufügen.</string>
+    <string name="settings_controls_new_session_summary">Startet eine neue Sitzung.</string>
+    <string name="settings_controls_open_session_summary">Öffnet die zuletzt angezeigte Sitzung.</string>
+    <string name="settings_controls_start_call_summary">Startet einen Anruf in der zuletzt angezeigten Sitzung.</string>
+    <string name="settings_controls_widgets_header">Widgets</string>
+    <string name="settings_controls_widgets_footer">Tippe auf ein Widget, um es zu deinem Startbildschirm hinzuzufügen.</string>
+    <string name="settings_controls_shortcuts_header">Verknüpfungen</string>
+    <string name="settings_controls_app_shortcuts_title">App-Verknüpfungen</string>
+    <string name="settings_controls_app_shortcuts_summary">Halte das OpenCode-Symbol für „Neue Sitzung“ und letzte Sitzungen gedrückt.</string>
+    <string name="settings_controls_share_title">Teilen</string>
+    <string name="settings_controls_share_summary">Teile etwas aus Fotos, Chrome oder Dateien und wähle OpenCode, um es an eine Sitzung zu senden.</string>
+    <string name="settings_controls_notification_settings">Benachrichtigungseinstellungen</string>
+    <string name="settings_controls_notifications_footer">Öffnet die Benachrichtigungen von OpenCode in den Android-Einstellungen.</string>
     <string name="settings_developer_title">Entwickler</string>
     <string name="settings_app_version">Version %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Version %1$s (%2$s) · %3$s</string>
@@ -319,4 +343,15 @@
     <string name="settings_pairing_point_camera">Richte die Kamera auf den QR-Code</string>
     <string name="settings_pairing_paste_link">Kopplungslink einfügen</string>
     <string name="settings_pairing_computer_hint">Öffne auf deinem Computer in OpenCode Einstellungen → Kopplung oder führe %1$s in einem Terminal aus.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Verbindungsdiagnose</string>
+    <string name="settings_diagnosis_footer">Prüft Netzwerk, DNS und Port bei diesem %1$s, um herauszufinden, was die Verbindung verhindert.</string>
+    <string name="settings_diagnosis_test_connection">Verbindung testen</string>
+    <string name="settings_diagnosis_testing">Verbindung wird getestet…</string>
+    <string name="settings_diagnosis_test_again">Erneut testen</string>
+    <string name="settings_diagnosis_scan_new_code">Neuen QR-Code scannen</string>
+    <string name="settings_diagnosis_retry">Erneut verbinden</string>
+    <string name="settings_diagnosis_check_passed">Bestanden</string>
+    <string name="settings_diagnosis_check_warning">Warnung</string>
+    <string name="settings_diagnosis_check_failed">Fehlgeschlagen</string>
 </resources>

@@ -77,6 +77,7 @@
     <string name="session_unread">O‘qilmagan</string>
     <string name="session_mute">Bildirishnomalarni o‘chirish</string>
     <string name="session_muted">Bildirishnomalar o‘chirilgan</string>
+    <string name="session_open_at_launch">Ishga tushganda ochish</string>
     <string name="session_compact">Ixcham</string>
     <string name="session_fork">Tarmoqlash</string>
     <string name="session_toggle_on_description">Yoqilgan</string>
@@ -91,6 +92,7 @@
     <string name="session_sheet_cost">Xarajat</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Fayllar va havolalar</string>
+    <string name="session_archive">Arxivlash</string>
     <string name="session_delete_session">Seansni o\'chirish</string>
     <string name="session_rename_placeholder">Sarlavha</string>
     <string name="session_auto_rename">Avtomatik nomlash</string>
@@ -241,6 +243,7 @@
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">%1$s bilan qayta ulanmoqda…</string>
+    <string name="session_call_reconnecting">Qayta ulanmoqda…</string>
     <string name="session_server_connect_failed">%1$s bilan ulanib bo‘lmadi</string>
     <string name="session_server_sign_in_failed">%1$s tizimiga kirib bo‘lmadi</string>
     <string name="session_server_pair_again">Qayta juftlash</string>
@@ -270,6 +273,7 @@
     <string name="session_undo_message_failed">Xabarni bekor qilib bo‘lmadi: %1$s</string>
     <string name="session_revert_failed">Ortga qaytarib bo‘lmadi</string>
     <string name="session_revert_failed_details">Ortga qaytarib bo‘lmadi: %1$s</string>
+    <string name="session_request_reply_refused">Server bu javobni rad etdi</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Sessiya nomini o‘zgartirib bo‘lmadi</string>
@@ -339,4 +343,25 @@
     <string name="session_media_loading_earlier">Yuklanmoqda…</string>
     <string name="session_media_earlier_failed">Oldingi xabarlarni yuklab bo‘lmadi. Ulanishni tekshirib, qayta urinib ko‘ring.</string>
     <string name="session_media_earlier_nothing_new">Hozir yuklangan xabarlarda yangilik yo‘q. Oldingilarida bo‘lishi mumkin.</string>
+    <!-- Session terminal -->
+    <string name="session_terminal_list">Terminallar</string>
+    <string name="session_terminal_new">Yangi terminal</string>
+    <string name="session_terminal_end">Terminalni tugatish</string>
+    <string name="session_terminal_confirm">%1$s tugatilsinmi?</string>
+    <string name="session_terminal_warning">Bu shellni va ishlayotgan barcha buyruqlarni to‘xtatadi.</string>
+    <string name="session_terminal_keyboard">Klaviaturani ko‘rsatish</string>
+    <string name="session_terminal_hide_keyboard">Klaviaturani yashirish</string>
+    <string name="session_terminal_left">Chapga o‘q</string>
+    <string name="session_terminal_right">O‘ngga o‘q</string>
+    <string name="session_terminal_up">Yuqoriga o‘q</string>
+    <string name="session_terminal_down">Pastga o‘q</string>
+    <string name="session_terminal_expand">Terminalni kengaytirish</string>
+    <string name="session_terminal_hide">Terminalni yashirish</string>
+    <string name="session_terminal_lost">Ulanish uzildi</string>
+    <string name="session_terminal_connecting">Ulanmoqda…</string>
+    <string name="session_terminal_unsupported">Bu server terminallarni qo‘llab-quvvatlamaydi.</string>
+    <string name="session_terminal_empty">Bu sessiyada terminallar yo‘q</string>
+    <string name="session_terminal_failed">Terminallarni yuklab bo‘lmadi</string>
+    <string name="session_terminal_end_failed">Terminalni tugatib bo‘lmadi</string>
+    <string name="session_terminal_create_failed">Terminalni ishga tushirib bo‘lmadi</string>
 </resources>

@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">모양</string>
     <string name="settings_appearance_mode_header">모드</string>
     <string name="settings_appearance_theme">테마</string>
+    <string name="settings_appearance_widgets_header">위젯</string>
+    <string name="settings_appearance_widgets_transparent_background">위젯 배경 투명하게</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">테마</string>
@@ -85,6 +87,10 @@
     <string name="settings_sessions_list_header">세션 목록</string>
     <string name="settings_sessions_group_by">그룹화 기준</string>
     <string name="settings_sessions_open_sessions">열린 세션</string>
+    <string name="settings_sessions_open_at_launch">시작 시 열기</string>
+    <string name="settings_sessions_open_at_launch_new_session">새 세션</string>
+    <string name="settings_sessions_open_at_launch_last_session">마지막 세션</string>
+    <string name="settings_sessions_open_at_launch_footer">앱을 열거나 자리를 비웠다가 돌아왔을 때 표시되는 화면이에요. 세션 메뉴에서 \'시작 시 열기\'를 선택해 원하는 세션을 지정할 수 있어요.</string>
     <string name="settings_sessions_open_sessions_footer">열린 세션은 내가 연 세션을 닫을 때까지 목록 맨 위에 유지해요.</string>
     <string name="settings_sessions_servers_header">세션을 표시할 서버</string>
     <string name="settings_sessions_servers_footer">세션 목록에 다른 서버의 세션도 표시돼요. 세션을 열면 해당 서버로 전환돼요.</string>
@@ -234,6 +240,8 @@
     <string name="settings_voice_call_voice">목소리</string>
     <string name="settings_voice_raise_to_talk">귀에 대고 말하기</string>
     <string name="settings_voice_call_sounds">통화 소리</string>
+    <string name="settings_voice_reply_language">답장 언어</string>
+    <string name="settings_voice_reply_language_automatic">자동</string>
     <string name="settings_voice_call_history">통화 기록</string>
     <string name="settings_voice_edit_key_label">%1$s API 키 편집</string>
     <string name="settings_voice_key_verified">확인됨</string>
@@ -252,6 +260,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">새로운 소식</string>
+    <string name="settings_controls_title">제어 및 바로가기</string>
+    <string name="settings_controls_add">추가</string>
+    <string name="settings_controls_quick_settings_header">빠른 설정</string>
+    <string name="settings_controls_quick_settings_footer">타일을 탭하여 빠른 설정에 추가하세요.</string>
+    <string name="settings_controls_new_session_summary">새 세션을 시작해요.</string>
+    <string name="settings_controls_open_session_summary">마지막으로 본 세션을 열어요.</string>
+    <string name="settings_controls_start_call_summary">마지막으로 본 세션에서 통화를 시작해요.</string>
+    <string name="settings_controls_widgets_header">위젯</string>
+    <string name="settings_controls_widgets_footer">위젯을 탭하여 홈 화면에 추가하세요.</string>
+    <string name="settings_controls_shortcuts_header">바로가기</string>
+    <string name="settings_controls_app_shortcuts_title">앱 바로가기</string>
+    <string name="settings_controls_app_shortcuts_summary">OpenCode 아이콘을 길게 누르면 새 세션과 최근 세션을 열 수 있어요.</string>
+    <string name="settings_controls_share_title">공유</string>
+    <string name="settings_controls_share_summary">사진, Chrome 또는 파일에서 공유한 다음 OpenCode를 선택해 세션으로 보내세요.</string>
+    <string name="settings_controls_notification_settings">알림 설정</string>
+    <string name="settings_controls_notifications_footer">Android 설정에서 OpenCode 알림 화면을 열어요.</string>
     <string name="settings_developer_title">개발자</string>
     <string name="settings_app_version">버전 %1$s (%2$s)</string>
     <string name="settings_app_version_commit">버전 %1$s (%2$s) · %3$s</string>
@@ -314,4 +338,15 @@
     <string name="settings_pairing_point_camera">카메라로 QR 코드를 비추세요</string>
     <string name="settings_pairing_paste_link">페어링 링크 붙여넣기</string>
     <string name="settings_pairing_computer_hint">컴퓨터에서 OpenCode의 설정 → 페어링을 열거나 터미널에서 %1$s 명령을 실행하세요.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">연결 진단</string>
+    <string name="settings_diagnosis_footer">이 %1$s의 네트워크, DNS, 포트를 확인해 연결을 막는 원인을 찾아요.</string>
+    <string name="settings_diagnosis_test_connection">연결 테스트</string>
+    <string name="settings_diagnosis_testing">연결 테스트 중…</string>
+    <string name="settings_diagnosis_test_again">다시 테스트</string>
+    <string name="settings_diagnosis_scan_new_code">새 QR 코드 스캔</string>
+    <string name="settings_diagnosis_retry">연결 다시 시도</string>
+    <string name="settings_diagnosis_check_passed">통과</string>
+    <string name="settings_diagnosis_check_warning">경고</string>
+    <string name="settings_diagnosis_check_failed">실패</string>
 </resources>

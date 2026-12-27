@@ -64,6 +64,7 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         /** Each saved server's voice models, the connected one's too, by `persistenceID`, as it last answered. */
         val voiceModelsByServer: Map<String, ServerVoiceModelsAnswer> get() = shared(VoiceSharedKeys.voiceModelsByServer).value
         val callSoundPack: VoiceCallSoundPack get() = shared(VoiceSharedKeys.callSoundPack).value
+        val voiceReplyLanguage: String get() = shared(VoiceSharedKeys.voiceReplyLanguage).value
         val serverVoiceProvider: ServerVoiceProvider get() = shared(VoiceSharedKeys.serverVoiceProvider).value
         val voiceServer: VoiceServerChoice get() = shared(VoiceSharedKeys.voiceServerChoice).value
         val voiceModeEnabled: Boolean get() = shared(SharedKeys.voiceModeEnabled).value
@@ -138,6 +139,7 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         data object VoicePickerDisappeared : Action
         data class RaiseToTalkChanged(val on: Boolean) : Action
         data class CallSoundPackSelected(val pack: VoiceCallSoundPack) : Action
+        data class ReplyLanguageChanged(val language: String) : Action
         data object ProviderPageAppeared : Action
         data class VoiceModelsLoaded(val serverID: String, val asked: Int, val answer: ServerVoiceModelsAnswer) : Action
         data class VoiceDelegatorChoiceChanged(val choice: VoiceDelegatorChoice) : Action
@@ -251,6 +253,10 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         }
         is Action.CallSoundPackSelected -> {
             if (state.callSoundPack != action.pack) shared(VoiceSharedKeys.callSoundPack).set(action.pack)
+            Reduced(state)
+        }
+        is Action.ReplyLanguageChanged -> {
+            if (state.voiceReplyLanguage != action.language) shared(VoiceSharedKeys.voiceReplyLanguage).set(action.language)
             Reduced(state)
         }
         Action.ProviderPageAppeared -> Reduced(state, checkVoiceServers(state.otherSavedServers))

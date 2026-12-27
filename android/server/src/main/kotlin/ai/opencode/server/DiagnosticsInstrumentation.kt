@@ -73,7 +73,8 @@ internal object DiagnosticsInstrumentation {
             }
             val status = response.code
             val failed = status !in 200..299
-            val encoding = response.header("Content-Encoding")
+            // OkHttp strips Content-Encoding from the decoded response after transparent gzip.
+            val encoding = response.networkResponse?.header("Content-Encoding") ?: response.header("Content-Encoding")
             var ended = false
             val end = { bytes: Long?, error: IOException? ->
                 if (!ended) {

@@ -41,6 +41,7 @@ data class PushMessage(
         val resourceCount: Int? = null,
         val decisions: List<String> = emptyList(),
         val truncated: Boolean = false,
+        val message: String? = null,
     )
 
     @Serializable
@@ -109,6 +110,7 @@ data class PushMessage(
                 resourceCount = data.int("resourceCount"),
                 decisions = data.strings("decisions"),
                 truncated = data.boolean("truncated"),
+                message = data.string("message")?.trim()?.ifBlank { null },
             )
         }
 

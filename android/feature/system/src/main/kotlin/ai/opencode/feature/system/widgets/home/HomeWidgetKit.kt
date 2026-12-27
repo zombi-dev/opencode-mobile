@@ -168,17 +168,25 @@ object HomeWidgetText {
 @Composable
 fun HomeWidgetCard(modifier: GlanceModifier = GlanceModifier, content: @Composable () -> Unit) {
     val colors = homeWidgetColors
+    if (shared(ThemeSharedKeys.widgetTransparentBackground).value) {
+        Box(
+            modifier = modifier.fillMaxSize()
+                .cornerRadius(R.dimen.widget_home_corner_radius),
+            content = content,
+        )
+        return
+    }
     Box(
         modifier = modifier.fillMaxSize()
             .appWidgetBackground()
             .background(colors.border)
-            .cornerRadius(8.dp)
+            .cornerRadius(R.dimen.widget_home_corner_radius)
             .padding(1.dp),
     ) {
         Box(
             modifier = GlanceModifier.fillMaxSize()
                 .background(colors.canvas)
-                .cornerRadius(8.dp),
+                .cornerRadius(R.dimen.widget_home_corner_radius),
             content = content,
         )
     }

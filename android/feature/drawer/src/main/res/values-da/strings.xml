@@ -21,6 +21,7 @@
     <string name="drawer_delete_session_message">Dette fjerner sessionen fra serveren for alle klienter.</string>
     <string name="drawer_new_session">Ny session</string>
     <string name="drawer_start_voice_call_description">Start taleopkald</string>
+    <string name="drawer_show_call_description">Vis opkald</string>
 
     <!-- Keyboard shortcuts -->
     <string name="drawer_shortcuts_title">Sessioner</string>
@@ -147,6 +148,7 @@
         <item quantity="one">Kunne ikke slette %1$d session</item>
         <item quantity="other">Kunne ikke slette %1$d sessioner</item>
     </plurals>
+    <string name="drawer_rename_session_error">Kunne ikke omdøbe “%1$s”</string>
     <string name="drawer_archive_error">Kunne ikke arkivere “%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="one">Kunne ikke arkivere %1$d session</item>

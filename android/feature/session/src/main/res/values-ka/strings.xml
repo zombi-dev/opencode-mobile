@@ -77,6 +77,7 @@
     <string name="session_unread">წაუკითხავი</string>
     <string name="session_mute">დადუმება</string>
     <string name="session_muted">დადუმებული</string>
+    <string name="session_open_at_launch">გაშვებისას გახსნა</string>
     <string name="session_compact">კომპაქტური</string>
     <string name="session_fork">განშტოება</string>
     <string name="session_toggle_on_description">ჩართული</string>
@@ -91,6 +92,7 @@
     <string name="session_sheet_cost">ღირებულება</string>
     <string name="session_sheet_media">მედია</string>
     <string name="session_sheet_media_value">ფაილები და ბმულები</string>
+    <string name="session_archive">დაარქივება</string>
     <string name="session_delete_session">სესიის წაშლა</string>
     <string name="session_rename_placeholder">სათაური</string>
     <string name="session_auto_rename">ავტომატური გადარქმევა</string>
@@ -241,6 +243,7 @@
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">ხელახლა უკავშირდება %1$s-ს…</string>
+    <string name="session_call_reconnecting">ხელახლა უკავშირდება…</string>
     <string name="session_server_connect_failed">%1$s-სთან დაკავშირება ვერ მოხერხდა</string>
     <string name="session_server_sign_in_failed">%1$s-ში შესვლა ვერ მოხერხდა</string>
     <string name="session_server_pair_again">ხელახლა დაწყვილება</string>
@@ -270,6 +273,7 @@
     <string name="session_undo_message_failed">შეტყობინების გაუქმება ვერ მოხერხდა: %1$s</string>
     <string name="session_revert_failed">დაბრუნება ვერ მოხერხდა</string>
     <string name="session_revert_failed_details">დაბრუნება ვერ მოხერხდა: %1$s</string>
+    <string name="session_request_reply_refused">სერვერმა ეს პასუხი უარყო</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">სესიის გადარქმევა ვერ მოხერხდა</string>
@@ -339,4 +343,25 @@
     <string name="session_media_loading_earlier">იტვირთება…</string>
     <string name="session_media_earlier_failed">წინა შეტყობინებების ჩატვირთვა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
     <string name="session_media_earlier_nothing_new">ახლახან ჩატვირთულ შეტყობინებებში ახალი არაფერია. შესაძლოა, უფრო ძველებში მეტი იყოს.</string>
+    <!-- Session terminal -->
+    <string name="session_terminal_list">ტერმინალები</string>
+    <string name="session_terminal_new">ახალი ტერმინალი</string>
+    <string name="session_terminal_end">ტერმინალის დასრულება</string>
+    <string name="session_terminal_confirm">დასრულდეს %1$s?</string>
+    <string name="session_terminal_warning">ეს შეაჩერებს გარსს და ყველა მიმდინარე ბრძანებას.</string>
+    <string name="session_terminal_keyboard">კლავიატურის ჩვენება</string>
+    <string name="session_terminal_hide_keyboard">კლავიატურის დამალვა</string>
+    <string name="session_terminal_left">მარცხენა ისარი</string>
+    <string name="session_terminal_right">მარჯვენა ისარი</string>
+    <string name="session_terminal_up">ზედა ისარი</string>
+    <string name="session_terminal_down">ქვედა ისარი</string>
+    <string name="session_terminal_expand">ტერმინალის გაფართოება</string>
+    <string name="session_terminal_hide">ტერმინალის დამალვა</string>
+    <string name="session_terminal_lost">კავშირი გაწყდა</string>
+    <string name="session_terminal_connecting">მიმდინარეობს დაკავშირება…</string>
+    <string name="session_terminal_unsupported">ამ სერვერს ტერმინალების მხარდაჭერა არ აქვს.</string>
+    <string name="session_terminal_empty">ამ სესიაში ტერმინალები არ არის</string>
+    <string name="session_terminal_failed">ტერმინალების ჩატვირთვა ვერ მოხერხდა</string>
+    <string name="session_terminal_end_failed">ტერმინალის დასრულება ვერ მოხერხდა</string>
+    <string name="session_terminal_create_failed">ტერმინალის გაშვება ვერ მოხერხდა</string>
 </resources>

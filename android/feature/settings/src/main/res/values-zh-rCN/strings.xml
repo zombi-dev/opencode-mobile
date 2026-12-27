@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">外观</string>
     <string name="settings_appearance_mode_header">模式</string>
     <string name="settings_appearance_theme">主题</string>
+    <string name="settings_appearance_widgets_header">小部件</string>
+    <string name="settings_appearance_widgets_transparent_background">小部件背景透明</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">主题</string>
@@ -85,6 +87,10 @@
     <string name="settings_sessions_list_header">会话列表</string>
     <string name="settings_sessions_group_by">分组方式</string>
     <string name="settings_sessions_open_sessions">已打开的会话</string>
+    <string name="settings_sessions_open_at_launch">启动时打开</string>
+    <string name="settings_sessions_open_at_launch_new_session">新建会话</string>
+    <string name="settings_sessions_open_at_launch_last_session">上次会话</string>
+    <string name="settings_sessions_open_at_launch_footer">打开应用或离开一段时间后返回时显示的内容。在会话菜单中选择“启动时打开”即可指定会话。</string>
     <string name="settings_sessions_open_sessions_footer">“已打开的会话”会将你打开的会话保留在列表顶部，直到你关闭它们。</string>
     <string name="settings_sessions_servers_header">显示以下服务器的会话</string>
     <string name="settings_sessions_servers_footer">会话列表也会显示其他服务器上的会话。打开时会切换到对应的服务器。</string>
@@ -234,6 +240,8 @@
     <string name="settings_voice_call_voice">音色</string>
     <string name="settings_voice_raise_to_talk">抬起通话</string>
     <string name="settings_voice_call_sounds">通话音效</string>
+    <string name="settings_voice_reply_language">回复语言</string>
+    <string name="settings_voice_reply_language_automatic">自动</string>
     <string name="settings_voice_call_history">通话记录</string>
     <string name="settings_voice_edit_key_label">编辑你的 %1$s API 密钥</string>
     <string name="settings_voice_key_verified">已验证</string>
@@ -252,6 +260,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">最新动态</string>
+    <string name="settings_controls_title">控制与快捷方式</string>
+    <string name="settings_controls_add">添加</string>
+    <string name="settings_controls_quick_settings_header">快捷设置</string>
+    <string name="settings_controls_quick_settings_footer">点击图块即可添加到快捷设置。</string>
+    <string name="settings_controls_new_session_summary">开始新会话。</string>
+    <string name="settings_controls_open_session_summary">打开你上次查看的会话。</string>
+    <string name="settings_controls_start_call_summary">在你上次查看的会话中发起通话。</string>
+    <string name="settings_controls_widgets_header">小组件</string>
+    <string name="settings_controls_widgets_footer">点击小组件即可添加到主屏幕。</string>
+    <string name="settings_controls_shortcuts_header">快捷方式</string>
+    <string name="settings_controls_app_shortcuts_title">应用快捷方式</string>
+    <string name="settings_controls_app_shortcuts_summary">长按 OpenCode 图标，快速访问“新建会话”和最近会话。</string>
+    <string name="settings_controls_share_title">分享</string>
+    <string name="settings_controls_share_summary">从“照片”、Chrome 或“文件”中分享内容，然后选择 OpenCode 发送到会话。</string>
+    <string name="settings_controls_notification_settings">通知设置</string>
+    <string name="settings_controls_notifications_footer">在 Android 设置中打开 OpenCode 通知。</string>
     <string name="settings_developer_title">开发者</string>
     <string name="settings_app_version">版本 %1$s (%2$s)</string>
     <string name="settings_app_version_commit">版本 %1$s (%2$s) · %3$s</string>
@@ -314,4 +338,15 @@
     <string name="settings_pairing_point_camera">将相机对准二维码</string>
     <string name="settings_pairing_paste_link">粘贴配对链接</string>
     <string name="settings_pairing_computer_hint">在电脑上打开 OpenCode 的设置 → 配对，或在终端中运行 %1$s。</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">连接诊断</string>
+    <string name="settings_diagnosis_footer">检查此%1$s的网络、DNS 和端口，找出无法连接的原因。</string>
+    <string name="settings_diagnosis_test_connection">测试连接</string>
+    <string name="settings_diagnosis_testing">正在测试连接…</string>
+    <string name="settings_diagnosis_test_again">重新测试</string>
+    <string name="settings_diagnosis_scan_new_code">扫描新的 QR 码</string>
+    <string name="settings_diagnosis_retry">重试连接</string>
+    <string name="settings_diagnosis_check_passed">通过</string>
+    <string name="settings_diagnosis_check_warning">警告</string>
+    <string name="settings_diagnosis_check_failed">失败</string>
 </resources>

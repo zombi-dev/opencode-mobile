@@ -205,4 +205,6 @@
     <string name="media_mcp_app_title">אפליקציית %1$s</string>
     <string name="media_mcp_app_loading">טוען אפליקציה</string>
     <string name="media_mcp_app_failed">לא ניתן להציג את אפליקציית %1$s</string>
+    <string name="media_inline_audio_error">לא ניתן להשמיע את השמע</string>
+    <string name="media_inline_audio_format">אודיו</string>
 </resources>

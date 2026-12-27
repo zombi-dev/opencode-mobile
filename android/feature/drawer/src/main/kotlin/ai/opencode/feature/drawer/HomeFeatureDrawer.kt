@@ -14,6 +14,7 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
+import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.cancellable
 import ai.opencode.feature.composer.ComposerPersistence
@@ -30,6 +31,8 @@ import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.system.SystemAction
 import ai.opencode.feature.system.notifications.SessionNotificationsClient
 import ai.opencode.feature.system.share.ShareInboxClient
+import ai.opencode.feature.voice.FloatingCallStageFeature
+import ai.opencode.feature.voice.VoiceFeature
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.OpenCodeClientError
@@ -55,6 +58,11 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
 
         Action.DrawerCallTapped -> {
             if (!state.drawerShowsCallButton) return Reduced(state)
+            // A live call: its orb grows into the call's card, with the orb's own haptic.
+            if (state.hasLiveCall) {
+                val orbTapped = VoiceFeature.Action.FloatingStage(FloatingCallStageFeature.Action.OrbTapped)
+                return Reduced(state, Effect.send(Action.detail(SessionFeature.Action.Voice(PresentationAction.Presented(orbTapped)))))
+            }
             if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
             // The screen on top's own call button: dictation yields first, and a pushed subagent
             // asks the root, which owns the call. No haptic here: the call's start plays it. The
@@ -255,6 +263,12 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             )
         }
 
+        is Action.ToggleOpenAtLaunch -> {
+            if (state.sessions.none { it.id == action.sessionID }) return Reduced(state)
+            haptics.play(Haptic.selection)
+            return Reduced(state.togglingOpenAtLaunch(action.sessionID))
+        }
+
         is Action.MovePinUp -> {
             val ids = state.pinnedSessions.map { it.id }
             val index = ids.indexOf(action.sessionID)
@@ -365,6 +379,54 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
         }
 
         Action.ClearDeletionError -> return Reduced(state.copy(deletionError = null))
+
+        is Action.RenameSessionTapped -> {
+            val session = state.sessions.firstOrNull { it.id == action.sessionID } ?: return Reduced(state)
+            return Reduced(state.copy(pendingRename = session, renameDraft = session.title, deletionError = null))
+        }
+
+        is Action.RenameDraftChanged -> return Reduced(state.copy(renameDraft = action.draft))
+
+        Action.RenameSessionCancelled -> return Reduced(state.copy(pendingRename = null))
+
+        Action.RenameSessionSubmitted -> {
+            val session = state.pendingRename ?: return Reduced(state)
+            val s = state.copy(pendingRename = null)
+            val title = state.renameDraft.trim()
+            if (title.isEmpty() || title == session.title.trim()) return Reduced(s)
+            haptics.play(Haptic.tap)
+            val server = s.server
+            val client = dependency(OpenCodeClient)
+            return Reduced(
+                s,
+                Effect.run<Action> { send ->
+                    val error = try {
+                        client.renameSession(server, session.id, title)
+                        null
+                    } catch (cancellation: CancellationException) {
+                        throw cancellation
+                    } catch (failure: OpenCodeClientError) {
+                        failure
+                    }
+                    send(Action.RenameSessionResponse(session.id, title, error))
+                }.cancellable(HomeFeature.CancelID.RenameSession(session.id), cancelInFlight = true),
+            )
+        }
+
+        is Action.RenameSessionResponse -> {
+            val error = action.error ?: return sessionRenamed(state, action.sessionID, action.title)
+            val title = state.sessions.firstOrNull { it.id == action.sessionID }?.title ?: action.title
+            val failure = DrawerFailure(DrawerFailure.Action.rename, title, error.message)
+            haptics.play(Haptic.error)
+            val clock = dependency(Clock)
+            return Reduced(
+                state.copy(deletionError = failure.joining(state.deletionError)),
+                Effect.run<Action> { send ->
+                    clock.sleep(5.seconds)
+                    send(Action.ClearDeletionError)
+                }.cancellable(HomeFeature.CancelID.DeletionError, cancelInFlight = true),
+            )
+        }
 
         is Action.MarkRead -> {
             val session = state.sessions.firstOrNull { it.id == action.sessionID } ?: return Reduced(state)
@@ -649,9 +711,9 @@ val HomeFeature.State.drawerOffersCall: Boolean
         return detail.session != null || detail.draftProject != null || lastViewedOrNewestSession != null
     }
 
-/** The drawer's call button: offered, and never while a call is live (the orb is the call then). */
+/** The drawer's call button: offered, or showing the live call. */
 val HomeFeature.State.drawerShowsCallButton: Boolean
-    get() = drawerOffersCall && (sessionDetail?.voice?.phase?.isTerminal ?: true)
+    get() = drawerOffersCall || hasLiveCall
 
 /** The session Start Voice Call's Last Viewed path opens: the last one viewed on this server, else the newest unarchived root session. */
 val HomeFeature.State.lastViewedOrNewestSession: OpenCodeSession?

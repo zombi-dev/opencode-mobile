@@ -227,7 +227,9 @@ data class DrawerListModel(
                 serverNote = state.serverSwitchNote
             }
             val status = state.statusSnapshot()
-            val catchUpSessions = state.sessions.filter { status.needsCatchUp(it) }
+            // Sessions being archived leave the count at once, as they leave the list.
+            val archiving = state.inboxSidebarStatus.archivedIDs
+            val catchUpSessions = state.sessions.filter { it.id !in archiving && status.needsCatchUp(it) }
             val catchUpCount = catchUpSessions.size
             val shortcuts = DrawerListShortcuts(
                 catchUpCount = catchUpCount,
@@ -433,6 +435,9 @@ data class DrawerListModel(
                     }
                     for (row in history) {
                         groups[row.groupID]?.add(row)
+                    }
+                    if (groups.values.any { it.isNotEmpty() }) {
+                        recentItems += header(DrawerSectionHeaderKind.Recents, follows = true)
                     }
                     for ((groupID, group) in groups) {
                         if (group.isEmpty()) continue

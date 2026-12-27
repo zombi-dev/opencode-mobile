@@ -17,6 +17,7 @@ import ai.opencode.core.ui.AlertTextFields
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.ProviderIcon
 import ai.opencode.core.ui.RollingNumber
 import ai.opencode.core.ui.RollingNumberAlignment
 import ai.opencode.core.ui.SFSymbol
@@ -137,6 +138,8 @@ data class SessionListContext(
     val isUnread: Boolean = false,
     /** Kept out of Catch Up and unread badges. */
     val isMuted: Boolean = false,
+    /** Settings › Sessions › Open at Launch names this session. */
+    val isOpenAtLaunch: Boolean = false,
     /** Another session needs input or is unread: the drawer button shows it. */
     val elsewhere: DrawerBadge? = null,
     /** Server Flow: the server dropped; a pill above the composer says so. */
@@ -276,6 +279,7 @@ private fun SessionSheetContent(
         DetailsCard(details, onModelTapped, providerIcon)
         MediaCard(onMediaTapped)
         if (isListRow) {
+            ArchiveRow(enabled = state.operation == null) { sheet.send(SessionSheetFeature.Action.ArchiveTapped) }
             DeleteRow(enabled = state.operation == null) { sheet.send(SessionSheetFeature.Action.DeleteTapped) }
         }
     }
@@ -357,6 +361,7 @@ fun SessionSheetPrewarm(
                 3 -> DetailsCard(warm.details, onModelTapped = { }, providerIcon)
                 else -> {
                     MediaCard { }
+                    ArchiveRow(enabled = true) { }
                     DeleteRow(enabled = true) { }
                     rememberModalBottomSheetState(skipPartiallyExpanded = true)
                     OpenCodeSheetHandle()
@@ -761,7 +766,7 @@ private fun ModelRow(details: SessionSheetDetails, onModelTapped: () -> Unit, pr
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
             val providerID = details.currentModel?.providerID
-            if (providerID != null && providerIcon != null) providerIcon(providerID, details.currentModelInfo?.canonicalProviderID, iconSize)
+            if (providerID != null && providerIcon != null && ProviderIcon.showsInlineMark(providerID)) providerIcon(providerID, details.currentModelInfo?.canonicalProviderID, iconSize)
             Text(details.currentModelName, style = OpenCodeTextStyles.callout, color = OpenCodeTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
             if (currentLevel != null) {
                 ModelLevelBars(currentLevel.first, currentLevel.second, Modifier.padding(start = 3.dp), color = OpenCodeTheme.colors.text)
@@ -846,7 +851,28 @@ private fun MediaCard(onClick: () -> Unit) {
     }
 }
 
-// MARK: Delete
+// MARK: Archive and Delete
+
+@Composable
+private fun ArchiveRow(enabled: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .testTag("session-sheet-archive")
+            .background(cardFill(), cardShape)
+            .clip(cardShape)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = if (isAccessibilitySize) 10.dp else 0.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(
+            stringResource(R.string.session_archive),
+            style = OpenCodeTextStyles.callout,
+            color = OpenCodeTheme.colors.text.copy(alpha = if (enabled) 1f else 0.4f),
+        )
+    }
+}
 
 @Composable
 private fun DeleteRow(enabled: Boolean, onClick: () -> Unit) {

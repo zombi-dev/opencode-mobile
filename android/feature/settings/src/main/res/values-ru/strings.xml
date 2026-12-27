@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Внешний вид</string>
     <string name="settings_appearance_mode_header">Режим</string>
     <string name="settings_appearance_theme">Тема</string>
+    <string name="settings_appearance_widgets_header">Виджеты</string>
+    <string name="settings_appearance_widgets_transparent_background">Прозрачный фон виджета</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Темы</string>
@@ -88,6 +90,10 @@
     <string name="settings_sessions_list_header">Список сессий</string>
     <string name="settings_sessions_group_by">Группировка</string>
     <string name="settings_sessions_open_sessions">Открытые сессии</string>
+    <string name="settings_sessions_open_at_launch">Открывать при запуске</string>
+    <string name="settings_sessions_open_at_launch_new_session">Новая сессия</string>
+    <string name="settings_sessions_open_at_launch_last_session">Последняя сессия</string>
+    <string name="settings_sessions_open_at_launch_footer">Что приложение показывает при открытии или возвращении после перерыва. Выбрать сессию можно через «Открывать при запуске» в её меню.</string>
     <string name="settings_sessions_open_sessions_footer">Параметр «Открытые сессии» оставляет сессии, которые вы открываете, вверху списка, пока вы их не закроете.</string>
     <string name="settings_sessions_servers_header">Показывать сессии с серверов</string>
     <string name="settings_sessions_servers_footer">В списке сессий также отображаются сессии с других ваших серверов. При открытии одной из них вы переключитесь на её сервер.</string>
@@ -246,6 +252,8 @@
     <string name="settings_voice_call_voice">Голос</string>
     <string name="settings_voice_raise_to_talk">Поднести к уху для разговора</string>
     <string name="settings_voice_call_sounds">Звуки звонков</string>
+    <string name="settings_voice_reply_language">Язык ответов</string>
+    <string name="settings_voice_reply_language_automatic">Автоматически</string>
     <string name="settings_voice_call_history">История звонков</string>
     <string name="settings_voice_edit_key_label">Редактировать ключ API %1$s</string>
     <string name="settings_voice_key_verified">Проверен</string>
@@ -264,6 +272,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Что нового</string>
+    <string name="settings_controls_title">Управление и ярлыки</string>
+    <string name="settings_controls_add">Добавить</string>
+    <string name="settings_controls_quick_settings_header">Быстрые настройки</string>
+    <string name="settings_controls_quick_settings_footer">Нажмите на плитку, чтобы добавить её в быстрые настройки.</string>
+    <string name="settings_controls_new_session_summary">Начинает новую сессию.</string>
+    <string name="settings_controls_open_session_summary">Открывает последнюю просмотренную сессию.</string>
+    <string name="settings_controls_start_call_summary">Начинает звонок в последней просмотренной сессии.</string>
+    <string name="settings_controls_widgets_header">Виджеты</string>
+    <string name="settings_controls_widgets_footer">Нажмите на виджет, чтобы добавить его на главный экран.</string>
+    <string name="settings_controls_shortcuts_header">Ярлыки</string>
+    <string name="settings_controls_app_shortcuts_title">Ярлыки приложения</string>
+    <string name="settings_controls_app_shortcuts_summary">Нажмите и удерживайте значок OpenCode для доступа к новой и недавним сессиям.</string>
+    <string name="settings_controls_share_title">Поделиться</string>
+    <string name="settings_controls_share_summary">Поделитесь из «Фото», Chrome или «Файлов» и выберите OpenCode, чтобы отправить это в сессию.</string>
+    <string name="settings_controls_notification_settings">Настройки уведомлений</string>
+    <string name="settings_controls_notifications_footer">Открывает уведомления OpenCode в настройках Android.</string>
     <string name="settings_developer_title">Для разработчиков</string>
     <string name="settings_app_version">Версия %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Версия %1$s (%2$s) · %3$s</string>
@@ -329,4 +353,15 @@
     <string name="settings_pairing_point_camera">Наведите камеру на QR-код</string>
     <string name="settings_pairing_paste_link">Вставить ссылку сопряжения</string>
     <string name="settings_pairing_computer_hint">На компьютере откройте настройки OpenCode → Сопряжение или выполните %1$s в терминале.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Диагностика подключения</string>
+    <string name="settings_diagnosis_footer">Проверяет сеть, DNS и порт (%1$s), чтобы выяснить, что мешает подключению.</string>
+    <string name="settings_diagnosis_test_connection">Проверить подключение</string>
+    <string name="settings_diagnosis_testing">Проверка подключения…</string>
+    <string name="settings_diagnosis_test_again">Проверить снова</string>
+    <string name="settings_diagnosis_scan_new_code">Сканировать новый QR-код</string>
+    <string name="settings_diagnosis_retry">Повторить подключение</string>
+    <string name="settings_diagnosis_check_passed">Пройдено</string>
+    <string name="settings_diagnosis_check_warning">Предупреждение</string>
+    <string name="settings_diagnosis_check_failed">Ошибка</string>
 </resources>

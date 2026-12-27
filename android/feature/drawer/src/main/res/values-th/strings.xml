@@ -20,6 +20,7 @@
     <string name="drawer_delete_session_message">เซสชันนี้จะถูกลบจากเซิร์ฟเวอร์และหายไปจากทุกแอปที่เชื่อมต่อ</string>
     <string name="drawer_new_session">เซสชันใหม่</string>
     <string name="drawer_start_voice_call_description">เริ่มโทรด้วยเสียง</string>
+    <string name="drawer_show_call_description">แสดงการโทร</string>
 
     <!-- Keyboard shortcuts -->
     <string name="drawer_shortcuts_title">เซสชัน</string>
@@ -142,6 +143,7 @@
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">ลบ %1$d เซสชันไม่ได้</item>
     </plurals>
+    <string name="drawer_rename_session_error">เปลี่ยนชื่อ “%1$s” ไม่ได้</string>
     <string name="drawer_archive_error">จัดเก็บ “%1$s” ไม่ได้</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="other">จัดเก็บ %1$d เซสชันไม่ได้</item>

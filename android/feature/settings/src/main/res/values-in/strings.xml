@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Tampilan</string>
     <string name="settings_appearance_mode_header">Mode</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_widgets_header">Widget</string>
+    <string name="settings_appearance_widgets_transparent_background">Latar belakang widget transparan</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Tema</string>
@@ -85,6 +87,10 @@
     <string name="settings_sessions_list_header">Daftar sesi</string>
     <string name="settings_sessions_group_by">Kelompokkan menurut</string>
     <string name="settings_sessions_open_sessions">Sesi terbuka</string>
+    <string name="settings_sessions_open_at_launch">Buka saat dimulai</string>
+    <string name="settings_sessions_open_at_launch_new_session">Sesi baru</string>
+    <string name="settings_sessions_open_at_launch_last_session">Sesi terakhir</string>
+    <string name="settings_sessions_open_at_launch_footer">Yang ditampilkan aplikasi saat Anda membukanya, atau kembali setelah beberapa lama. Pilih sesi melalui Buka saat dimulai di menunya.</string>
     <string name="settings_sessions_open_sessions_footer">Sesi terbuka menjaga sesi yang Anda buka tetap di bagian atas daftar sampai Anda menutupnya.</string>
     <string name="settings_sessions_servers_header">Tampilkan sesi dari</string>
     <string name="settings_sessions_servers_footer">Daftar sesi juga menampilkan sesi dari server Anda yang lain. Membuka salah satunya akan beralih ke servernya.</string>
@@ -234,6 +240,8 @@
     <string name="settings_voice_call_voice">Suara</string>
     <string name="settings_voice_raise_to_talk">Angkat untuk bicara</string>
     <string name="settings_voice_call_sounds">Suara panggilan</string>
+    <string name="settings_voice_reply_language">Bahasa balasan</string>
+    <string name="settings_voice_reply_language_automatic">Otomatis</string>
     <string name="settings_voice_call_history">Riwayat panggilan</string>
     <string name="settings_voice_edit_key_label">Sunting kunci API %1$s Anda</string>
     <string name="settings_voice_key_verified">Terverifikasi</string>
@@ -252,6 +260,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Yang baru</string>
+    <string name="settings_controls_title">Kontrol &amp; pintasan</string>
+    <string name="settings_controls_add">Tambah</string>
+    <string name="settings_controls_quick_settings_header">Pengaturan cepat</string>
+    <string name="settings_controls_quick_settings_footer">Ketuk ubin untuk menambahkannya ke Pengaturan cepat.</string>
+    <string name="settings_controls_new_session_summary">Memulai sesi baru.</string>
+    <string name="settings_controls_open_session_summary">Membuka sesi yang terakhir Anda lihat.</string>
+    <string name="settings_controls_start_call_summary">Memulai panggilan di sesi yang terakhir Anda lihat.</string>
+    <string name="settings_controls_widgets_header">Widget</string>
+    <string name="settings_controls_widgets_footer">Ketuk widget untuk menambahkannya ke layar utama.</string>
+    <string name="settings_controls_shortcuts_header">Pintasan</string>
+    <string name="settings_controls_app_shortcuts_title">Pintasan aplikasi</string>
+    <string name="settings_controls_app_shortcuts_summary">Sentuh dan tahan ikon OpenCode untuk Sesi baru dan sesi terbaru.</string>
+    <string name="settings_controls_share_title">Bagikan</string>
+    <string name="settings_controls_share_summary">Bagikan dari Foto, Chrome, atau Berkas, lalu pilih OpenCode untuk mengirimnya ke sesi.</string>
+    <string name="settings_controls_notification_settings">Pengaturan notifikasi</string>
+    <string name="settings_controls_notifications_footer">Membuka notifikasi OpenCode di Pengaturan Android.</string>
     <string name="settings_developer_title">Pengembang</string>
     <string name="settings_app_version">Versi %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versi %1$s (%2$s) · %3$s</string>
@@ -314,4 +338,15 @@
     <string name="settings_pairing_point_camera">Arahkan kamera ke kode QR</string>
     <string name="settings_pairing_paste_link">Tempel tautan pemasangan</string>
     <string name="settings_pairing_computer_hint">Di komputer Anda, buka Pengaturan → Pemasangan di OpenCode, atau jalankan %1$s di terminal.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Diagnostik koneksi</string>
+    <string name="settings_diagnosis_footer">Memeriksa jaringan, DNS, dan port %1$s ini untuk menemukan penyebab koneksi terhambat.</string>
+    <string name="settings_diagnosis_test_connection">Uji koneksi</string>
+    <string name="settings_diagnosis_testing">Menguji koneksi…</string>
+    <string name="settings_diagnosis_test_again">Uji lagi</string>
+    <string name="settings_diagnosis_scan_new_code">Pindai kode QR baru</string>
+    <string name="settings_diagnosis_retry">Coba hubungkan lagi</string>
+    <string name="settings_diagnosis_check_passed">Berhasil</string>
+    <string name="settings_diagnosis_check_warning">Peringatan</string>
+    <string name="settings_diagnosis_check_failed">Gagal</string>
 </resources>

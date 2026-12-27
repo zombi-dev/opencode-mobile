@@ -7,7 +7,9 @@ import ai.opencode.feature.media.DiffPreviewLines
 import androidx.compose.material3.MaterialTheme
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodePermissionRequest
+import ai.opencode.server.model.bounded
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -38,13 +40,30 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 
+internal fun OpenCodePermissionRequest.argumentsPreview(toolInput: OpenCodeJSONValue?): String? {
+    if (resources.isNotEmpty() && resources != listOf("*")) return null
+    val input = metadata?.get("input")?.obj?.takeIf { it.isNotEmpty() } ?: toolInput?.obj ?: return null
+    if (input.isEmpty()) return null
+    return buildString {
+        for ((key, value) in input) {
+            if (length >= 8_192) {
+                append("\n…")
+                break
+            }
+            if (isNotEmpty()) append('\n')
+            append(key.bounded(128)).append(": ")
+            append((value.string ?: value.bounded(2_048, 32).compactText).bounded(2_048))
+        }
+    }.bounded(8_192)
+}
+
 /**
  * A permission in a line or two: its command flattened onto one line, the file it edits (with `+N
  * −M`), or what it reaches.
  */
 data class PermissionSummary(val text: String, val isCode: Boolean) {
     companion object {
-        operator fun invoke(permission: OpenCodePermissionRequest, command: String?): PermissionSummary {
+        operator fun invoke(permission: OpenCodePermissionRequest, command: String?, arguments: String?): PermissionSummary {
             val preview = permission.filePreview
             if (preview != null) {
                 val (file, patch) = preview
@@ -54,6 +73,7 @@ data class PermissionSummary(val text: String, val isCode: Boolean) {
                 return PermissionSummary("${lastPathComponent(file)}  +$added −$removed", isCode = false)
             }
             if (command != null) return PermissionSummary(flattened(command), isCode = true)
+            if (arguments != null) return PermissionSummary(flattened(arguments), isCode = true)
             return PermissionSummary(flattened(permission.resources.joinToString(" ")), isCode = permission.resources.isNotEmpty())
         }
 
@@ -133,7 +153,7 @@ internal fun RequestPermissionButton(
 
 /** What a permission would do: the command as a full-width band, or the file and its diff. */
 @Composable
-fun PermissionPreview(permission: OpenCodePermissionRequest, command: String?, modifier: Modifier = Modifier) {
+fun PermissionPreview(permission: OpenCodePermissionRequest, command: String?, arguments: String?, modifier: Modifier = Modifier) {
     val colors = OpenCodeTheme.colors
     val preview = permission.filePreview
     Column(modifier.padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -155,17 +175,18 @@ fun PermissionPreview(permission: OpenCodePermissionRequest, command: String?, m
                 )
             }
             command != null -> PermissionBand(command)
-            permission.resources.isNotEmpty() -> PermissionBand(permission.resources.joinToString("\n"))
+            arguments != null -> PermissionBand(arguments, shell = false)
+            permission.resources.isNotEmpty() -> PermissionBand(permission.resources.joinToString("\n"), shell = false)
         }
     }
 }
 
 @Composable
-private fun PermissionBand(text: String) {
+private fun PermissionBand(text: String, shell: Boolean = true) {
     val colors = OpenCodeTheme.colors
-    val styled = remember(text, colors.tertiaryText) {
+    val styled = remember(text, shell, colors.tertiaryText) {
         buildAnnotatedString {
-            withStyle(SpanStyle(color = colors.tertiaryText)) { append("$ ") }
+            if (shell) withStyle(SpanStyle(color = colors.tertiaryText)) { append("$ ") }
             append(text)
         }
     }

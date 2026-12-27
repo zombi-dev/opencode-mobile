@@ -77,6 +77,7 @@
     <string name="session_unread">Непрочетена</string>
     <string name="session_mute">Заглушаване</string>
     <string name="session_muted">Заглушена</string>
+    <string name="session_open_at_launch">Отваряне при стартиране</string>
     <string name="session_compact">Компактен</string>
     <string name="session_fork">Разклоняване</string>
     <string name="session_toggle_on_description">Включено</string>
@@ -91,6 +92,7 @@
     <string name="session_sheet_cost">Цена</string>
     <string name="session_sheet_media">Медия</string>
     <string name="session_sheet_media_value">Файлове и връзки</string>
+    <string name="session_archive">Архивиране</string>
     <string name="session_delete_session">Изтриване на сесия</string>
     <string name="session_rename_placeholder">Заглавие</string>
     <string name="session_auto_rename">Автоматично преименуване</string>
@@ -241,6 +243,7 @@
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">Повторно свързване с %1$s…</string>
+    <string name="session_call_reconnecting">Повторно свързване…</string>
     <string name="session_server_connect_failed">Неуспешно свързване с %1$s</string>
     <string name="session_server_sign_in_failed">Неуспешно влизане в %1$s</string>
     <string name="session_server_pair_again">Повторно сдвояване</string>
@@ -270,6 +273,7 @@
     <string name="session_undo_message_failed">Неуспешна отмяна на съобщението: %1$s</string>
     <string name="session_revert_failed">Неуспешно възстановяване</string>
     <string name="session_revert_failed_details">Неуспешно възстановяване: %1$s</string>
+    <string name="session_request_reply_refused">Сървърът отхвърли този отговор</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Неуспешно преименуване на сесията</string>
@@ -339,4 +343,25 @@
     <string name="session_media_loading_earlier">Зареждане…</string>
     <string name="session_media_earlier_failed">По-ранните съобщения не можаха да бъдат заредени. Проверете връзката си и опитайте отново.</string>
     <string name="session_media_earlier_nothing_new">В току-що заредените съобщения няма нищо ново. По-ранните може да съдържат още.</string>
+    <!-- Session terminal -->
+    <string name="session_terminal_list">Терминали</string>
+    <string name="session_terminal_new">Нов терминал</string>
+    <string name="session_terminal_end">Край на терминала</string>
+    <string name="session_terminal_confirm">Край на %1$s?</string>
+    <string name="session_terminal_warning">Това спира черупката и всички изпълняващи се команди.</string>
+    <string name="session_terminal_keyboard">Показване на клавиатурата</string>
+    <string name="session_terminal_hide_keyboard">Скриване на клавиатурата</string>
+    <string name="session_terminal_left">Стрелка наляво</string>
+    <string name="session_terminal_right">Стрелка надясно</string>
+    <string name="session_terminal_up">Стрелка нагоре</string>
+    <string name="session_terminal_down">Стрелка надолу</string>
+    <string name="session_terminal_expand">Разгъване на терминала</string>
+    <string name="session_terminal_hide">Скриване на терминала</string>
+    <string name="session_terminal_lost">Връзката е прекъсната</string>
+    <string name="session_terminal_connecting">Свързване…</string>
+    <string name="session_terminal_unsupported">Този сървър не поддържа терминали.</string>
+    <string name="session_terminal_empty">Няма терминали в тази сесия</string>
+    <string name="session_terminal_failed">Неуспешно зареждане на терминалите</string>
+    <string name="session_terminal_end_failed">Неуспешно прекратяване на терминала</string>
+    <string name="session_terminal_create_failed">Неуспешно стартиране на терминала</string>
 </resources>

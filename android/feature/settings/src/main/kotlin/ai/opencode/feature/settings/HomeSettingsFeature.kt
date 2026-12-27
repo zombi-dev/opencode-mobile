@@ -1,7 +1,9 @@
 package ai.opencode.feature.settings
 
 import ai.opencode.core.experiments.key
+import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.Dependency
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
@@ -10,6 +12,7 @@ import ai.opencode.core.sharing.NewSessionStart
 import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.OpenAtLaunch
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.sharing.allExperimentsSkips
 import ai.opencode.core.sharing.restoreFromAll
@@ -25,6 +28,7 @@ import ai.opencode.core.store.Reducer
 import ai.opencode.core.ui.AppTheme
 import ai.opencode.core.ui.AppearanceColorScheme
 import ai.opencode.core.ui.ThemeSharedKeys
+import ai.opencode.feature.system.widgets.home.HomeWidgets
 import ai.opencode.feature.voice.CallVoice
 import ai.opencode.feature.voice.ServerVoiceClient
 import ai.opencode.feature.voice.ServerVoiceProvider
@@ -84,6 +88,7 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         data class VerifiedVoiceKeyFingerprintChanged(val fingerprint: String?) : Action
         data class AppThemeChanged(val theme: AppTheme) : Action
         data class AppearanceColorSchemeChanged(val scheme: AppearanceColorScheme) : Action
+        data class WidgetTransparentBackgroundChanged(val on: Boolean) : Action
         /** Settings › Language: null follows the system. */
         data class AppLanguageChanged(val locale: Locale?) : Action
         data class ReturnKeySendsChanged(val on: Boolean) : Action
@@ -98,10 +103,16 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         data class SessionListShowsOpenChanged(val on: Boolean) : Action
         data class SessionListGroupingChanged(val grouping: SessionListGrouping) : Action
         data class SessionListServerShownChanged(val serverID: String, val on: Boolean) : Action
+        /** Settings › Controls & Shortcuts: asks Android to add the tile or widget. */
+        data class AddTileTapped(val tile: ControlTile) : Action
+        data class AddWidgetTapped(val widget: HomeWidget) : Action
+        /** Settings › Sessions › Open at Launch for the server [serverID]. */
+        data class OpenAtLaunchChanged(val serverID: String, val next: OpenAtLaunch) : Action
     }
 
     private val haptics by Dependency(HapticsClient)
     private val appLanguage by Dependency(AppLanguageClient)
+    private val controls by Dependency(ControlsAndShortcutsClient)
     private val serverVoice by Dependency(ServerVoiceClient)
     private val soundEffects by Dependency(SoundEffectsClient)
 
@@ -219,6 +230,12 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
                 if (setShared(ThemeSharedKeys.appTheme, action.theme)) haptics.play(Haptic.selection)
             is Action.AppearanceColorSchemeChanged ->
                 if (setShared(ThemeSharedKeys.appearanceColorScheme, action.scheme)) haptics.play(Haptic.selection)
+            is Action.WidgetTransparentBackgroundChanged -> {
+                if (setShared(ThemeSharedKeys.widgetTransparentBackground, action.on)) {
+                    haptics.play(Haptic.selection)
+                    return Reduced(state, Effect.run { HomeWidgets.redraw(dependency(AppContext)) })
+                }
+            }
             is Action.AppLanguageChanged -> {
                 val client = appLanguage
                 if (client.current() == action.locale) return Reduced(state)
@@ -237,9 +254,24 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
             is Action.SessionListShowsOpenChanged -> setShared(SharedKeys.sessionListShowsOpen, action.on)
             is Action.SessionListGroupingChanged ->
                 if (setShared(SharedKeys.sessionListGrouping, action.grouping)) haptics.play(Haptic.selection)
+            is Action.OpenAtLaunchChanged -> {
+                val choices = shared(SharedKeys.openAtLaunchChoices)
+                if (OpenAtLaunch.resolve(action.serverID, choices.value) != action.next) {
+                    choices.update { it + (action.serverID to action.next) }
+                    haptics.play(Haptic.selection)
+                }
+            }
             is Action.SessionListServerShownChanged -> {
                 val hidden = shared(SharedKeys.sessionListHiddenServerIDs).value
                 setShared(SharedKeys.sessionListHiddenServerIDs, if (action.on) hidden - action.serverID else hidden + action.serverID)
+            }
+            is Action.AddTileTapped -> {
+                val client = controls
+                return Reduced(state, Effect.run { client.addTile(action.tile) })
+            }
+            is Action.AddWidgetTapped -> {
+                val client = controls
+                return Reduced(state, Effect.run { client.addWidget(action.widget) })
             }
         }
         return Reduced(state, Effect.none())

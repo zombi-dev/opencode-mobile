@@ -6,6 +6,7 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
+import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
 import android.app.DownloadManager
@@ -62,6 +63,9 @@ class AgentFileViewerModel(
     private val seed: Bitmap? = null,
     private val images: AgentImageCache = dependency(AgentImageCache),
     private val previews: AgentImagePreviews = dependency(AgentImagePreviews),
+    private val client: OpenCodeClient = dependency(OpenCodeClient),
+    /** Where audio or video starts playing. */
+    private val startPositionMs: Long = 0,
 ) {
     /** The file's one identity across the transcript and the viewer. */
     private val identity: String? = if (reference.kind == AgentFileReference.Kind.Image) AgentImageCache.key(server, reference, directory) else null
@@ -134,7 +138,10 @@ class AgentFileViewerModel(
         @Volatile var released = false
     }
 
-    val target: AgentFileReference.Target? get() = reference.target(directory)
+    /** The server's home folder, asked for when the session folder can't place a `~/` path. */
+    private var serverHome: String? by mutableStateOf(null)
+
+    val target: AgentFileReference.Target? get() = reference.target(directory, serverHome)
 
     /** The open file's own folder: a document's relative links and images resolve against it. */
     val fileDirectory: String? get() = target?.let { deletingLastPathComponent(it.absolutePath) }
@@ -150,7 +157,7 @@ class AgentFileViewerModel(
                 val project = lastPathComponent(directory)
                 return if (parent == directory) project else project + parent.drop(directory.length)
             }
-            val home = AgentFileReference.home(this.directory)
+            val home = AgentFileReference.home(this.directory) ?: serverHome
             if (home != null && (parent == home || parent.startsWith("$home/"))) return "~" + parent.drop(home.length)
             return parent
         }
@@ -190,6 +197,19 @@ class AgentFileViewerModel(
         streamLoader = null
     }
 
+    /** Pauses the player and gives the audio back; [resume] takes it again. */
+    fun pause() {
+        ((phase as? Phase.Ready)?.content as? Content.Player)?.player?.pause()
+        releaseAudio()
+    }
+
+    /** Plays again from where it paused, or from the start once it ended. */
+    fun resume() {
+        val player = ((phase as? Phase.Ready)?.content as? Content.Player)?.player ?: return
+        if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
+        activate(player)
+    }
+
     /** The page is gone for good: frees the player and the PDF renderer. */
     fun release() {
         stop()
@@ -202,9 +222,13 @@ class AgentFileViewerModel(
     }
 
     private val original: AgentFileLoader.Original?
-        get() = AgentFileLoader.original(server, reference, directory)
+        get() = AgentFileLoader.original(server, reference, directory, serverHome)
 
     private suspend fun run(confirmed: Boolean) {
+        // A `~/` path outside a home-like session folder: the home of the server's default folder.
+        if (original == null && reference.isTildePath && serverHome == null) {
+            serverHome = AgentFileReference.home(client.defaultDirectory(server))
+        }
         val original = original
         if (original == null) {
             phase = Phase.Failed(AgentFileError.Unreadable)
@@ -371,8 +395,6 @@ class AgentFileViewerModel(
      */
     private fun play(player: ExoPlayer, localFile: File?) {
         ((phase as? Phase.Ready)?.content as? Content.Player)?.player?.takeIf { it !== player }?.release()
-        val audio = playbackAudio
-        val holder = audioHolder ?: AudioHolder().also { audioHolder = it }
         player.addListener(object : Player.Listener {
             override fun onPlayerError(error: PlaybackException) {
                 val cause = error.cause
@@ -382,8 +404,15 @@ class AgentFileViewerModel(
                 }
             }
         })
+        if (startPositionMs > 0) player.seekTo(startPositionMs)
         player.prepare()
         phase = Phase.Ready(Content.Player(player, reference.kind == AgentFileReference.Kind.Audio, localFile == null), localFile)
+        activate(player)
+    }
+
+    private fun activate(player: ExoPlayer) {
+        val audio = playbackAudio
+        val holder = audioHolder ?: AudioHolder().also { audioHolder = it }
         audio.perform {
             val active = if (holder.holder != null) {
                 true

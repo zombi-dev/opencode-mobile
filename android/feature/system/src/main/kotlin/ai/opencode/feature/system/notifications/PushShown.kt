@@ -70,7 +70,8 @@ data class PushShown(
             val text = if (resources.isEmpty()) summary else localized(R.string.system_push_permission_collapsed, summary, resources.first())
             val prompt = if (permission.action == "shell") "$ " else ""
             val code = resources.map { prompt + it }
-            var lines = 0
+            val message = permission.message
+            var lines = message?.let { wrappedLines(it, columns) } ?: 0
             var visible = 0
             for (item in code) {
                 if (lines < MAXIMUM_CODE_LINES) visible += 1
@@ -79,7 +80,7 @@ data class PushShown(
             val complete = permission.resourceCount == null || code.size >= permission.resourceCount
             val actions = mutableListOf<Action>()
             // A request that isn't shown in full can't be judged from the notification.
-            if (permission.truncated || !complete || lines > MAXIMUM_CODE_LINES) {
+            if (anything || permission.truncated || !complete || lines > MAXIMUM_CODE_LINES) {
                 actions += Action.Open
             } else {
                 if ("reject" in permission.decisions) actions += Action.Deny
@@ -91,7 +92,7 @@ data class PushShown(
                 kind = Kind.Permission,
                 title = title,
                 text = text,
-                expandedText = summary,
+                expandedText = if (message == null) summary else "$summary\n$message",
                 code = code.take(visible),
                 note = if (hidden > 0 && code.isNotEmpty()) localizedPlural(R.plurals.system_push_more, hidden, hidden) else null,
                 actions = actions,

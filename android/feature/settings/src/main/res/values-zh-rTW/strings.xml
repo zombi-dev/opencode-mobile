@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">外觀</string>
     <string name="settings_appearance_mode_header">模式</string>
     <string name="settings_appearance_theme">主題</string>
+    <string name="settings_appearance_widgets_header">小工具</string>
+    <string name="settings_appearance_widgets_transparent_background">小工具背景透明</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">主題</string>
@@ -85,6 +87,10 @@
     <string name="settings_sessions_list_header">工作階段清單</string>
     <string name="settings_sessions_group_by">分組依據</string>
     <string name="settings_sessions_open_sessions">已開啟的工作階段</string>
+    <string name="settings_sessions_open_at_launch">啟動時開啟</string>
+    <string name="settings_sessions_open_at_launch_new_session">新工作階段</string>
+    <string name="settings_sessions_open_at_launch_last_session">上次的工作階段</string>
+    <string name="settings_sessions_open_at_launch_footer">開啟應用程式，或離開一段時間後返回時顯示的內容。可在工作階段選單中使用「啟動時開啟」來指定工作階段。</string>
     <string name="settings_sessions_open_sessions_footer">「已開啟的工作階段」會將你開啟的工作階段保留在清單頂端，直到你將其關閉。</string>
     <string name="settings_sessions_servers_header">顯示工作階段來源</string>
     <string name="settings_sessions_servers_footer">工作階段清單也會顯示你其他伺服器的工作階段。開啟其中一個就會切換到該伺服器。</string>
@@ -234,6 +240,8 @@
     <string name="settings_voice_call_voice">音色</string>
     <string name="settings_voice_raise_to_talk">舉起通話</string>
     <string name="settings_voice_call_sounds">通話音效</string>
+    <string name="settings_voice_reply_language">回覆語言</string>
+    <string name="settings_voice_reply_language_automatic">自動</string>
     <string name="settings_voice_call_history">通話紀錄</string>
     <string name="settings_voice_edit_key_label">編輯你的 %1$s API 金鑰</string>
     <string name="settings_voice_key_verified">已驗證</string>
@@ -252,6 +260,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">最新消息</string>
+    <string name="settings_controls_title">控制項與捷徑</string>
+    <string name="settings_controls_add">新增</string>
+    <string name="settings_controls_quick_settings_header">快速設定</string>
+    <string name="settings_controls_quick_settings_footer">點一下方塊即可新增至快速設定。</string>
+    <string name="settings_controls_new_session_summary">開始新的工作階段。</string>
+    <string name="settings_controls_open_session_summary">開啟你上次檢視的工作階段。</string>
+    <string name="settings_controls_start_call_summary">在你上次檢視的工作階段中開始通話。</string>
+    <string name="settings_controls_widgets_header">小工具</string>
+    <string name="settings_controls_widgets_footer">點一下小工具即可新增至主畫面。</string>
+    <string name="settings_controls_shortcuts_header">捷徑</string>
+    <string name="settings_controls_app_shortcuts_title">應用程式捷徑</string>
+    <string name="settings_controls_app_shortcuts_summary">按住 OpenCode 圖示即可使用「新增工作階段」和最近使用的工作階段。</string>
+    <string name="settings_controls_share_title">分享</string>
+    <string name="settings_controls_share_summary">從「照片」、Chrome 或「檔案」分享，再選擇 OpenCode 即可傳送至工作階段。</string>
+    <string name="settings_controls_notification_settings">通知設定</string>
+    <string name="settings_controls_notifications_footer">在 Android 設定中開啟 OpenCode 的通知。</string>
     <string name="settings_developer_title">開發者</string>
     <string name="settings_app_version">版本 %1$s (%2$s)</string>
     <string name="settings_app_version_commit">版本 %1$s (%2$s) · %3$s</string>
@@ -314,4 +338,15 @@
     <string name="settings_pairing_point_camera">將相機對準 QR 碼</string>
     <string name="settings_pairing_paste_link">貼上配對連結</string>
     <string name="settings_pairing_computer_hint">在電腦上開啟 OpenCode 的「設定 → 配對」，或在終端機執行 %1$s。</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">連線診斷</string>
+    <string name="settings_diagnosis_footer">檢查這台%1$s的網路、DNS 與連接埠，找出無法連線的原因。</string>
+    <string name="settings_diagnosis_test_connection">測試連線</string>
+    <string name="settings_diagnosis_testing">測試連線中…</string>
+    <string name="settings_diagnosis_test_again">重新測試</string>
+    <string name="settings_diagnosis_scan_new_code">掃描新的 QR 碼</string>
+    <string name="settings_diagnosis_retry">重試連線</string>
+    <string name="settings_diagnosis_check_passed">通過</string>
+    <string name="settings_diagnosis_check_warning">警告</string>
+    <string name="settings_diagnosis_check_failed">失敗</string>
 </resources>

@@ -77,6 +77,7 @@
     <string name="session_unread">Nelasīta</string>
     <string name="session_mute">Apklusināt</string>
     <string name="session_muted">Apklusināta</string>
+    <string name="session_open_at_launch">Atvērt palaižot</string>
     <string name="session_compact">Saspiest</string>
     <string name="session_fork">Atzarot</string>
     <string name="session_toggle_on_description">Ieslēgts</string>
@@ -91,6 +92,7 @@
     <string name="session_sheet_cost">Izmaksas</string>
     <string name="session_sheet_media">Multivide</string>
     <string name="session_sheet_media_value">Faili un saites</string>
+    <string name="session_archive">Arhivēt</string>
     <string name="session_delete_session">Dzēst sesiju</string>
     <string name="session_rename_placeholder">Nosaukums</string>
     <string name="session_auto_rename">Automātiski pārdēvēt</string>
@@ -249,6 +251,7 @@
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">Atjauno savienojumu ar %1$s…</string>
+    <string name="session_call_reconnecting">Atjauno savienojumu…</string>
     <string name="session_server_connect_failed">Neizdevās pievienoties %1$s</string>
     <string name="session_server_sign_in_failed">Neizdevās pierakstīties %1$s</string>
     <string name="session_server_pair_again">Savienot pārī vēlreiz</string>
@@ -278,6 +281,7 @@
     <string name="session_undo_message_failed">Neizdevās atsaukt ziņu: %1$s</string>
     <string name="session_revert_failed">Neizdevās atjaunot</string>
     <string name="session_revert_failed_details">Neizdevās atjaunot: %1$s</string>
+    <string name="session_request_reply_refused">Serveris noraidīja šo atbildi</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Neizdevās pārdēvēt sesiju</string>
@@ -349,4 +353,25 @@
     <string name="session_media_loading_earlier">Notiek ielāde…</string>
     <string name="session_media_earlier_failed">Neizdevās ielādēt iepriekšējās ziņas. Pārbaudi savienojumu un mēģini vēlreiz.</string>
     <string name="session_media_earlier_nothing_new">Tikko ielādētajās ziņās nekā jauna nav. Iepriekšējās var saturēt vairāk.</string>
+    <!-- Session terminal -->
+    <string name="session_terminal_list">Termināļi</string>
+    <string name="session_terminal_new">Jauns terminālis</string>
+    <string name="session_terminal_end">Izbeigt termināli</string>
+    <string name="session_terminal_confirm">Izbeigt %1$s?</string>
+    <string name="session_terminal_warning">Tas apturēs čaulu un visas aktīvās komandas.</string>
+    <string name="session_terminal_keyboard">Rādīt tastatūru</string>
+    <string name="session_terminal_hide_keyboard">Slēpt tastatūru</string>
+    <string name="session_terminal_left">Bultiņa pa kreisi</string>
+    <string name="session_terminal_right">Bultiņa pa labi</string>
+    <string name="session_terminal_up">Bultiņa uz augšu</string>
+    <string name="session_terminal_down">Bultiņa uz leju</string>
+    <string name="session_terminal_expand">Izvērst termināli</string>
+    <string name="session_terminal_hide">Slēpt termināli</string>
+    <string name="session_terminal_lost">Savienojums zudis</string>
+    <string name="session_terminal_connecting">Veido savienojumu…</string>
+    <string name="session_terminal_unsupported">Šis serveris neatbalsta termināļus.</string>
+    <string name="session_terminal_empty">Šajā sesijā nav termināļu</string>
+    <string name="session_terminal_failed">Neizdevās ielādēt termināļus</string>
+    <string name="session_terminal_end_failed">Neizdevās izbeigt termināli</string>
+    <string name="session_terminal_create_failed">Neizdevās palaist termināli</string>
 </resources>

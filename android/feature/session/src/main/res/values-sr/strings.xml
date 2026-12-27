@@ -77,6 +77,7 @@
     <string name="session_unread">Непрочитано</string>
     <string name="session_mute">Утишај</string>
     <string name="session_muted">Утишано</string>
+    <string name="session_open_at_launch">Отвори при покретању</string>
     <string name="session_compact">Цомпацт</string>
     <string name="session_fork">Нова грана</string>
     <string name="session_toggle_on_description">Укључено</string>
@@ -91,6 +92,7 @@
     <string name="session_sheet_cost">Трошак</string>
     <string name="session_sheet_media">Медији</string>
     <string name="session_sheet_media_value">Датотеке и везе</string>
+    <string name="session_archive">Архивирај</string>
     <string name="session_delete_session">Избриши сесију</string>
     <string name="session_rename_placeholder">Наслов</string>
     <string name="session_auto_rename">Аутоматски преименуј</string>
@@ -249,6 +251,7 @@
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">Поновно повезивање са %1$s…</string>
+    <string name="session_call_reconnecting">Поновно повезивање…</string>
     <string name="session_server_connect_failed">Повезивање са %1$s није успело</string>
     <string name="session_server_sign_in_failed">Пријава на %1$s није успела</string>
     <string name="session_server_pair_again">Поново упари</string>
@@ -278,6 +281,7 @@
     <string name="session_undo_message_failed">Поништавање поруке није успело: %1$s</string>
     <string name="session_revert_failed">Враћање није успело</string>
     <string name="session_revert_failed_details">Враћање није успело: %1$s</string>
+    <string name="session_request_reply_refused">Сервер је одбио овај одговор</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Преименовање сесије није успело</string>
@@ -349,4 +353,25 @@
     <string name="session_media_loading_earlier">Учитавање…</string>
     <string name="session_media_earlier_failed">Учитавање ранијих порука није успело. Проверите везу и покушајте поново.</string>
     <string name="session_media_earlier_nothing_new">У управо учитаним порукама нема ничег новог. Раније можда имају више.</string>
+    <!-- Session terminal -->
+    <string name="session_terminal_list">Терминали</string>
+    <string name="session_terminal_new">Нови терминал</string>
+    <string name="session_terminal_end">Заврши терминал</string>
+    <string name="session_terminal_confirm">Завршити %1$s?</string>
+    <string name="session_terminal_warning">Ово зауставља shell и све покренуте команде.</string>
+    <string name="session_terminal_keyboard">Прикажи тастатуру</string>
+    <string name="session_terminal_hide_keyboard">Сакриј тастатуру</string>
+    <string name="session_terminal_left">Стрелица налево</string>
+    <string name="session_terminal_right">Стрелица надесно</string>
+    <string name="session_terminal_up">Стрелица нагоре</string>
+    <string name="session_terminal_down">Стрелица надоле</string>
+    <string name="session_terminal_expand">Прошири терминал</string>
+    <string name="session_terminal_hide">Сакриј терминал</string>
+    <string name="session_terminal_lost">Веза је изгубљена</string>
+    <string name="session_terminal_connecting">Повезивање…</string>
+    <string name="session_terminal_unsupported">Овај сервер не подржава терминале.</string>
+    <string name="session_terminal_empty">Нема терминала у овој сесији</string>
+    <string name="session_terminal_failed">Није могуће учитати терминале</string>
+    <string name="session_terminal_end_failed">Није могуће завршити терминал</string>
+    <string name="session_terminal_create_failed">Није могуће покренути терминал</string>
 </resources>

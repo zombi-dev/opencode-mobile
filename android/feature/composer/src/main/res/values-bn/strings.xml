@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_command">কমান্ড</string>
     <string name="composer_autocomplete_btw">পাশাপাশি একটি প্রশ্ন করুন</string>
     <string name="composer_autocomplete_connect">প্রদানকারী সংযুক্ত করুন</string>
+    <string name="composer_autocomplete_terminal">টার্মিনাল খুলুন</string>
     <string name="composer_autocomplete_no_matches">“%1$s”-এর সাথে কোনো মিল নেই</string>
     <string name="composer_autocomplete_skill_description">দক্ষতা, %1$s</string>
     <string name="composer_autocomplete_subagent_description">সাবএজেন্ট, %1$s</string>
@@ -183,7 +184,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode-এর মাইক্রোফোন ব্যবহারের অনুমতি বন্ধ। সেটিংসে চালু করুন।</string>
     <string name="composer_dictation_locale_unsupported">আপনার ভাষায় শ্রুতিলিখন এখনও উপলব্ধ নয়।</string>
     <string name="composer_dictation_audio_unavailable">শ্রুতিলিখনের জন্য অডিও সেশন শুরু করা যায়নি।</string>
-    <string name="composer_dictation_recognizer_failed">শ্রুতিলিখনকে লেখায় রূপান্তর করা যায়নি (ত্রুটি %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">শ্রুতিলিখনকে লেখায় রূপান্তর করা যায়নি</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">আপলোড হচ্ছে, %1$s</string>

@@ -292,10 +292,9 @@ private fun CommentField(field: TextFieldState, saved: String, onSave: () -> Uni
 }
 
 // In the composer's window the keys hear back first; overlay priority takes it before them.
-// Predictive back is API 33+: on Android 11-12 the panel can't intercept back.
 @Composable
 private fun CommentPanelBackHandler(enabled: Boolean, onBack: () -> Unit) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    if (Build.VERSION.SDK_INT < 33) return androidx.activity.compose.BackHandler(enabled, onBack)
     val activity = LocalContext.current.findActivity() ?: return
     val currentOnBack by rememberUpdatedState(onBack)
     DisposableEffect(activity, enabled) {

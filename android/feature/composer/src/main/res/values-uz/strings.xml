@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_command">Buyruq</string>
     <string name="composer_autocomplete_btw">Qo‘shimcha savol berish</string>
     <string name="composer_autocomplete_connect">Provayderni ulash</string>
+    <string name="composer_autocomplete_terminal">Terminalni ochish</string>
     <string name="composer_autocomplete_no_matches">“%1$s” uchun moslik topilmadi</string>
     <string name="composer_autocomplete_skill_description">Malaka, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>
@@ -183,7 +184,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode uchun mikrofonga ruxsat berilmagan. Sozlamalarda ruxsat bering.</string>
     <string name="composer_dictation_locale_unsupported">Tilingiz uchun ovozli kiritish hali mavjud emas.</string>
     <string name="composer_dictation_audio_unavailable">Ovozli kiritish audio sessiyani boshlay olmadi.</string>
-    <string name="composer_dictation_recognizer_failed">Ovozni matnga aylantirib bo‘lmadi (xato %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Ovozni matnga aylantirib bo‘lmadi</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Yuklanmoqda, %1$s</string>

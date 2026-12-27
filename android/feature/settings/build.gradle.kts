@@ -25,6 +25,7 @@ dependencies {
 // Pairing scanner (servers/): CameraX frames decoded by ZXing; the camera permission launcher.
 dependencies {
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.appcompat)
     implementation(libs.camerax.core)
     implementation(libs.camerax.camera2)
     implementation(libs.camerax.lifecycle)

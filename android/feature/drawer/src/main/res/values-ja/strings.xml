@@ -20,6 +20,7 @@
     <string name="drawer_delete_session_message">サーバーからセッションが削除され、すべてのクライアントで利用できなくなります。</string>
     <string name="drawer_new_session">新しいセッション</string>
     <string name="drawer_start_voice_call_description">音声通話を開始</string>
+    <string name="drawer_show_call_description">通話を表示</string>
 
     <!-- Keyboard shortcuts -->
     <string name="drawer_shortcuts_title">セッション</string>
@@ -142,6 +143,7 @@
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">%1$d件のセッションを削除できませんでした</item>
     </plurals>
+    <string name="drawer_rename_session_error">「%1$s」の名前を変更できませんでした</string>
     <string name="drawer_archive_error">「%1$s」をアーカイブできませんでした</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="other">%1$d件のセッションをアーカイブできませんでした</item>

@@ -13,6 +13,7 @@ data class OpenCodePermissionRequest(
     val save: List<String>? = null,
     val metadata: Map<String, OpenCodeJSONValue>? = null,
     val source: Source? = null,
+    val message: String? = null,
 ) {
     /** The tool call that asked, when a tool did. */
     @Serializable

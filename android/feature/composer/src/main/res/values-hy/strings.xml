@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_command">Հրաման</string>
     <string name="composer_autocomplete_btw">Կողմնակի հարց տալ</string>
     <string name="composer_autocomplete_connect">Միացնել մատակարար</string>
+    <string name="composer_autocomplete_terminal">Բացել տերմինալը</string>
     <string name="composer_autocomplete_no_matches">«%1$s»-ի համար համընկնումներ չկան</string>
     <string name="composer_autocomplete_skill_description">Հմտություն, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Ենթագործակալ, %1$s</string>
@@ -183,7 +184,7 @@
     <string name="composer_dictation_microphone_denied">OpenCode-ի համար խոսափողի հասանելիությունն անջատված է։ Միացրեք կարգավորումներում։</string>
     <string name="composer_dictation_locale_unsupported">Ձեր լեզվով թելադրումը դեռ հասանելի չէ։</string>
     <string name="composer_dictation_audio_unavailable">Չհաջողվեց սկսել թելադրման ձայնային նիստը։</string>
-    <string name="composer_dictation_recognizer_failed">Չհաջողվեց թելադրումը տեքստի վերածել (սխալ՝ %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Չհաջողվեց թելադրումը տեքստի վերածել</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Վերբեռնվում է, %1$s</string>

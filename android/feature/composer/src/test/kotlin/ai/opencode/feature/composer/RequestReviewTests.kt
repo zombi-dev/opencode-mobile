@@ -3,6 +3,7 @@ package ai.opencode.feature.composer
 import ai.opencode.core.ui.OpenCodeAppTheme
 import ai.opencode.server.model.OpenCodeFormOption
 import ai.opencode.server.model.OpenCodeFormValue
+import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodePermissionReply
 import ai.opencode.server.model.OpenCodePermissionRequest
 import android.os.Looper
@@ -27,6 +28,17 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class RequestReviewTests {
+    @Test fun wildcardPermissionsShowTheActualArguments() {
+        val input = OpenCodeJSONValue.Object(mapOf("to" to OpenCodeJSONValue.Str("dev@example.org")))
+        val request = OpenCodePermissionRequest("p", "s", "mail_send", listOf("*"), metadata = mapOf("input" to input))
+        assertEquals("to: dev@example.org", request.argumentsPreview(null))
+        assertEquals("to: dev@example.org", request.copy(metadata = null).argumentsPreview(input))
+        assertEquals(null, request.copy(resources = listOf("/project")).argumentsPreview(input))
+        val large = OpenCodeJSONValue.Object(mapOf("body" to OpenCodeJSONValue.Str("x".repeat(100_000))))
+        val preview = request.copy(metadata = null).argumentsPreview(large)!!
+        assertTrue(preview.length < 2_100 && "…" in preview)
+    }
+
     // MARK: Reading answers
 
     @Test fun dockAnswersReadOtherAndReadiness() {

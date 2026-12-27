@@ -5,6 +5,7 @@ import ai.opencode.core.experiments.key
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.NewSessionStart
 import ai.opencode.core.sharing.SessionListGrouping
+import ai.opencode.core.sharing.OpenAtLaunch
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.sharing.shared
@@ -12,6 +13,7 @@ import ai.opencode.core.store.observe
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.AgentDisplayName
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -73,8 +75,31 @@ fun SessionsSettingsView(store: SettingsStore) {
         }
         NewSessionStart.RecentProject -> stringResource(R.string.settings_sessions_start_in_recent_project_footer)
     }
+    val openAtLaunchChoices by remember { shared(SharedKeys.openAtLaunchChoices).flow }.collectAsState()
+    val openAtLaunchTitle by store.observe { it.openAtLaunchTitle }
+    val openAtLaunchFooter = stringResource(R.string.settings_sessions_open_at_launch_footer)
+    val newSession = stringResource(R.string.settings_sessions_open_at_launch_new_session)
+    val lastSession = stringResource(R.string.settings_sessions_open_at_launch_last_session)
 
     SettingsPageScaffold(title = stringResource(R.string.settings_sessions_title), store = store) {
+        val serverID = currentServerID
+        if (serverID != null) {
+            settingsSection(key = "open-at-launch", footer = footerText(openAtLaunchFooter)) {
+                val choice = OpenAtLaunch.resolve(serverID, openAtLaunchChoices)
+                val options = buildList {
+                    add(SettingsMenuOption<OpenAtLaunch>(OpenAtLaunch.NewSession, newSession))
+                    add(SettingsMenuOption<OpenAtLaunch>(OpenAtLaunch.LastSession, lastSession))
+                    if (choice is OpenAtLaunch.Session) add(SettingsMenuOption<OpenAtLaunch>(choice, openAtLaunchTitle ?: stringResource(R.string.settings_sessions_open_at_launch)))
+                }
+                SettingsMenuRow(
+                    title = stringResource(R.string.settings_sessions_open_at_launch),
+                    value = options.first { it.value == choice }.title,
+                    selection = choice,
+                    options = options,
+                    onSelect = { send(HomeSettingsFeature.Action.OpenAtLaunchChanged(serverID, it)) },
+                )
+            }
+        }
         settingsSection(key = "return", header = composerHeader) {
             SettingsToggleRow(
                 stringResource(R.string.settings_sessions_return_key_sends),
@@ -92,13 +117,15 @@ fun SessionsSettingsView(store: SettingsStore) {
                 onCheckedChange = { send(HomeSettingsFeature.Action.DictationChanged(it)) },
             )
         }
-        settingsSection(key = "send-voice-as-audio", footer = footerText(audioFooter)) {
-            SettingsToggleRow(
-                stringResource(R.string.settings_sessions_send_voice_as_audio),
-                checked = sendVoiceAsAudio,
-                onCheckedChange = { send(HomeSettingsFeature.Action.SendVoiceAsAudioChanged(it)) },
-                enabled = dictation,
-            )
+        if (Build.VERSION.SDK_INT >= 33) {
+            settingsSection(key = "send-voice-as-audio", footer = footerText(audioFooter)) {
+                SettingsToggleRow(
+                    stringResource(R.string.settings_sessions_send_voice_as_audio),
+                    checked = sendVoiceAsAudio,
+                    onCheckedChange = { send(HomeSettingsFeature.Action.SendVoiceAsAudioChanged(it)) },
+                    enabled = dictation,
+                )
+            }
         }
         settingsSection(key = "transcript", header = transcriptHeader) {
             VerbosityRow(verbosity) { send(HomeSettingsFeature.Action.TranscriptVerbosityChanged(it)) }

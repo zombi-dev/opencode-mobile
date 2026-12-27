@@ -185,4 +185,6 @@
     <string name="drawer_appearance_preview_change_scroll">حفظ موقعیت اسکرول هم‌زمان با آمدن متن.</string>
     <string name="drawer_appearance_preview_change_tools">خوانا کردن **پیشرفت ابزار** در یک نگاه.</string>
     <string name="drawer_notifications_change_error">تغییر اعلان‌ها ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="drawer_show_call_description">نمایش تماس</string>
+    <string name="drawer_rename_session_error">تغییر نام «%1$s» ممکن نشد</string>
 </resources>

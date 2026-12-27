@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Appearance</string>
     <string name="settings_appearance_mode_header">Mode</string>
     <string name="settings_appearance_theme">Theme</string>
+    <string name="settings_appearance_widgets_header">Widgets</string>
+    <string name="settings_appearance_widgets_transparent_background">Transparent Widget Background</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Themes</string>
@@ -88,6 +90,10 @@
     <string name="settings_sessions_list_header">Session List</string>
     <string name="settings_sessions_group_by">Group By</string>
     <string name="settings_sessions_open_sessions">Open Sessions</string>
+    <string name="settings_sessions_open_at_launch">Open at Launch</string>
+    <string name="settings_sessions_open_at_launch_new_session">New Session</string>
+    <string name="settings_sessions_open_at_launch_last_session">Last Session</string>
+    <string name="settings_sessions_open_at_launch_footer">What the app shows when you open it, or come back after time away. Choose a session with Open at Launch in its menu.</string>
     <string name="settings_sessions_open_sessions_footer">Open Sessions keeps the sessions you open at the top of the list until you close them.</string>
     <string name="settings_sessions_servers_header">Show Sessions From</string>
     <string name="settings_sessions_servers_footer">The session list also shows sessions from your other servers. Opening one switches to its server.</string>
@@ -244,6 +250,8 @@
     <string name="settings_voice_call_voice">Voice</string>
     <string name="settings_voice_raise_to_talk">Raise to Talk</string>
     <string name="settings_voice_call_sounds">Call Sounds</string>
+    <string name="settings_voice_reply_language">Reply Language</string>
+    <string name="settings_voice_reply_language_automatic">Automatic</string>
     <string name="settings_voice_call_history">Call History</string>
     <string name="settings_voice_edit_key_label">Edit your %1$s API key</string>
     <string name="settings_voice_key_verified">Verified</string>
@@ -263,6 +271,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">What’s New</string>
+    <string name="settings_controls_title">Controls &amp; Shortcuts</string>
+    <string name="settings_controls_add">Add</string>
+    <string name="settings_controls_quick_settings_header">Quick Settings</string>
+    <string name="settings_controls_quick_settings_footer">Tap a tile to add it to Quick Settings.</string>
+    <string name="settings_controls_new_session_summary">Starts a new session.</string>
+    <string name="settings_controls_open_session_summary">Opens the session you last viewed.</string>
+    <string name="settings_controls_start_call_summary">Starts a call in the session you last viewed.</string>
+    <string name="settings_controls_widgets_header">Widgets</string>
+    <string name="settings_controls_widgets_footer">Tap a widget to add it to your home screen.</string>
+    <string name="settings_controls_shortcuts_header">Shortcuts</string>
+    <string name="settings_controls_app_shortcuts_title">App Shortcuts</string>
+    <string name="settings_controls_app_shortcuts_summary">Touch and hold the OpenCode icon for New Session and recent sessions.</string>
+    <string name="settings_controls_share_title">Share</string>
+    <string name="settings_controls_share_summary">Share from Photos, Chrome or Files, then choose OpenCode to send it to a session.</string>
+    <string name="settings_controls_notification_settings">Notification Settings</string>
+    <string name="settings_controls_notifications_footer">Opens OpenCode’s notifications in Android Settings.</string>
     <string name="settings_developer_title">Developer</string>
     <string name="settings_app_version">Version %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Version %1$s (%2$s) · %3$s</string>
@@ -329,4 +353,14 @@
     <string name="settings_pairing_point_camera">Point your camera at the QR code</string>
     <string name="settings_pairing_paste_link">Paste Pairing Link</string>
     <string name="settings_pairing_computer_hint">On your computer, open OpenCode’s Settings → Pairing, or run %1$s in a terminal.</string>
-</resources>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Connection Diagnostics</string>
+    <string name="settings_diagnosis_footer">Checks this %1$s’s network, DNS, and port to find what’s stopping the connection.</string>
+    <string name="settings_diagnosis_test_connection">Test Connection</string>
+    <string name="settings_diagnosis_testing">Testing Connection…</string>
+    <string name="settings_diagnosis_test_again">Run Test Again</string>
+    <string name="settings_diagnosis_scan_new_code">Scan a New QR Code</string>
+    <string name="settings_diagnosis_retry">Retry Connection</string>
+    <string name="settings_diagnosis_check_passed">Passed</string>
+    <string name="settings_diagnosis_check_warning">Warning</string>
+    <string name="settings_diagnosis_check_failed">Failed</string></resources>

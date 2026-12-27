@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">מראה</string>
     <string name="settings_appearance_mode_header">מצב</string>
     <string name="settings_appearance_theme">ערכת נושא</string>
+    <string name="settings_appearance_widgets_header">ווידג\'טים</string>
+    <string name="settings_appearance_widgets_transparent_background">רקע ווידג\'ט שקוף</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">ערכות נושא</string>
@@ -242,6 +244,8 @@
     <string name="settings_voice_call_voice">קול</string>
     <string name="settings_voice_raise_to_talk">הרם כדי לדבר</string>
     <string name="settings_voice_call_sounds">צלילי שיחה</string>
+    <string name="settings_voice_reply_language">שפת התגובה</string>
+    <string name="settings_voice_reply_language_automatic">אוטומטי</string>
     <string name="settings_voice_call_history">היסטוריית שיחות</string>
     <string name="settings_voice_edit_key_label">ערוך את מפתח ה-API שלך ל-%1$s</string>
     <string name="settings_voice_key_verified">מאומת</string>
@@ -324,4 +328,34 @@
     <string name="settings_pairing_point_camera">כוון את המצלמה אל קוד ה-QR</string>
     <string name="settings_pairing_paste_link">הדבק קישור צימוד</string>
     <string name="settings_pairing_computer_hint">במחשב שלך, פתח את הגדרות ← צימוד ב-OpenCode, או הרץ %1$s במסוף.</string>
+    <string name="settings_sessions_open_at_launch">פתיחה בהפעלה</string>
+    <string name="settings_sessions_open_at_launch_new_session">הפעלה חדשה</string>
+    <string name="settings_sessions_open_at_launch_last_session">ההפעלה האחרונה</string>
+    <string name="settings_sessions_open_at_launch_footer">מה יוצג בפתיחת היישום או בחזרה אליו לאחר זמן מה. לבחירת הפעלה בחרו באפשרות „פתיחה בהפעלה” בתפריט שלה.</string>
+    <string name="settings_controls_title">פקדים וקיצורי דרך</string>
+    <string name="settings_controls_add">הוסף</string>
+    <string name="settings_controls_quick_settings_header">הגדרות מהירות</string>
+    <string name="settings_controls_quick_settings_footer">להוספת אריח להגדרות המהירות הקישו עליו.</string>
+    <string name="settings_controls_new_session_summary">מתחיל הפעלה חדשה.</string>
+    <string name="settings_controls_open_session_summary">פותח את ההפעלה האחרונה שראיתם.</string>
+    <string name="settings_controls_start_call_summary">מתחיל שיחה בהפעלה האחרונה שראיתם.</string>
+    <string name="settings_controls_widgets_header">ווידג\'טים</string>
+    <string name="settings_controls_widgets_footer">להוספת ווידג׳ט למסך הבית הקישו עליו.</string>
+    <string name="settings_controls_shortcuts_header">קיצורי דרך</string>
+    <string name="settings_controls_app_shortcuts_title">קיצורי דרך ליישום</string>
+    <string name="settings_controls_app_shortcuts_summary">לחצו לחיצה ארוכה על סמל OpenCode להפעלה חדשה ולהפעלות האחרונות.</string>
+    <string name="settings_controls_share_title">שתף</string>
+    <string name="settings_controls_share_summary">שתפו מתמונות, מ־Chrome או מקבצים ובחרו ב־OpenCode לשליחה להפעלה.</string>
+    <string name="settings_controls_notification_settings">הגדרות התראות</string>
+    <string name="settings_controls_notifications_footer">פותח את התראות OpenCode בהגדרות Android.</string>
+    <string name="settings_diagnosis_header">אבחון החיבור</string>
+    <string name="settings_diagnosis_footer">בדיקת הרשת, ה־DNS והיציאה במכשיר הזה (%1$s) לאיתור בעיית החיבור.</string>
+    <string name="settings_diagnosis_test_connection">בדיקת חיבור</string>
+    <string name="settings_diagnosis_testing">בודק את החיבור…</string>
+    <string name="settings_diagnosis_test_again">בדיקה חוזרת</string>
+    <string name="settings_diagnosis_scan_new_code">סריקת קוד QR חדש</string>
+    <string name="settings_diagnosis_retry">ניסיון חיבור חוזר</string>
+    <string name="settings_diagnosis_check_passed">עבר בהצלחה</string>
+    <string name="settings_diagnosis_check_warning">אזהרה</string>
+    <string name="settings_diagnosis_check_failed">נכשל</string>
 </resources>

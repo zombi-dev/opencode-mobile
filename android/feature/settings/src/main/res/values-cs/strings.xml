@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Vzhled</string>
     <string name="settings_appearance_mode_header">Režim</string>
     <string name="settings_appearance_theme">Téma</string>
+    <string name="settings_appearance_widgets_header">Widgety</string>
+    <string name="settings_appearance_widgets_transparent_background">Průhledné pozadí widgetů</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Témata</string>
@@ -88,6 +90,10 @@
     <string name="settings_sessions_list_header">Seznam relací</string>
     <string name="settings_sessions_group_by">Seskupit podle</string>
     <string name="settings_sessions_open_sessions">Otevřené relace</string>
+    <string name="settings_sessions_open_at_launch">Otevřít při spuštění</string>
+    <string name="settings_sessions_open_at_launch_new_session">Nová relace</string>
+    <string name="settings_sessions_open_at_launch_last_session">Poslední relace</string>
+    <string name="settings_sessions_open_at_launch_footer">Co aplikace zobrazí, když ji otevřete nebo se po delší době vrátíte. Relaci vyberete volbou Otevřít při spuštění v její nabídce.</string>
     <string name="settings_sessions_open_sessions_footer">Funkce Otevřené relace ponechá relace, které otevřete, nahoře v seznamu, dokud je nezavřete.</string>
     <string name="settings_sessions_servers_header">Zobrazit relace ze serverů</string>
     <string name="settings_sessions_servers_footer">Seznam relací zobrazuje i relace z vašich ostatních serverů. Když některou otevřete, přepnete se na její server.</string>
@@ -246,6 +252,8 @@
     <string name="settings_voice_call_voice">Hlas</string>
     <string name="settings_voice_raise_to_talk">Přiložením zahájit hovor</string>
     <string name="settings_voice_call_sounds">Zvuky hovorů</string>
+    <string name="settings_voice_reply_language">Jazyk odpovědí</string>
+    <string name="settings_voice_reply_language_automatic">Automaticky</string>
     <string name="settings_voice_call_history">Historie hovorů</string>
     <string name="settings_voice_edit_key_label">Upravit váš API klíč pro %1$s</string>
     <string name="settings_voice_key_verified">Ověřeno</string>
@@ -264,6 +272,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Co je nového</string>
+    <string name="settings_controls_title">Ovládání a zkratky</string>
+    <string name="settings_controls_add">Přidat</string>
+    <string name="settings_controls_quick_settings_header">Rychlé nastavení</string>
+    <string name="settings_controls_quick_settings_footer">Klepnutím na dlaždici ji přidáte do rychlého nastavení.</string>
+    <string name="settings_controls_new_session_summary">Zahájí novou relaci.</string>
+    <string name="settings_controls_open_session_summary">Otevře naposledy zobrazenou relaci.</string>
+    <string name="settings_controls_start_call_summary">Zahájí hovor v naposledy zobrazené relaci.</string>
+    <string name="settings_controls_widgets_header">Widgety</string>
+    <string name="settings_controls_widgets_footer">Klepnutím na widget ho přidáte na plochu.</string>
+    <string name="settings_controls_shortcuts_header">Zkratky</string>
+    <string name="settings_controls_app_shortcuts_title">Zkratky aplikace</string>
+    <string name="settings_controls_app_shortcuts_summary">Podržením ikony OpenCode zobrazíte možnost Nová relace a nedávné relace.</string>
+    <string name="settings_controls_share_title">Sdílet</string>
+    <string name="settings_controls_share_summary">Sdílejte z aplikací Fotografie, Chrome nebo Soubory a vyberte OpenCode k odeslání do relace.</string>
+    <string name="settings_controls_notification_settings">Nastavení oznámení</string>
+    <string name="settings_controls_notifications_footer">Otevře oznámení OpenCode v nastavení Androidu.</string>
     <string name="settings_developer_title">Pro vývojáře</string>
     <string name="settings_app_version">Verze %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Verze %1$s (%2$s) · %3$s</string>
@@ -329,4 +353,15 @@
     <string name="settings_pairing_point_camera">Namiřte fotoaparát na QR kód</string>
     <string name="settings_pairing_paste_link">Vložit párovací odkaz</string>
     <string name="settings_pairing_computer_hint">Na počítači otevřete v OpenCode Nastavení → Párování nebo v terminálu spusťte %1$s.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Diagnostika připojení</string>
+    <string name="settings_diagnosis_footer">Zkontroluje síť, DNS a port pro %1$s a zjistí, co brání připojení.</string>
+    <string name="settings_diagnosis_test_connection">Otestovat připojení</string>
+    <string name="settings_diagnosis_testing">Testování připojení…</string>
+    <string name="settings_diagnosis_test_again">Spustit test znovu</string>
+    <string name="settings_diagnosis_scan_new_code">Naskenovat nový QR kód</string>
+    <string name="settings_diagnosis_retry">Znovu se připojit</string>
+    <string name="settings_diagnosis_check_passed">V pořádku</string>
+    <string name="settings_diagnosis_check_warning">Varování</string>
+    <string name="settings_diagnosis_check_failed">Nepodařilo se</string>
 </resources>

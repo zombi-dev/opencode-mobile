@@ -315,4 +315,5 @@
         <item quantity="many">%1$s تعليقًا</item>
         <item quantity="other">%1$s تعليق</item>
     </plurals>
+    <string name="transcript_task_in_progress_description">قيد التنفيذ</string>
 </resources>

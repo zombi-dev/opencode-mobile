@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Aspect</string>
     <string name="settings_appearance_mode_header">Mod</string>
     <string name="settings_appearance_theme">Temă</string>
+    <string name="settings_appearance_widgets_header">Widget-uri</string>
+    <string name="settings_appearance_widgets_transparent_background">Fundal de widget transparent</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teme</string>
@@ -87,6 +89,10 @@
     <string name="settings_sessions_list_header">Listă de sesiuni</string>
     <string name="settings_sessions_group_by">Grupează după</string>
     <string name="settings_sessions_open_sessions">Sesiuni deschise</string>
+    <string name="settings_sessions_open_at_launch">Deschide la pornire</string>
+    <string name="settings_sessions_open_at_launch_new_session">Sesiune nouă</string>
+    <string name="settings_sessions_open_at_launch_last_session">Ultima sesiune</string>
+    <string name="settings_sessions_open_at_launch_footer">Ce afișează aplicația când o deschizi sau când revii după un timp. Alege o sesiune cu „Deschide la pornire” din meniul ei.</string>
     <string name="settings_sessions_open_sessions_footer">„Sesiuni deschise” păstrează sesiunile pe care le deschizi în partea de sus a listei până le închizi.</string>
     <string name="settings_sessions_servers_header">Afișează sesiuni de pe</string>
     <string name="settings_sessions_servers_footer">Lista de sesiuni afișează și sesiuni de pe celelalte servere ale tale. Când deschizi una, treci pe serverul ei.</string>
@@ -242,6 +248,8 @@
     <string name="settings_voice_call_voice">Voce</string>
     <string name="settings_voice_raise_to_talk">Ridică pentru a vorbi</string>
     <string name="settings_voice_call_sounds">Sunete de apel</string>
+    <string name="settings_voice_reply_language">Limba răspunsului</string>
+    <string name="settings_voice_reply_language_automatic">Automat</string>
     <string name="settings_voice_call_history">Istoric apeluri</string>
     <string name="settings_voice_edit_key_label">Editează cheia API pentru %1$s</string>
     <string name="settings_voice_key_verified">Verificată</string>
@@ -260,6 +268,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Noutăți</string>
+    <string name="settings_controls_title">Comenzi și scurtături</string>
+    <string name="settings_controls_add">Adaugă</string>
+    <string name="settings_controls_quick_settings_header">Setări rapide</string>
+    <string name="settings_controls_quick_settings_footer">Atinge un buton rapid pentru a-l adăuga în Setări rapide.</string>
+    <string name="settings_controls_new_session_summary">Pornește o sesiune nouă.</string>
+    <string name="settings_controls_open_session_summary">Deschide ultima sesiune vizualizată.</string>
+    <string name="settings_controls_start_call_summary">Pornește un apel în ultima sesiune vizualizată.</string>
+    <string name="settings_controls_widgets_header">Widgeturi</string>
+    <string name="settings_controls_widgets_footer">Atinge un widget pentru a-l adăuga pe ecranul de pornire.</string>
+    <string name="settings_controls_shortcuts_header">Scurtături</string>
+    <string name="settings_controls_app_shortcuts_title">Scurtături ale aplicației</string>
+    <string name="settings_controls_app_shortcuts_summary">Atinge lung pictograma OpenCode pentru Sesiune nouă și sesiunile recente.</string>
+    <string name="settings_controls_share_title">Distribuie</string>
+    <string name="settings_controls_share_summary">Distribuie din Fotografii, Chrome sau Fișiere, apoi alege OpenCode pentru a trimite într-o sesiune.</string>
+    <string name="settings_controls_notification_settings">Setări de notificări</string>
+    <string name="settings_controls_notifications_footer">Deschide notificările OpenCode în setările Android.</string>
     <string name="settings_developer_title">Dezvoltator</string>
     <string name="settings_app_version">Versiunea %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versiunea %1$s (%2$s) · %3$s</string>
@@ -324,4 +348,15 @@
     <string name="settings_pairing_point_camera">Îndreaptă camera spre codul QR</string>
     <string name="settings_pairing_paste_link">Lipește linkul de asociere</string>
     <string name="settings_pairing_computer_hint">Pe computer, deschide Setări → Asociere în OpenCode sau rulează %1$s într-un terminal.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Diagnosticare conexiune</string>
+    <string name="settings_diagnosis_footer">Verifică rețeaua, DNS-ul și portul pentru %1$s ca să afle ce blochează conexiunea.</string>
+    <string name="settings_diagnosis_test_connection">Testează conexiunea</string>
+    <string name="settings_diagnosis_testing">Se testează conexiunea…</string>
+    <string name="settings_diagnosis_test_again">Rulează testul din nou</string>
+    <string name="settings_diagnosis_scan_new_code">Scanează un cod QR nou</string>
+    <string name="settings_diagnosis_retry">Reîncearcă conexiunea</string>
+    <string name="settings_diagnosis_check_passed">Reușit</string>
+    <string name="settings_diagnosis_check_warning">Avertisment</string>
+    <string name="settings_diagnosis_check_failed">Eroare</string>
 </resources>

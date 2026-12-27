@@ -22,6 +22,7 @@
     <string name="drawer_delete_session_message">Sesija tiks dzēsta no servera visiem klientiem.</string>
     <string name="drawer_new_session">Jauna sesija</string>
     <string name="drawer_start_voice_call_description">Sākt balss zvanu</string>
+    <string name="drawer_show_call_description">Rādīt zvanu</string>
 
     <!-- Keyboard shortcuts -->
     <string name="drawer_shortcuts_title">Sesijas</string>
@@ -152,6 +153,7 @@
         <item quantity="one">Neizdevās dzēst %1$d sesiju</item>
         <item quantity="other">Neizdevās dzēst %1$d sesijas</item>
     </plurals>
+    <string name="drawer_rename_session_error">Neizdevās pārdēvēt “%1$s”</string>
     <string name="drawer_archive_error">Neizdevās arhivēt “%1$s”</string>
     <plurals name="drawer_archive_sessions_error">
         <item quantity="zero">Neizdevās arhivēt %1$d sesiju</item>

@@ -4,6 +4,8 @@
     <string name="settings_appearance_title">Pamja e jashtme</string>
     <string name="settings_appearance_mode_header">Modaliteti</string>
     <string name="settings_appearance_theme">Tema</string>
+    <string name="settings_appearance_widgets_header">Xheget</string>
+    <string name="settings_appearance_widgets_transparent_background">Fondi transparent i xhegut</string>
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Temat</string>
@@ -86,6 +88,10 @@
     <string name="settings_sessions_list_header">Lista e sesioneve</string>
     <string name="settings_sessions_group_by">Grupo sipas</string>
     <string name="settings_sessions_open_sessions">Sesionet e hapura</string>
+    <string name="settings_sessions_open_at_launch">Hap në nisje</string>
+    <string name="settings_sessions_open_at_launch_new_session">Sesion i ri</string>
+    <string name="settings_sessions_open_at_launch_last_session">Sesioni i fundit</string>
+    <string name="settings_sessions_open_at_launch_footer">Çfarë tregon aplikacioni kur e hap ose kthehesh pas një kohe. Zgjidh një sesion me \"Hap në nisje\" në menynë e tij.</string>
     <string name="settings_sessions_open_sessions_footer">“Sesionet e hapura” i mban në krye të listës sesionet që hap, derisa t\'i mbyllësh.</string>
     <string name="settings_sessions_servers_header">Trego sesionet nga</string>
     <string name="settings_sessions_servers_footer">Lista e sesioneve tregon edhe sesione nga serverët e tu të tjerë. Kur hap një sesion, kalon te serveri i tij.</string>
@@ -238,6 +244,8 @@
     <string name="settings_voice_call_voice">Zëri</string>
     <string name="settings_voice_raise_to_talk">Ngrije për të folur</string>
     <string name="settings_voice_call_sounds">Tingujt e thirrjeve</string>
+    <string name="settings_voice_reply_language">Gjuha e përgjigjes</string>
+    <string name="settings_voice_reply_language_automatic">Automatik</string>
     <string name="settings_voice_call_history">Historiku i thirrjeve</string>
     <string name="settings_voice_edit_key_label">Redakto tastin tënd API për %1$s</string>
     <string name="settings_voice_key_verified">I verifikuar</string>
@@ -256,6 +264,22 @@
 
     <!-- Settings root -->
     <string name="settings_whats_new_title">Çfarë ka të re</string>
+    <string name="settings_controls_title">Kontrollet dhe shkurtoret</string>
+    <string name="settings_controls_add">Shto</string>
+    <string name="settings_controls_quick_settings_header">Cilësimet e shpejta</string>
+    <string name="settings_controls_quick_settings_footer">Prek një buton për ta shtuar te Cilësimet e shpejta.</string>
+    <string name="settings_controls_new_session_summary">Nis një sesion të ri.</string>
+    <string name="settings_controls_open_session_summary">Hap sesionin që pe së fundi.</string>
+    <string name="settings_controls_start_call_summary">Nis një thirrje në sesionin që pe së fundi.</string>
+    <string name="settings_controls_widgets_header">Miniaplikacionet</string>
+    <string name="settings_controls_widgets_footer">Prek një miniaplikacion për ta shtuar në ekranin bazë.</string>
+    <string name="settings_controls_shortcuts_header">Shkurtoret</string>
+    <string name="settings_controls_app_shortcuts_title">Shkurtoret e aplikacionit</string>
+    <string name="settings_controls_app_shortcuts_summary">Prek dhe mbaj shtypur ikonën e OpenCode për “Sesion i ri” dhe sesionet e fundit.</string>
+    <string name="settings_controls_share_title">Ndaj</string>
+    <string name="settings_controls_share_summary">Ndaj nga Fotot, Chrome ose Skedarët, pastaj zgjidh OpenCode për ta dërguar në një sesion.</string>
+    <string name="settings_controls_notification_settings">Cilësimet e njoftimeve</string>
+    <string name="settings_controls_notifications_footer">Hap njoftimet e OpenCode në Cilësimet e Android.</string>
     <string name="settings_developer_title">Zhvilluesi</string>
     <string name="settings_app_version">Versioni %1$s (%2$s)</string>
     <string name="settings_app_version_commit">Versioni %1$s (%2$s) · %3$s</string>
@@ -319,4 +343,15 @@
     <string name="settings_pairing_point_camera">Drejto kamerën nga kodi QR</string>
     <string name="settings_pairing_paste_link">Ngjit lidhjen e çiftimit</string>
     <string name="settings_pairing_computer_hint">Në kompjuterin tënd, hap Cilësimet → Çiftimi në OpenCode, ose ekzekuto %1$s në një terminal.</string>
+    <!-- Connection diagnosis: the error card's checks and Settings › Server's opt-in test. -->
+    <string name="settings_diagnosis_header">Diagnostika e lidhjes</string>
+    <string name="settings_diagnosis_footer">Kontrollon rrjetin, DNS-në dhe portën për këtë %1$s për të gjetur çfarë po e pengon lidhjen.</string>
+    <string name="settings_diagnosis_test_connection">Testo lidhjen</string>
+    <string name="settings_diagnosis_testing">Po testohet lidhja…</string>
+    <string name="settings_diagnosis_test_again">Testo sërish</string>
+    <string name="settings_diagnosis_scan_new_code">Skano një kod të ri QR</string>
+    <string name="settings_diagnosis_retry">Provo sërish lidhjen</string>
+    <string name="settings_diagnosis_check_passed">Kaloi</string>
+    <string name="settings_diagnosis_check_warning">Paralajmërim</string>
+    <string name="settings_diagnosis_check_failed">Dështoi</string>
 </resources>

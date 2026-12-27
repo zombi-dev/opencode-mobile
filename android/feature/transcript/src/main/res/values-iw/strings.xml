@@ -258,4 +258,5 @@
         <item quantity="two">%1$s תגובות</item>
         <item quantity="other">%1$s תגובות</item>
     </plurals>
+    <string name="transcript_task_in_progress_description">בתהליך</string>
 </resources>

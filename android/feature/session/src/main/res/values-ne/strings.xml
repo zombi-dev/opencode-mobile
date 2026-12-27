@@ -77,6 +77,7 @@
     <string name="session_unread">नपढिएका</string>
     <string name="session_mute">सूचना बन्द गर्नुहोस्</string>
     <string name="session_muted">सूचना बन्द गरिएका</string>
+    <string name="session_open_at_launch">सुरुमा खोल्नुहोस्</string>
     <string name="session_compact">सङ्क्षिप्त</string>
     <string name="session_fork">फोर्क</string>
     <string name="session_toggle_on_description">चालु</string>
@@ -91,6 +92,7 @@
     <string name="session_sheet_cost">खर्च</string>
     <string name="session_sheet_media">मिडिया</string>
     <string name="session_sheet_media_value">फाइलहरू र लिङ्कहरू</string>
+    <string name="session_archive">अभिलेख</string>
     <string name="session_delete_session">सत्र मेटाउनुहोस्</string>
     <string name="session_rename_placeholder">शीर्षक</string>
     <string name="session_auto_rename">स्वतः पुन: नामाकरण</string>
@@ -241,6 +243,7 @@
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">%1$s मा फेरि जडान गर्दै…</string>
+    <string name="session_call_reconnecting">फेरि जडान गर्दै…</string>
     <string name="session_server_connect_failed">%1$s मा जडान गर्न सकिएन</string>
     <string name="session_server_sign_in_failed">%1$s मा साइन इन गर्न सकिएन</string>
     <string name="session_server_pair_again">फेरि जोड्ने</string>
@@ -270,6 +273,7 @@
     <string name="session_undo_message_failed">सन्देश पूर्ववत गर्न सकिएन: %1$s</string>
     <string name="session_revert_failed">उल्टाउन सकिएन</string>
     <string name="session_revert_failed_details">उल्टाउन सकिएन: %1$s</string>
+    <string name="session_request_reply_refused">सर्भरले यो जवाफ अस्वीकार गर्‍यो</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">सत्र पुन: नामाकरण गर्न सकिएन</string>
@@ -339,4 +343,25 @@
     <string name="session_media_loading_earlier">लोड गर्दै…</string>
     <string name="session_media_earlier_failed">अघिल्ला सन्देशहरू लोड गर्न सकिएन। आफ्नो जडान जाँच गरेर फेरि प्रयास गर्नुहोस्।</string>
     <string name="session_media_earlier_nothing_new">भर्खरै लोड भएका सन्देशहरूमा यहाँ केही नयाँ छैन। अघिल्ला सन्देशहरूमा थप हुन सक्छ।</string>
+    <!-- Session terminal -->
+    <string name="session_terminal_list">टर्मिनलहरू</string>
+    <string name="session_terminal_new">नयाँ टर्मिनल</string>
+    <string name="session_terminal_end">टर्मिनल अन्त्य गर्नुहोस्</string>
+    <string name="session_terminal_confirm">%1$s अन्त्य गर्ने?</string>
+    <string name="session_terminal_warning">यसले शेल र चलिरहेका सबै आदेशहरू रोक्छ।</string>
+    <string name="session_terminal_keyboard">किबोर्ड देखाउनुहोस्</string>
+    <string name="session_terminal_hide_keyboard">किबोर्ड लुकाउनुहोस्</string>
+    <string name="session_terminal_left">बायाँ तीर</string>
+    <string name="session_terminal_right">दायाँ तीर</string>
+    <string name="session_terminal_up">माथि तीर</string>
+    <string name="session_terminal_down">तल तीर</string>
+    <string name="session_terminal_expand">टर्मिनल विस्तार गर्नुहोस्</string>
+    <string name="session_terminal_hide">टर्मिनल लुकाउनुहोस्</string>
+    <string name="session_terminal_lost">जडान टुट्यो</string>
+    <string name="session_terminal_connecting">जडान गर्दै…</string>
+    <string name="session_terminal_unsupported">यो सर्भरले टर्मिनल समर्थन गर्दैन।</string>
+    <string name="session_terminal_empty">यो सत्रमा कुनै टर्मिनल छैन</string>
+    <string name="session_terminal_failed">टर्मिनलहरू लोड गर्न सकिएन</string>
+    <string name="session_terminal_end_failed">टर्मिनल अन्त्य गर्न सकिएन</string>
+    <string name="session_terminal_create_failed">टर्मिनल सुरु गर्न सकिएन</string>
 </resources>

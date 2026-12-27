@@ -77,6 +77,7 @@
     <string name="session_unread">Chưa đọc</string>
     <string name="session_mute">Tắt thông báo</string>
     <string name="session_muted">Đã tắt thông báo</string>
+    <string name="session_open_at_launch">Mở khi khởi động</string>
     <string name="session_compact">Nhỏ gọn</string>
     <string name="session_fork">Tách nhánh</string>
     <string name="session_toggle_on_description">Bật</string>
@@ -91,6 +92,7 @@
     <string name="session_sheet_cost">Chi phí</string>
     <string name="session_sheet_media">Đa phương tiện</string>
     <string name="session_sheet_media_value">Tệp và liên kết</string>
+    <string name="session_archive">Lưu trữ</string>
     <string name="session_delete_session">Xóa phiên</string>
     <string name="session_rename_placeholder">Tiêu đề</string>
     <string name="session_auto_rename">Tự động đổi tên</string>
@@ -233,6 +235,7 @@
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">Đang kết nối lại với %1$s…</string>
+    <string name="session_call_reconnecting">Đang kết nối lại…</string>
     <string name="session_server_connect_failed">Không thể kết nối với %1$s</string>
     <string name="session_server_sign_in_failed">Không thể đăng nhập vào %1$s</string>
     <string name="session_server_pair_again">Ghép cặp lại</string>
@@ -262,6 +265,7 @@
     <string name="session_undo_message_failed">Không thể hoàn tác tin nhắn: %1$s</string>
     <string name="session_revert_failed">Không thể hoàn nguyên</string>
     <string name="session_revert_failed_details">Không thể hoàn nguyên: %1$s</string>
+    <string name="session_request_reply_refused">Máy chủ đã từ chối phản hồi này</string>
 
     <!-- Session sheet errors -->
     <string name="session_sheet_rename_failed_title">Không thể đổi tên phiên</string>
@@ -329,4 +333,25 @@
     <string name="session_media_loading_earlier">Đang tải…</string>
     <string name="session_media_earlier_failed">Không thể tải các tin nhắn trước đó. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="session_media_earlier_nothing_new">Không có gì mới trong các tin nhắn vừa tải. Các tin nhắn trước đó có thể còn nhiều nội dung hơn.</string>
+    <!-- Session terminal -->
+    <string name="session_terminal_list">Terminal</string>
+    <string name="session_terminal_new">Terminal mới</string>
+    <string name="session_terminal_end">Kết thúc terminal</string>
+    <string name="session_terminal_confirm">Kết thúc %1$s?</string>
+    <string name="session_terminal_warning">Thao tác này sẽ dừng shell và mọi lệnh đang chạy.</string>
+    <string name="session_terminal_keyboard">Hiện bàn phím</string>
+    <string name="session_terminal_hide_keyboard">Ẩn bàn phím</string>
+    <string name="session_terminal_left">Mũi tên trái</string>
+    <string name="session_terminal_right">Mũi tên phải</string>
+    <string name="session_terminal_up">Mũi tên lên</string>
+    <string name="session_terminal_down">Mũi tên xuống</string>
+    <string name="session_terminal_expand">Mở rộng terminal</string>
+    <string name="session_terminal_hide">Ẩn terminal</string>
+    <string name="session_terminal_lost">Mất kết nối</string>
+    <string name="session_terminal_connecting">Đang kết nối…</string>
+    <string name="session_terminal_unsupported">Máy chủ này không hỗ trợ terminal.</string>
+    <string name="session_terminal_empty">Chưa có terminal nào trong phiên này</string>
+    <string name="session_terminal_failed">Không thể tải terminal</string>
+    <string name="session_terminal_end_failed">Không thể kết thúc terminal</string>
+    <string name="session_terminal_create_failed">Không thể khởi chạy terminal</string>
 </resources>

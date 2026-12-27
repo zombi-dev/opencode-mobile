@@ -163,6 +163,7 @@
     <string name="composer_autocomplete_command">Kommando</string>
     <string name="composer_autocomplete_btw">Ställ en sidofråga</string>
     <string name="composer_autocomplete_connect">Anslut en leverantör</string>
+    <string name="composer_autocomplete_terminal">Öppna terminal</string>
     <string name="composer_autocomplete_no_matches">Inga träffar för ”%1$s”</string>
     <string name="composer_autocomplete_skill_description">Färdighet, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Underagent, %1$s</string>
@@ -183,7 +184,7 @@
     <string name="composer_dictation_microphone_denied">Mikrofonåtkomst är avstängd för OpenCode. Aktivera den i inställningarna.</string>
     <string name="composer_dictation_locale_unsupported">Diktering är inte tillgänglig på ditt språk än.</string>
     <string name="composer_dictation_audio_unavailable">Dikteringen kunde inte starta en ljudsession.</string>
-    <string name="composer_dictation_recognizer_failed">Kunde inte transkribera dikteringen (fel %1$d)</string>
+    <string name="composer_dictation_recognizer_failed">Kunde inte transkribera dikteringen</string>
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Laddar upp, %1$s</string>
