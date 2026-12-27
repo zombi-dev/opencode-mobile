@@ -1,3 +1,2 @@
-# Workflows and the release scripts (.github/release/) hold the release secrets;
-# changing them needs Dax. See android/docs/releasing.md.
-/.github/ @thdxr
+/.github/ @zombi-dev
+/android/scripts/sign-custom.sh @zombi-dev

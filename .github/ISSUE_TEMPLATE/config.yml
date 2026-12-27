@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Discord Community
-    url: https://discord.gg/opencode
-    about: For support, troubleshooting, how-to questions, and real-time discussion.
+  - name: Install and pair OpenCode Custom
+    url: https://github.com/zombi-dev/opencode-mobile/blob/dev/android/README.md
+    about: Download the signed APK, verify it and connect to your computer.
+  - name: Android 11 and 12 compatibility
+    url: https://github.com/zombi-dev/opencode-mobile/blob/dev/android/docs/android-12-support.md
+    about: Check device requirements and differences on older Android versions.

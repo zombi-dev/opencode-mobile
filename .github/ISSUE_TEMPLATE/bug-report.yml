@@ -1,17 +1,11 @@
 name: Bug report
-description: Report something that is broken in the Android or iOS app
+description: Report a problem with OpenCode Custom for Android
 labels: ["bug"]
 body:
-  - type: dropdown
-    id: platform
+  - type: markdown
     attributes:
-      label: Platform
-      options:
-        - Android
-        - iOS
-        - Both
-    validations:
-      required: true
+      value: |
+        This report will be public. Remove pairing links, QR codes, server addresses, passwords, tokens and private project details from text and screenshots.
 
   - type: textarea
     id: description
@@ -24,18 +18,19 @@ body:
   - type: input
     id: app-version
     attributes:
-      label: App version
-      description: Shown in the app's Settings
+      label: OpenCode Custom version
+      description: Shown in Settings or on the GitHub release page
+      placeholder: 0.9.15-s10.1
     validations:
       required: false
 
   - type: input
     id: device
     attributes:
-      label: Device and OS version
-      placeholder: e.g., Pixel 9 on Android 16, iPhone 16 on iOS 26.1
+      label: Device and Android version
+      placeholder: Galaxy S10+ on Android 12
     validations:
-      required: false
+      required: true
 
   - type: input
     id: opencode-version
