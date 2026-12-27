@@ -32,6 +32,7 @@ import android.location.LocationManager
 import android.location.LocationRequest
 import android.net.Uri
 import android.os.Build
+import android.os.Looper
 import android.provider.Settings
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -94,6 +95,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.asExecutor
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.currentCoroutineContext
@@ -398,7 +400,7 @@ private object LiveLocation {
         } else {
             // LocationRequest.Builder is API 31+: on Android 11 use the legacy overload.
             for (provider in providers) {
-                runCatching { manager.requestLocationUpdates(provider, 1_000L, 0f, listener) }
+                runCatching { manager.requestLocationUpdates(provider, 1_000L, 0f, listener, Looper.getMainLooper()) }
             }
         }
         awaitClose { manager.removeUpdates(listener) }
@@ -430,10 +432,8 @@ private object LiveLocation {
     private suspend fun reverseGeocode(context: Context, fix: Location): Address? {
         if (!Geocoder.isPresent()) return null
         return withTimeoutOrNull(geocodeTimeout) {
-            // getFromLocation with GeocodeListener is API 33+: on Android 11-12 use the blocking overload.
             suspendCancellableCoroutine { continuation ->
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    // getFromLocation with GeocodeListener is API 33+: on Android 11-12 use the blocking overload.
                     runCatching {
                         Geocoder(context).getFromLocation(fix.latitude, fix.longitude, 1, object : Geocoder.GeocodeListener {
                             override fun onGeocode(addresses: MutableList<Address>) {
@@ -446,11 +446,14 @@ private object LiveLocation {
                         })
                     }.onFailure { if (continuation.isActive) continuation.resume(null) }
                 } else {
-                    // Blocking geocode on API < 33: resume with the result directly.
-                    val result = runCatching {
-                        Geocoder(context).getFromLocation(fix.latitude, fix.longitude, 1)
-                    }.getOrNull()?.firstOrNull()
-                    if (continuation.isActive) continuation.resume(result)
+                    Dispatchers.IO.asExecutor().execute {
+                        if (!continuation.isActive) return@execute
+                        @Suppress("DEPRECATION")
+                        val result = runCatching {
+                            Geocoder(context).getFromLocation(fix.latitude, fix.longitude, 1)
+                        }.getOrNull()?.firstOrNull()
+                        if (continuation.isActive) continuation.resume(result)
+                    }
                 }
             }
         }

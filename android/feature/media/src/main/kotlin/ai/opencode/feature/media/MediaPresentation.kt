@@ -1555,10 +1555,9 @@ private fun StatusBarEffect(controller: MediaViewerController) {
  * Back dismisses the viewer. The platform's back dispatcher at overlay priority, so it wins over
  * the app's own handlers while the viewer is up.
  */
-// Predictive back is API 33+: on Android 11-12 the viewer can't intercept back.
 @Composable
 internal fun MediaBackHandler(enabled: Boolean, onBack: () -> Unit) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    if (Build.VERSION.SDK_INT < 33) return androidx.activity.compose.BackHandler(enabled, onBack)
     val activity = LocalContext.current.findActivity() ?: return
     val currentOnBack by rememberUpdatedState(onBack)
     DisposableEffect(activity, enabled) {
@@ -1582,8 +1581,7 @@ internal fun MediaPredictiveBackHandler(
     onCancelled: () -> Unit,
     onInvoked: () -> Unit,
 ) {
-    // Predictive back is API 33+: on Android 11-12 the viewer can't intercept back.
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    if (Build.VERSION.SDK_INT < 33) return androidx.activity.compose.BackHandler(enabled, onInvoked)
     val activity = LocalContext.current.findActivity() ?: return
     val currentOnStarted by rememberUpdatedState(onStarted)
     val currentOnProgressed by rememberUpdatedState(onProgressed)

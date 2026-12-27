@@ -18,6 +18,7 @@ import android.app.appsearch.SearchSpec
 import android.app.appsearch.SetSchemaRequest
 import android.content.Context
 import android.os.Build
+import androidx.annotation.RequiresApi
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -50,6 +51,7 @@ internal object SystemSearchIndex {
     private var session: AppSearchSession? = null
 
     /** Indexes what changed and removes what left the list (a deletion, or a session that aged out of it). */
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     suspend fun index(context: Context, server: SessionDirectory.Server, previous: SessionDirectory.Server?) = lock.withLock {
         val current = server.sessions.mapTo(HashSet()) { it.id }
         val removed = previous?.sessions.orEmpty().map { it.id }.filter { it !in current }
@@ -57,15 +59,13 @@ internal object SystemSearchIndex {
         val changed = server.sessions.filter { it !in unchanged }
         if (removed.isEmpty() && changed.isEmpty()) return@withLock
         val session = session(context) ?: return@withLock
-        // RemoveByDocumentIdRequest is API 31+: skipped on Android 11.
-        if (removed.isNotEmpty() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (removed.isNotEmpty()) {
             val request = RemoveByDocumentIdRequest.Builder(server.key)
                 .addIds(removed.map { identifier(server.key, it) })
                 .build()
             batch("remove") { callback -> session.remove(request, executor, callback) }
         }
-        // PutDocumentsRequest is API 31+: skipped on Android 11.
-        if (changed.isEmpty() || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return@withLock
+        if (changed.isEmpty()) return@withLock
         val request = PutDocumentsRequest.Builder()
             .addGenericDocuments(changed.map { document(it, server.key) })
             .build()
@@ -73,16 +73,11 @@ internal object SystemSearchIndex {
         AppLog.app.debug { "System search indexed changed=${changed.size} removed=${removed.size}" }
     }
 
-    @Suppress("NewApi")
     /** Removes a forgotten server's sessions. */
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     suspend fun remove(context: Context, serverKey: String) = lock.withLock {
         val session = session(context) ?: return@withLock
-        // addFilterNamespaces is API 31+: on Android 11 search without namespace filter.
-        val spec = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            SearchSpec.Builder().addFilterNamespaces(serverKey).build()
-        } else {
-            SearchSpec.Builder().build()
-        }
+        val spec = SearchSpec.Builder().addFilterNamespaces(serverKey).build()
         val result = suspendCancellableCoroutine { continuation ->
             session.remove("", spec, executor) { result: AppSearchResult<Void> -> continuation.resume(result) }
         }
@@ -96,8 +91,8 @@ internal object SystemSearchIndex {
     fun url(serverKey: String, sessionID: String): String =
         "${SystemAction.URL_SCHEME}://session/${encode(sessionID)}?server=${encode(serverKey)}"
 
-    @Suppress("NewApi")
     /** Titles and project names only. */
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     internal fun document(session: SessionDirectory.Session, serverKey: String): GenericDocument {
         val url = url(serverKey, session.id)
         val open = GenericDocument.Builder<GenericDocument.Builder<*>>(serverKey, "${identifier(serverKey, session.id)}#open", POTENTIAL_ACTION)
@@ -112,10 +107,8 @@ internal object SystemSearchIndex {
             .build()
     }
 
-    @Suppress("NewApi")
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private suspend fun session(context: Context): AppSearchSession? {
-        // AppSearchManager is API 31+: system search unavailable on Android 11.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
         session?.let { return it }
         val manager = context.getSystemService(AppSearchManager::class.java) ?: return null
         val created = suspendCancellableCoroutine { continuation ->
@@ -128,7 +121,7 @@ internal object SystemSearchIndex {
             return null
         }
         val schema = suspendCancellableCoroutine { continuation ->
-            opened.setSchema(schemaRequest, executor, executor) { result -> continuation.resume(result) }
+            opened.setSchema(schemaRequest(), executor, executor) { result -> continuation.resume(result) }
         }
         if (!schema.isSuccess) {
             AppLog.app.debug { "System search schema rejected code=${schema.resultCode}" }
@@ -139,8 +132,8 @@ internal object SystemSearchIndex {
         return opened
     }
 
-    @Suppress("NewApi")
-    private val schemaRequest: SetSchemaRequest by lazy {
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private fun schemaRequest(): SetSchemaRequest {
         fun string(name: String, indexed: Boolean, repeated: Boolean = false) =
             AppSearchSchema.StringPropertyConfig.Builder(name)
                 .setCardinality(if (repeated) AppSearchSchema.PropertyConfig.CARDINALITY_REPEATED else AppSearchSchema.PropertyConfig.CARDINALITY_OPTIONAL)
@@ -173,10 +166,10 @@ internal object SystemSearchIndex {
             .build()
         // Displayed by the system is the default; incompatible changes from an earlier build
         // drop the old documents, which the next publish indexes again.
-        SetSchemaRequest.Builder().addSchemas(thing, action).setForceOverride(true).build()
+        return SetSchemaRequest.Builder().addSchemas(thing, action).setForceOverride(true).build()
     }
 
-    @Suppress("NewApi")
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private suspend fun batch(what: String, call: (BatchResultCallback<String, Void>) -> Unit) {
         val failures = suspendCancellableCoroutine { continuation ->
             call(object : BatchResultCallback<String, Void> {

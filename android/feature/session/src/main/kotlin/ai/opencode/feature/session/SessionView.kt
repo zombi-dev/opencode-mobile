@@ -30,7 +30,6 @@ import ai.opencode.feature.composer.AttachmentMenuItem
 import ai.opencode.feature.composer.AttachmentPickerButton
 import ai.opencode.feature.composer.ComposerAutocompleteAction
 import ai.opencode.feature.composer.ComposerPhotoViewer
-import ai.opencode.feature.composer.ComposerPickers
 import ai.opencode.feature.composer.LocationClientError
 import ai.opencode.feature.composer.LocationPermissionPrompt
 import ai.opencode.feature.composer.PastedTextViewer
@@ -67,7 +66,9 @@ import androidx.compose.runtime.mutableLongStateOf
 import android.os.SystemClock
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -653,8 +654,10 @@ private fun SessionAttachmentMenu(
     val files = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         if (uris.isNotEmpty()) importer.importPickedFiles(uris, onFocus = host::focusComposer)
     }
-    val photos = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        importer.importPickedMedia(ComposerPickers.uris(result.resultCode, result.data), onAdded = host::focusComposer)
+    val photos = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickMultipleVisualMedia(AttachmentPickerButton.MAX_PHOTO_SELECTION),
+    ) { uris ->
+        importer.importPickedMedia(uris, onAdded = host::focusComposer)
     }
 
     // Another session in place: the menu closes at once.
@@ -728,12 +731,8 @@ private fun SessionAttachmentMenu(
         when (item) {
             AttachmentMenuItem.Photos -> {
                 menu.closeAttachmentMenu()
-                photos.launch(
-                    ComposerPickers.photosIntent(
-                        maxItems = AttachmentPickerButton.MAX_PHOTO_SELECTION,
-                        includesVideos = store.state.supportsFileUploads,
-                    ),
-                )
+                val type = if (store.state.supportsFileUploads) PickVisualMedia.ImageAndVideo else PickVisualMedia.ImageOnly
+                photos.launch(PickVisualMediaRequest(type))
             }
             AttachmentMenuItem.Files -> {
                 menu.closeAttachmentMenu()

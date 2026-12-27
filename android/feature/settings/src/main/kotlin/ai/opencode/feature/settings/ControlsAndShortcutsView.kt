@@ -3,6 +3,7 @@ package ai.opencode.feature.settings
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.SFSymbol
+import android.os.Build
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,11 +26,15 @@ fun ControlsAndShortcutsView(store: SettingsStore) {
     val notificationsFooter = stringResource(R.string.settings_controls_notifications_footer)
 
     SettingsPageScaffold(title = stringResource(R.string.settings_controls_title), store = store) {
-        settingsSection(key = "tiles", header = tilesHeader, footer = footerText(tilesFooter)) {
+        settingsSection(key = "tiles", header = tilesHeader, footer = if (Build.VERSION.SDK_INT >= 33) footerText(tilesFooter) else null) {
             for ((index, tile) in ControlTile.entries.withIndex()) {
                 if (index > 0) SettingsDivider()
-                AddRow(stringResource(tile.title), stringResource(tile.summary)) {
-                    store.send(SettingsFeature.Action.Settings(HomeSettingsFeature.Action.AddTileTapped(tile)))
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    AddRow(stringResource(tile.title), stringResource(tile.summary)) {
+                        store.send(SettingsFeature.Action.Settings(HomeSettingsFeature.Action.AddTileTapped(tile)))
+                    }
+                } else {
+                    SettingsValueRow(stringResource(tile.title), stringResource(tile.summary))
                 }
             }
         }

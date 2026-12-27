@@ -13,6 +13,7 @@ import android.app.StatusBarManager
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.graphics.drawable.Icon
+import android.os.Build
 import ai.opencode.feature.system.R as SystemR
 
 /** A Quick Settings tile Settings › Controls & Shortcuts offers to add. */
@@ -38,7 +39,8 @@ class ControlsAndShortcutsClient(
         override val liveValue: ControlsAndShortcutsClient by lazy {
             val context = dependency(AppContext)
             ControlsAndShortcutsClient(
-                addTile = { tile ->
+                addTile = add@{ tile ->
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return@add
                     val statusBar = context.getSystemService(StatusBarManager::class.java)
                     statusBar.requestAddTileService(
                         ComponentName(context, tile.service),

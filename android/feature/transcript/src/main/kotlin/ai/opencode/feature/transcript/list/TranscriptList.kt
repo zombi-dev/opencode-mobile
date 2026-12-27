@@ -178,8 +178,7 @@ private class TranscriptListPosition(val state: LazyListState, anchor: Pair<Stri
 @Composable
 private fun ReplySelectionBackHandler(selection: TranscriptReplySelection) {
     if (!selection.isSelected || WindowInsets.isImeVisible) return
-    // Predictive back is API 33+: on Android 11-12 the selection can't intercept back.
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    if (Build.VERSION.SDK_INT < 33) return androidx.activity.compose.BackHandler { selection.clear(byReader = true) }
     val activity = LocalContext.current.findActivity() ?: return
     DisposableEffect(activity, selection) {
         val callback = OnBackInvokedCallback { selection.clear(byReader = true) }

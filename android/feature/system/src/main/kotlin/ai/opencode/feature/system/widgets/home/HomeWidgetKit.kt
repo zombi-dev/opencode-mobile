@@ -171,7 +171,7 @@ fun HomeWidgetCard(modifier: GlanceModifier = GlanceModifier, content: @Composab
     if (shared(ThemeSharedKeys.widgetTransparentBackground).value) {
         Box(
             modifier = modifier.fillMaxSize()
-                .cornerRadius(android.R.dimen.system_app_widget_background_radius),
+                .cornerRadius(R.dimen.widget_home_corner_radius),
             content = content,
         )
         return
@@ -180,13 +180,13 @@ fun HomeWidgetCard(modifier: GlanceModifier = GlanceModifier, content: @Composab
         modifier = modifier.fillMaxSize()
             .appWidgetBackground()
             .background(colors.border)
-            .cornerRadius(8.dp)
+            .cornerRadius(R.dimen.widget_home_corner_radius)
             .padding(1.dp),
     ) {
         Box(
             modifier = GlanceModifier.fillMaxSize()
                 .background(colors.canvas)
-                .cornerRadius(8.dp),
+                .cornerRadius(R.dimen.widget_home_corner_radius),
             content = content,
         )
     }

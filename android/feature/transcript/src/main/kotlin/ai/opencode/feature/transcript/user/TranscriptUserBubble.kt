@@ -623,10 +623,9 @@ private class UserBubbleSelectionToolbar(private val platform: TextToolbar, priv
 }
 
 /** Back ends the selection (iOS: tapping elsewhere), ahead of the screen's own Back while it's up. */
-// Predictive back is API 33+: on Android 11-12 the selection can't intercept back.
 @Composable
 private fun SelectionBackHandler(onBack: () -> Unit) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    if (Build.VERSION.SDK_INT < 33) return androidx.activity.compose.BackHandler(onBack = onBack)
     val activity = LocalContext.current.findActivity() ?: return
     val current by rememberUpdatedState(onBack)
     DisposableEffect(activity) {
