@@ -43,6 +43,8 @@ No camera? Choose **Add Server Manually** and paste the pairing link. Keep that 
 ## Working away from your desk
 
 - **Catch up on a project.** Search recent sessions, rename a thread or archive finished work. Choose what opens next time in **Settings → Sessions → Open at Launch**.
+- **Switch agents.** Choose a model for Plan, switch to Build, then return to Plan. The session remembers the model you picked for each agent.
+- **Check progress.** Tap the counts above the message field to see running subagents, scripts and shells. Tap the goal to pause or resume it.
 - **Review a request.** Expand a permission card to inspect the command, file changes or tool arguments. Allow it once or tell the agent what to do instead.
 - **Send context.** Attach a screenshot, pick a file or dictate a follow-up. Copy a code block directly from a reply.
 - **Open a terminal.** Enable **Terminal** in **Settings → Experimental**, then type `/terminal` in a session. The shell runs on your computer and requires a compatible server.

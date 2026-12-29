@@ -60,6 +60,7 @@ Keep pairing codes, links and passwords out of screenshots and issue reports.
 
 - Tap the server card at the top of **Settings** and choose **Test Connection** to diagnose connection failures.
 - Long-press a single session and choose **Rename** from the overflow menu. Open the session sheet to archive it.
+- With **Settings → Sessions → Agent Selection** on, switch agents in the composer. Each session remembers your model choice for each agent. A new session uses the agent’s configured model when available, then your OpenCode configuration, your most recent available model or the server default.
 - Expand a permission request to review the command, file changes or available tool arguments.
 - **Settings → Experimental** includes Terminal and Media Carousel. With Terminal enabled,
   type `/terminal` in a session on a compatible server. The shell runs on the paired computer.
@@ -92,7 +93,7 @@ The debug build installs separately. See [AGENTS.md](AGENTS.md) for development 
 ### Release signing
 
 To build an unsigned APK, set `OC_VERSION_NAME`, increase `OC_VERSION_CODE` from the previous
-release and run `./gradlew :app:assembleRelease`. The Android 7.0+ release uses `0.9.15-s10.2` (91502).
+release and run `./gradlew :app:assembleRelease`. Version `0.9.17-s10.1` uses build `91701`.
 
 Maintainers sign releases locally with `scripts/sign-custom.sh`. It requires `ANDROID_HOME` and
 the original private `opencode-mobile.p12` and `store.pass` files in `$OC_SIGNING_DIR`
