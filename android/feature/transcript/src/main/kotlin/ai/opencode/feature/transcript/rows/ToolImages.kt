@@ -46,10 +46,12 @@ fun ToolImageMosaic(images: List<OpenCodeImageAttachment>, modifier: Modifier = 
     val loadedAspects = remember { mutableStateMapOf<String, Float>() }
     // The row's place in the transcript, to say its height is about to change.
     val row = remember { AgentImageRowAnchor() }
+    val carouselStored by remember { shared(experimental(ExperimentalFeature.mediaCarousel)) }.flow.collectAsState()
+    val carousel = images.size > 1 && ExperimentalFeature.mediaCarousel.isActive(carouselStored)
     // Several images decode as smaller tiles, so a long run of screenshots fits the cache.
     val mosaic = images.size > 1
-    val visible = images.take(ToolImageMosaic.visibleCount(images.size))
-    val decoded by produceState(visible.map { CachedImage.cachedThumbnail(it.id, it.mediaHash, mosaic) }, images) {
+    val visible = if (carousel) images else images.take(ToolImageMosaic.visibleCount(images.size))
+    val decoded by produceState(visible.map { CachedImage.cachedThumbnail(it.id, it.mediaHash, mosaic) }, images, carousel) {
         value = withContext(Dispatchers.Default) { visible.map { MediaReferenceResolver.thumbnail(it, mosaic) } }
     }
     val sizes = visible.mapIndexed { index, attachment ->
@@ -58,15 +60,15 @@ fun ToolImageMosaic(images: List<OpenCodeImageAttachment>, modifier: Modifier = 
     }
     val aspects = ToolImageMosaic.aspects(visible, sizes, loadedAspects)
     AgentImageRowAnchor.Placement(row)
-    val carouselStored by remember { shared(experimental(ExperimentalFeature.mediaCarousel)) }.flow.collectAsState()
-    val carousel = images.size > 1 && ExperimentalFeature.mediaCarousel.isActive(carouselStored)
     val tile: @Composable (Int) -> Unit = { index ->
         val attachment = visible[index]
+        val isLast = index == visible.lastIndex
         key(attachment.id) {
             ToolImageMosaicTile(
                 attachment, decoded.getOrNull(index), index, images.size, onPreview,
                 mosaic = mosaic,
-                mediaIDs = if (index == visible.lastIndex) images.drop(index).map { it.id } else listOf(attachment.id),
+                // The badged tile stands in for the hidden images when the viewer closes on one.
+                mediaIDs = if (isLast) images.drop(index).map { it.id } else listOf(attachment.id),
                 onLoad = { size ->
                     val change = ToolImageMosaic.change(size, loadedAspects[attachment.id], aspects.getOrElse(index) { 1f })
                     // A new shape marks the row revised first, so the list eases it, or lands
