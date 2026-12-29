@@ -21,9 +21,10 @@ git remote add origin "https://github.com/$repo.git"
 git remote add upstream https://github.com/anomalyco/opencode-mobile.git
 git remote set-url --push upstream DISABLED
 
-git fetch -q --no-tags --filter=blob:none origin refs/heads/dev
+# A three-way merge needs blobs from both repositories. Neither remote has all of them.
+git fetch -q --no-tags origin refs/heads/dev
 base=$(git rev-parse FETCH_HEAD)
-git fetch -q --no-tags --filter=blob:none upstream refs/heads/dev
+git fetch -q --no-tags upstream refs/heads/dev
 tip=$(git rev-parse FETCH_HEAD)
 if git merge-base --is-ancestor "$tip" "$base"; then
   report "Already current. dev ${base:0:10} contains upstream ${tip:0:10}."
@@ -37,7 +38,7 @@ state=$(jq -r '.state // empty' <<<"$pr")
 number=$(jq -r '.number // empty' <<<"$pr")
 if [[ $state == closed ]]; then
   # The pull ref survives deletion of the branch and dismissal of a review.
-  git fetch -q --no-tags --filter=blob:none origin "refs/pull/$number/head"
+  git fetch -q --no-tags origin "refs/pull/$number/head"
   if git merge-base --is-ancestor "$tip" FETCH_HEAD; then
     report "Upstream ${tip:0:10} was already reviewed in #$number."
     exit 0
@@ -46,7 +47,7 @@ fi
 
 previous=$(git ls-remote --refs origin "$ref" | cut -f1)
 if [[ -n $previous ]]; then
-  git fetch -q --no-tags --filter=blob:none origin "$ref"
+  git fetch -q --no-tags origin "$ref"
   previous=$(git rev-parse FETCH_HEAD)
   if [[ $state == open ]] && git merge-base --is-ancestor "$tip" "$previous"; then
     report "PR #$number already contains upstream ${tip:0:10}."
