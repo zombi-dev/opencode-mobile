@@ -257,12 +257,6 @@ data class ComposerAutocompleteHost(
  */
 sealed interface ComposerCommandOutcome {
     /**
-     * `if state.session != nil { state.pendingModel = nil }` (the refresh and idle wait are in the
-     * effect).
-     */
-    data object Succeeded : ComposerCommandOutcome
-
-    /**
      * `state.isAwaitingReply = false; state.keepAsDraft(failure.draft); state.dictationError =
      * failure.error.message` (the error haptic and log already happened).
      */
@@ -666,7 +660,6 @@ object ComposerAutocompleteReducer {
                                 send(env.replyCompleted(sessionID))
                             }.cancellable(env.cancelCommandWaitID, cancelInFlight = true),
                         ),
-                        command = ComposerCommandOutcome.Succeeded,
                     )
                 }
 
