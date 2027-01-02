@@ -84,7 +84,7 @@ extension AppFeature {
     }
     // A QR with loopback-only URLs and a canonical 22-char token can still pair
     // over OpenCode Link; only reject loopback up front when P2P won't be tried.
-    let willTryP2P = !link.directHTTP && link.isPairToken && p2pClient.isAvailable()
+    let willTryP2P = !link.directHTTP && link.p2p && link.isPairToken && p2pClient.isAvailable()
     guard !link.isLoopback || willTryP2P else {
       return .failure(OpenCodeClientError(message: loopbackPairingMessage))
     }

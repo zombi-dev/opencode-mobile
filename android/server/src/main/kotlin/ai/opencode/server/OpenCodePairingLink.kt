@@ -28,6 +28,8 @@ data class OpenCodePairingLink(
     val directHTTP: Boolean = false,
     /** Optional custom `ws://` / `wss://` signaling relays from a QR payload (at most 16). */
     val relays: List<String> = emptyList(),
+    /** Whether this pairing code may be redeemed over OpenCode Link (defaults to true when omitted). */
+    val p2p: Boolean = true,
 ) {
     /** Every address to redeem at, in listed order, deduplicated. */
     val candidateOrigins: List<String> get() = (listOf(origin) + alternateOrigins).filter { it.isNotBlank() }.distinct()
@@ -154,7 +156,7 @@ data class OpenCodePairingLink(
             val matching = links.filter { it.code == first.code }
             val origins = matching.flatMap { it.candidateOrigins }.distinct()
             val relays = matching.flatMap { it.relays }.distinct().take(16)
-            return OpenCodePairingLink(origins.firstOrNull().orEmpty(), first.code, origins.drop(1), first.name, first.directHTTP, relays)
+            return OpenCodePairingLink(origins.firstOrNull().orEmpty(), first.code, origins.drop(1), first.name, first.directHTTP, relays, first.p2p)
         }
 
         private val wrapBreak = Regex("""[ \t]*\r?\n[ \t]*(?![ \t]*\r?\n|(?i:https?|opencode(?:-ios)?)://)""")
@@ -233,6 +235,7 @@ data class OpenCodePairingLink(
             val urls: List<String> = emptyList(),
             val name: String? = null,
             val relays: List<String>? = null,
+            val p2p: Boolean? = null,
         )
 
         private fun decodePayload(text: String): Payload? {
@@ -303,9 +306,10 @@ data class OpenCodePairingLink(
             val code = listed.code
             val name = listed.name?.trimmedWhitespace()?.ifEmpty { null }
             val relays = sanitizeRelays(listed.relays)
+            val p2p = listed.p2p ?: true
             if (listed.urls.isEmpty()) {
-                return if (P2pPairing.isCanonicalPairToken(code)) {
-                    OpenCodePairingLink(code = code, name = name, relays = relays)
+                return if (p2p && P2pPairing.isCanonicalPairToken(code)) {
+                    OpenCodePairingLink(code = code, name = name, relays = relays, p2p = p2p)
                 } else {
                     null
                 }
@@ -313,7 +317,7 @@ data class OpenCodePairingLink(
             val addresses = listed.urls.map(::normalizedOrigin)
             if (addresses.any { it == null }) return null
             val origins = addresses.filterNotNull().distinct()
-            return OpenCodePairingLink(origins[0], code, origins.drop(1), name, relays = relays)
+            return OpenCodePairingLink(origins[0], code, origins.drop(1), name, relays = relays, p2p = p2p)
         }
 
         /**

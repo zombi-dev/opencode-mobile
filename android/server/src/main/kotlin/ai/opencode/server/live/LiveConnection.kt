@@ -98,7 +98,7 @@ internal suspend fun requestRegisterDeviceKey(
 internal suspend fun requestRedeemPairing(link: OpenCodePairingLink): OpenCodeServer {
     val candidates = link.redeemOrigins
     val p2pClient = dependency(P2pClient)
-    if (!link.directHTTP && link.isPairToken && p2pClient.isAvailable()) {
+    if (!link.directHTTP && link.p2p && link.isPairToken && p2pClient.isAvailable()) {
         val enrolled = try {
             p2pClient.pair(link.code, link.relays, P2pClient.defaultDeviceName())
         } catch (error: P2pError) {

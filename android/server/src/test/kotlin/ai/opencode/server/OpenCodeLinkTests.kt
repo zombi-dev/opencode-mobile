@@ -78,6 +78,20 @@ class OpenCodeLinkTests {
         assertEquals(16, capped?.relays?.size)
         assertEquals("wss://r16.example/ws", capped?.relays?.last())
 
+        // Optional p2p flag defaults to true; p2p: false skips P2P and requires HTTP URLs.
+        assertEquals(true, named?.p2p)
+        val noP2p = OpenCodePairingLink.decode("""{"code":"$token","urls":["http://192.168.1.5:4096"],"p2p":false}""")
+        assertEquals(false, noP2p?.p2p)
+        assertEquals(false, noP2p?.directHTTP)
+        assertEquals(false, noP2p?.normalizedForRedemption?.p2p)
+        assertNull(OpenCodePairingLink.decode("""{"code":"$token","p2p":false}"""))
+        assertNull(OpenCodePairingLink.decode("""{"code":"$token","urls":[],"p2p":false}"""))
+
+        val noP2pPayload = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(
+            """{"code":"$token","urls":["http://192.168.1.5:4096"],"p2p":false}""".toByteArray(),
+        )
+        assertEquals(false, OpenCodePairingLink.decodeCopied("Pair: https://opencode.ai/pair#$noP2pPayload")?.p2p)
+
         // Non-canonical trailing bits and non-22-char bare codes are rejected.
         assertNull(OpenCodePairingLink.decode("ABEiM0RVZneImaq7zN3u_B"))
         assertNull(OpenCodePairingLink.decode("""{"code":"short","urls":[]}"""))
@@ -195,6 +209,57 @@ class OpenCodeLinkTests {
                 assertEquals(0, fixture.requests.size)
             } finally {
                 fixture.close()
+            }
+        }
+    }
+
+    @Test
+    fun qrP2pFalseSkipsP2pAndLoopbackPreservesP2pError() = runTest {
+        val fixture = WireFixture { req ->
+            when (req.route) {
+                "GET /auth/connect/$token" -> Reply.Json(200, """{"token":"ocdev_http"}""")
+                "GET /api/info" -> Reply.Json(200, """{"version":"2.0.0","pid":1}""")
+                else -> Reply.status(404)
+            }
+        }
+        try {
+            var p2pCalls = 0
+            val link = OpenCodePairingLink.decode("""{"code":"$token","urls":["${fixture.server.url}"],"p2p":false}""")!!
+            val server = withDependenciesSuspending({
+                this[P2pClient] = P2pClient(
+                    isAvailable = { true },
+                    pair = { _, _, _ ->
+                        p2pCalls++
+                        throw AssertionError("P2P should not be called when p2p=false")
+                    },
+                )
+            }) {
+                OpenCodeClient.liveValue.redeemPairing(link)
+            }
+            assertEquals(0, p2pCalls)
+            assertEquals("ocdev_http", server.password)
+            assertFalse(server.directHTTP)
+        } finally {
+            fixture.close()
+        }
+
+        val loopback = OpenCodePairingLink(origin = "http://127.0.0.1:4096", code = token)
+        for ((err, expectedStatus) in listOf(
+            P2pError.NotFound to 401,
+            P2pError.RelayUnavailable("down") to null,
+            P2pError.CodeUnavailable(PairStatus.Used) to 401,
+            P2pError.CodeUnavailable(PairStatus.Closed) to 401,
+        )) {
+            try {
+                withDependenciesSuspending({
+                    this[P2pClient] = P2pClient(isAvailable = { true }, pair = { _, _, _ -> throw err })
+                }) {
+                    OpenCodeClient.liveValue.redeemPairing(loopback)
+                }
+                fail("Expected failure for $err")
+            } catch (e: OpenCodeClientError) {
+                assertEquals(err.toString(), expectedStatus, e.statusCode)
+                assertFalse(err.toString(), e.message.contains("localhost", ignoreCase = true))
             }
         }
     }

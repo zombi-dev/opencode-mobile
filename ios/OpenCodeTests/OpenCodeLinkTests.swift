@@ -71,6 +71,15 @@ struct OpenCodeLinkTests {
     #expect(capped?.relays.count == 16)
     #expect(capped?.relays.last == "wss://r16.example/ws")
 
+    // Optional p2p flag defaults to true; p2p: false skips P2P and requires HTTP URLs.
+    #expect(jsonNoURLs?.p2p == true)
+    let noP2P = OpenCodePairingLink.decode(#"{"code":"\#(sampleToken)","urls":["http://192.168.1.5:4096"],"p2p":false}"#)
+    #expect(noP2P?.p2p == false)
+    #expect(noP2P?.directHTTP == false)
+    #expect(noP2P?.normalizedForRedemption.p2p == false)
+    #expect(OpenCodePairingLink.decode(#"{"code":"\#(sampleToken)","p2p":false}"#) == nil)
+    #expect(OpenCodePairingLink.decode(#"{"code":"\#(sampleToken)","urls":[],"p2p":false}"#) == nil)
+
     // Legacy HTTP pairing code with URL still works.
     let legacy = OpenCodePairingLink.decode("https://box.example.com/auth/connect/legacy-code")
     #expect(legacy?.origin == "https://box.example.com")
@@ -169,6 +178,50 @@ struct OpenCodeLinkTests {
 
     let missing = OpenCodeClient.p2pPairingError(.notFound)
     #expect(missing.statusCode == 401)
+  }
+
+  @Test("Loopback-only QR preserves P2P error when P2P fails, and p2p:false skips P2P")
+  func loopbackPreservesP2PErrorAndP2PFalseSkipsP2P() async {
+    let loopback = OpenCodePairingLink(origin: "http://127.0.0.1:4096", code: sampleToken)
+    let errors: [P2pError] = [
+      .notFound,
+      .relayUnavailable("offline"),
+      .codeUnavailable(.used),
+      .codeUnavailable(.closed),
+    ]
+    for p2pError in errors {
+      let expected = OpenCodeClient.p2pPairingError(p2pError)
+      await withDependencies {
+        $0.p2pClient.isAvailable = { true }
+        $0.p2pClient.pair = { _, _, _ in throw p2pError }
+      } operation: {
+        do {
+          _ = try await OpenCodeClient.requestRedeemPairing(loopback)
+          Issue.record("Expected P2P error for \(p2pError)")
+        } catch {
+          #expect(error.message == expected.message)
+          #expect(error.statusCode == expected.statusCode)
+        }
+      }
+    }
+
+    let noP2PLoopback = OpenCodePairingLink(origin: "http://127.0.0.1:4096", code: sampleToken, p2p: false)
+    let p2pCalled = LockIsolated(false)
+    await withDependencies {
+      $0.p2pClient.isAvailable = { true }
+      $0.p2pClient.pair = { _, _, _ in
+        p2pCalled.setValue(true)
+        throw P2pError.notFound
+      }
+    } operation: {
+      do {
+        _ = try await OpenCodeClient.requestRedeemPairing(noP2PLoopback)
+        Issue.record("Expected loopback error when p2p is false")
+      } catch {
+        #expect(error.message == loopbackPairingMessage)
+      }
+    }
+    #expect(p2pCalled.value == false)
   }
 
   @Test("Re-pairing over HTTP clears old P2P identity")

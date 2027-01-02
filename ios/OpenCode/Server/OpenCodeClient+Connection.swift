@@ -114,7 +114,7 @@ nonisolated extension OpenCodeClient {
     @Dependency(\.p2pClient) var p2pClient
     let candidates = link.redeemOrigins
 
-    if !link.directHTTP, link.isPairToken, p2pClient.isAvailable() {
+    if !link.directHTTP, link.p2p, link.isPairToken, p2pClient.isAvailable() {
       let deviceName = await MainActor.run {
         let raw = UIDevice.current.name.trimmingCharacters(in: .whitespacesAndNewlines)
         return raw.isEmpty ? ThisDevice.name : raw
@@ -125,10 +125,6 @@ nonisolated extension OpenCodeClient {
       } catch let p2pError as P2pError {
         let canFallback = !candidates.isEmpty && !link.isLoopback && p2pError.allowsHTTPFallback
         if !canFallback {
-          if link.isLoopback && p2pError.allowsHTTPFallback {
-            let message = await MainActor.run { loopbackPairingMessage }
-            throw OpenCodeClientError(message: message)
-          }
           throw p2pPairingError(p2pError)
         }
       } catch {

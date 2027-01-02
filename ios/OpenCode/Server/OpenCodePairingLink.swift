@@ -14,6 +14,8 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
   var directHTTP: Bool = false
   /// Optional custom `ws://` / `wss://` signaling relays from a QR payload (at most 16).
   var relays: [String] = []
+  /// Whether this pairing code may be redeemed over OpenCode Link (defaults to true when omitted).
+  var p2p: Bool = true
 
   /// Every non-empty HTTP(S) address to redeem at, in listed order, deduplicated.
   var candidateOrigins: [String] {
@@ -71,7 +73,7 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
   var normalizedForRedemption: Self {
     let origins = redeemOrigins
     guard let first = origins.first else {
-      return Self(origin: "", code: code, alternateOrigins: [], name: name, directHTTP: directHTTP, relays: relays)
+      return Self(origin: "", code: code, alternateOrigins: [], name: name, directHTTP: directHTTP, relays: relays, p2p: p2p)
     }
     return Self(
       origin: first,
@@ -79,7 +81,8 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
       alternateOrigins: Array(origins.dropFirst()),
       name: name,
       directHTTP: directHTTP,
-      relays: relays
+      relays: relays,
+      p2p: p2p
     )
   }
 
@@ -219,21 +222,23 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
     var urls: [String]?
     var name: String?
     var relays: [String]?
+    var p2p: Bool?
   }
 
   /// One malformed address rejects the whole code. `urls` may be empty or omitted
-  /// when `code` is a canonical 22-character OpenCode Link token.
+  /// when `code` is a canonical 22-character OpenCode Link token and `p2p` is not false.
   private static func decodePayload(_ text: String) -> Self? {
     guard let payload = try? JSONDecoder().decode(Payload.self, from: Data(text.utf8)),
           isCode(payload.code)
     else { return nil }
+    let p2p = payload.p2p ?? true
     let relays = sanitizeRelays(payload.relays)
     let rawURLs = payload.urls ?? []
     if rawURLs.isEmpty {
-      guard isCanonicalPairToken(payload.code) else { return nil }
-      return Self(origin: "", code: payload.code, name: sanitizeName(payload.name), relays: relays)
+      guard p2p, isCanonicalPairToken(payload.code) else { return nil }
+      return Self(origin: "", code: payload.code, name: sanitizeName(payload.name), relays: relays, p2p: p2p)
     }
-    return validatedLink(code: payload.code, rawURLs: rawURLs, name: payload.name, relays: relays)
+    return validatedLink(code: payload.code, rawURLs: rawURLs, name: payload.name, relays: relays, p2p: p2p)
   }
 
   private static func decodeDeepLink(_ text: String) -> Self? {
@@ -363,13 +368,24 @@ nonisolated struct OpenCodePairingLink: Equatable, Sendable {
   }
 
   /// A blank `name` counts as none.
-  private static func validatedLink(code: String, rawURLs: [String], name: String?, relays: [String] = []) -> Self? {
+  private static func validatedLink(
+    code: String,
+    rawURLs: [String],
+    name: String?,
+    relays: [String] = [],
+    p2p: Bool = true
+  ) -> Self? {
     let addresses = rawURLs.map(normalizedOrigin)
     guard !addresses.isEmpty, !addresses.contains(nil) else { return nil }
     var seen: Set<String> = []
     let origins = addresses.compactMap { $0 }.filter { seen.insert($0).inserted }
     return Self(
-      origin: origins[0], code: code, alternateOrigins: Array(origins.dropFirst()), name: sanitizeName(name), relays: relays
+      origin: origins[0],
+      code: code,
+      alternateOrigins: Array(origins.dropFirst()),
+      name: sanitizeName(name),
+      relays: relays,
+      p2p: p2p
     )
   }
 
