@@ -262,7 +262,9 @@ internal class TranscriptListScroller(
         }
         val viewportSame = viewportHeight == previousViewportHeight && info.beforeContentPadding == previousBeforePadding
         val browsing = !isAtEnd || userDetached || selectionHoldsEnd
-        val shouldHold = browsing && !glidingToEnd && !restoring && resizeHold?.isActive != true && toggle == null && viewportSame
+        // A row toggled at the end still moves on its own; one toggled while browsing is held like any other.
+        val movesToggledRow = toggle?.atEnd == true
+        val shouldHold = browsing && !glidingToEnd && !restoring && resizeHold?.isActive != true && !movesToggledRow && viewportSame
 
         if (shouldHold && !correcting) {
             if (!state.isScrollInProgress) {
@@ -392,12 +394,14 @@ internal class TranscriptListScroller(
      * The topmost visible transcript row whose top starts on screen (below the header), or else the
      * topmost visible row when one tall row fills the viewport. Matches iOS's reading anchor and
      * lets a row straddling the top edge grow upward off-screen without pushing rows below it down.
+     * Working doesn't count: holding it would push a tall streaming reply up under the reader.
      */
     private fun pickAnchor(info: LazyListLayoutInfo): LazyListItemInfo? {
         val visibleTop = info.afterContentPadding
         val visibleBottom = info.viewportSize.height - info.beforeContentPadding
         val rows = info.visibleItemsInfo.filter { item ->
             item.key != TranscriptItemID.History.key &&
+                item.key != TranscriptItemID.Working.key &&
                 visualTop(info, item) + item.size > visibleTop
         }
         return rows
