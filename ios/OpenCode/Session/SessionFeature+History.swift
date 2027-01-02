@@ -17,9 +17,13 @@ extension SessionFeature {
   func reduceHistory(_ state: inout State, _ action: Action, _ passes: inout Bool) -> Effect<Action> {
     switch action {
     case let .newMessagesPassed(generation):
-      if state.newMessages?.generation == generation {
-        state.newMessages = nil
-        state.newMessagesEarlierBaseline = nil
+      guard let mark = state.newMessages, mark.generation == generation else { return .none }
+      state.newMessages = nil
+      state.newMessagesEarlierBaseline = nil
+      // Passed before the first read lands: that read must not mark the same rows again.
+      if state.watchesTranscript {
+        state.newMessagesFitThrough = mark.lastItemID ?? state.items.last?.id
+        state.absorbFittingNewMessages()
       }
       return .none
 

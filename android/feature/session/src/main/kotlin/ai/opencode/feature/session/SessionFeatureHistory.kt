@@ -24,13 +24,19 @@ internal fun SessionFeature.reduceHistory(
     state: SessionFeature.State,
     action: Action,
 ): Reduced<SessionFeature.State, Action>? = when (action) {
-    is Action.NewMessagesPassed -> Reduced(
-        if (state.newMessages?.generation == action.generation) {
-            state.copy(newMessages = null, newMessagesEarlierBaseline = null)
+    is Action.NewMessagesPassed -> {
+        val mark = state.newMessages
+        if (mark == null || mark.generation != action.generation) {
+            Reduced(state)
         } else {
-            state
-        },
-    )
+            var s = state.copy(newMessages = null, newMessagesEarlierBaseline = null)
+            // Passed before the first read lands: that read must not mark the same rows again.
+            if (s.watchesTranscript) {
+                s = s.copy(newMessagesFitThrough = mark.lastItemID ?: s.items.lastOrNull()?.id).absorbFittingNewMessages()
+            }
+            Reduced(s)
+        }
+    }
 
 
     is Action.NewMessagesFit -> {

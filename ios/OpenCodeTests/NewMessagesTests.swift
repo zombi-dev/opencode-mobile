@@ -733,6 +733,27 @@ struct NewMessagesTests {
     await store.send(.newMessagesPassed(generation: 2)) { $0.newMessages = nil }
   }
 
+  /// Opened from a copy that already has what arrived, the reader can read
+  /// past the divider before the first read lands: that read marks only what
+  /// came after it.
+  @Test(arguments: [false, true])
+  func aDividerPassedBeforeTheReadLandsStaysGone(_ arrives: Bool) async throws {
+    var state = SessionFeature.State(server: server, session: session("ses_passed"), cachedItems: [user("m1"), reply("m2"), reply("m3"), reply("m4")])
+    state.isVisible = true
+    state.noteOpening(seen: ["m1", "m2"])
+    let mark = try #require(state.newMessages)
+    #expect(mark.itemID == "m3")
+    let store = TestStore(initialState: state) { SessionFeature() }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.newMessagesPassed(generation: mark.generation))
+    #expect(store.state.newMessages == nil)
+
+    var after = store.state
+    if arrives { after.items.append(reply("m5")) }
+    after.updateNewMessagesMark(settles: true)
+    #expect(after.newMessages?.itemID == (arrives ? "m5" : nil))
+  }
+
   @Test func openingFromAFresherCopyPlacesTheDividerInTheFirstFrame() {
     let seen = (0..<4).map { "m\($0)" }, items = [user("m0")] + (1..<30).map { reply("m\($0)") }
     var detail = SessionFeature.State(server: server, session: session("ses_open"), cachedItems: items)

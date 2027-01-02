@@ -329,6 +329,24 @@ class NewMessagesTests {
         h.skipInFlightEffects()
     }
 
+    /**
+     * Opened from a copy that already has what arrived, the reader can read past the divider before
+     * the first read lands: that read marks only what came after it.
+     */
+    @Test fun aDividerPassedBeforeTheReadLandsStaysGone() = sessionTest { h ->
+        val items = listOf(user("m1"), reply("m2"), reply("m3"), reply("m4"))
+        val state = h.state { h.sessionState("ses_passed", items).noteOpening(seen = setOf("m1", "m2")) }.copy(isVisible = true)
+        assertEquals("m3", state.newMessages?.itemID)
+        val store = h.resumeStore(state) { items }
+        store.send(Action.NewMessagesPassed(generation = state.newMessages!!.generation))
+        assertNull(store.state.newMessages)
+
+        assertNull(store.state.updateNewMessagesMark(settles = true).newMessages)
+        val arrived = store.state.copy(items = items + reply("m5")).updateNewMessagesMark(settles = true)
+        assertEquals("m5", arrived.newMessages?.itemID)
+        h.skipInFlightEffects()
+    }
+
     @Test fun passingTheDividerClearsOnlyItsOwnMark() = sessionTest { h ->
         val state = h.sessionState("ses_pass", listOf(user("m1"))).copy(newMessages = NewMessagesMark(itemID = "m1", generation = 2))
         val store = h.store(state)
