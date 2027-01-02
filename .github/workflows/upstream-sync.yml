@@ -1,0 +1,31 @@
+name: Sync OpenCode Mobile upstream
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Reconcile independently of the maintainer's one-minute Linux timer.
+    - cron: '37 * * * *'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'zombi-dev/opencode-mobile' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Maintain the upstream review PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Run only our own script from the triggering commit, without checking out upstream.
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/.github/scripts/upstream-sync.sh?ref=$GITHUB_SHA" \
+            > "$RUNNER_TEMP/upstream-sync.sh"
+          bash "$RUNNER_TEMP/upstream-sync.sh"
