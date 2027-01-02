@@ -35,9 +35,18 @@ nonisolated struct OpenCodeClientError: Error, Equatable, Sendable {
 
   /// A 404 whose body is the server's tagged `LocationNotFoundError`.
   static func isLocationMissing(status: Int, body: Data) -> Bool {
+    notFoundTag(status: status, body: body) == "LocationNotFoundError"
+  }
+
+  /// A 404 whose body is the server's tagged `SessionNotFoundError`.
+  static func isSessionMissing(status: Int?, body: Data) -> Bool {
+    notFoundTag(status: status, body: body) == "SessionNotFoundError"
+  }
+
+  private static func notFoundTag(status: Int?, body: Data) -> String? {
     struct Tagged: Decodable { var _tag: String }
-    guard status == 404, let tagged = try? JSONDecoder().decode(Tagged.self, from: body) else { return false }
-    return tagged._tag == "LocationNotFoundError"
+    guard status == 404 else { return nil }
+    return (try? JSONDecoder().decode(Tagged.self, from: body))?._tag
   }
 
   /// A request that got no answer from the server.

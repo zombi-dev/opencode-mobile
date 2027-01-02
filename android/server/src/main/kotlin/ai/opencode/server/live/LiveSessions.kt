@@ -277,8 +277,13 @@ internal suspend fun requestCreateSession(server: OpenCodeServer, directory: Str
     return session(payload.data)
 }
 
+/** A session already deleted elsewhere counts as deleted. A bare 404 doesn't: it may be a proxy's. */
 internal suspend fun requestDeleteSession(server: OpenCodeServer, sessionID: String) {
-    perform("/api/session/$sessionID", method = "DELETE", server = server)
+    try {
+        perform("/api/session/$sessionID", method = "DELETE", server = server)
+    } catch (error: OpenCodeClientError) {
+        if (error.notFoundTag != "SessionNotFoundError") throw error
+    }
 }
 
 internal suspend fun requestMoveToBackground(server: OpenCodeServer, sessionID: String) {

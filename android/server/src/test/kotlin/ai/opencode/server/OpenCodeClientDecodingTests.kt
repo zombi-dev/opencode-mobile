@@ -1226,6 +1226,25 @@ class OpenCodeClientDecodingTests {
     }
 
     @Test
+    fun deletingASessionAlreadyDeletedElsewhereSucceeds() = runTest {
+        val gone = Reply.Json(404, """{"_tag":"SessionNotFoundError","sessionID":"ses_gone","message":"Session not found"}""")
+        withFixture(WireFixture { gone }) { fixture ->
+            OpenCodeClient.liveValue.deleteSession(fixture.server, "ses_gone")
+            assertEquals(listOf("DELETE /api/session/ses_gone"), fixture.requests.map { it.route })
+        }
+    }
+
+    @Test
+    fun aNotFoundThatNamesNoSessionStillFailsItsDeletion() = runTest {
+        for (reply in listOf(Reply.status(404), Reply.Json(404, "404 Not Found"), Reply.Json(404, """{"_tag":"LocationNotFoundError"}"""))) {
+            withFixture(WireFixture { reply }) { fixture ->
+                val error = expectClientError { OpenCodeClient.liveValue.deleteSession(fixture.server, "ses_1") }
+                assertEquals(404, error.statusCode)
+            }
+        }
+    }
+
+    @Test
     fun onePermissionRequestIsReadByIDAndAGoneOneIsSettled() = runTest {
         val body = """{"data":{"id":"per_1","sessionID":"ses_1","action":"shell","resources":[],"metadata":{"required":true}}}"""
         val fixture = WireFixture {

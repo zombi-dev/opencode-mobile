@@ -644,6 +644,24 @@ struct OpenCodeClientDecodingTests {
     ])
   }
 
+  @Test func deletingASessionAlreadyDeletedElsewhereSucceeds() async throws {
+    let fixture = WireFixture { _ in
+      .json(status: 404, body: #"{"_tag":"SessionNotFoundError","sessionID":"ses_gone","message":"Session not found"}"#)
+    }
+    defer { fixture.close() }
+    try await OpenCodeClient.liveValue.deleteSession(fixture.server, "ses_gone")
+    #expect(fixture.requests.map(\.route) == ["DELETE /api/session/ses_gone"])
+  }
+
+  @Test(arguments: ["", "404 Not Found", #"{"_tag":"LocationNotFoundError"}"#])
+  func aNotFoundThatNamesNoSessionStillFailsItsDeletion(body: String) async throws {
+    let fixture = WireFixture { _ in .json(status: 404, body: body) }
+    defer { fixture.close() }
+    await #expect {
+      try await OpenCodeClient.liveValue.deleteSession(fixture.server, "ses_1")
+    } throws: { ($0 as? OpenCodeClientError)?.statusCode == 404 }
+  }
+
   @Test
   func pendingSnapshotFiltersFormsAndPermissionsToTheFamily() async throws {
     let fixture = pendingRequestsFixture()

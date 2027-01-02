@@ -377,12 +377,27 @@ nonisolated extension OpenCodeClient {
     return session(from: payload.data)
   }
 
+  /// A session already deleted elsewhere counts as deleted. A bare 404
+  /// doesn't: it may be a proxy's.
   @concurrent
   static func requestDeleteSession(
     _ server: OpenCodeServer,
     sessionID: String
   ) async throws(OpenCodeClientError) -> Void {
-    _ = try await perform(path: "/api/session/\(sessionID)", method: "DELETE", server: server)
+    do throws(OpenCodeClientError) {
+      _ = try await perform(
+        path: "/api/session/\(sessionID)",
+        method: "DELETE",
+        mapStatusError: { error, body in
+          var mapped = error
+          mapped.requestSettled = OpenCodeClientError.isSessionMissing(status: error.statusCode, body: body)
+          return mapped
+        },
+        server: server
+      )
+    } catch {
+      guard error.requestSettled else { throw error }
+    }
   }
 
   @concurrent
